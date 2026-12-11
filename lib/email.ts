@@ -15,7 +15,18 @@ export async function sendEmail(to: string, subject: string, html: string, reply
     return
   }
   try {
-    await resend.emails.send({ from: FROM, to, subject, html, ...(replyTo ? { replyTo } : {}) })
+    // The Resend SDK returns API errors (bad key, unverified domain, rate limit)
+    // instead of throwing them, so they have to be checked explicitly.
+    const { error } = await resend.emails.send({
+      from: FROM,
+      to,
+      subject,
+      html,
+      ...(replyTo ? { replyTo } : {}),
+    })
+    if (error) {
+      console.error('[email] Resend rejected send to', to, error)
+    }
   } catch (err) {
     console.error('[email] Failed to send to', to, err)
   }
