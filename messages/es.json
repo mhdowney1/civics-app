@@ -18,7 +18,6 @@
     "settings": "Ajustes"
   },
   "study": {
-    "guestBanner": "El progreso no se guardará. <link>Regístrate gratis para seguirlo</link>.",
     "dismiss": "Cerrar",
     "questionOf": "Pregunta {n} de {total}",
     "thinkPrompt": "Piensa tu respuesta, luego toca abajo.",
@@ -52,11 +51,12 @@
     "sessionSummary": "Te marcaste como seguro en {confident} de {total} preguntas.",
     "studyAgain": "Estudiar de nuevo",
     "backToDashboard": "Volver al panel",
-    "signUpPrompt": "<link>Regístrate gratis</link> para guardar tu progreso y seguirlo con el tiempo.",
     "noQuestions": "No hay preguntas en esta sesión.",
     "modeAll": "Las 128 preguntas",
     "modeStarred": "Marcadas (65/20)",
-    "modeWeak": "Necesita práctica"
+    "modeWeak": "Necesita práctica",
+    "guestPrompt": "¡Bien hecho! <link>Crea una cuenta gratis</link> para guardar tu progreso y hacer una entrevista de práctica gratis.",
+    "guestUnlock": "o <link>desbloquea todo por {price}</link>"
   },
   "test": {
     "progressLabel": "Examen · {n} de {total}",
