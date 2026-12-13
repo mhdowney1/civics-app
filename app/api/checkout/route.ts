@@ -5,12 +5,30 @@ import { getPostHogClient } from '@/lib/posthog-server'
 import { getStripe, getBaseUrl } from '@/lib/stripe'
 import { resolvePriceForUser } from '@/lib/server-pricing'
 import { isPaid } from '@/lib/server-access'
+import { getAnonymousDistinctId } from '@/lib/posthog-distinct-id'
 
 type CheckoutUi = 'elements' | 'hosted'
 
+// Kill switch for pay-first checkout: on unless the PostHog flag
+// `guest_checkout` exists and is turned off. When off, signed-out buyers get a
+// 401 and the client sends them to sign up first, as before.
+async function isGuestCheckoutEnabled(distinctId: string): Promise<boolean> {
+  try {
+    const enabled = await getPostHogClient().isFeatureEnabled('guest_checkout', distinctId)
+    return enabled !== false
+  } catch {
+    return true
+  }
+}
+
 export async function POST(req: Request) {
   const { userId } = await auth()
-  if (!userId) {
+  const anonymousId = userId ? null : await getAnonymousDistinctId()
+  // PostHog identity for the price test and events. Signed-out buyers are
+  // identified as their Clerk user after checkout, which merges the two.
+  const distinctId = userId ?? anonymousId ?? 'anonymous'
+
+  if (!userId && !(await isGuestCheckoutEnabled(distinctId))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -19,7 +37,7 @@ export async function POST(req: Request) {
   }
 
   // A stale tab shouldn't be able to charge someone twice.
-  if (await isPaid(userId)) {
+  if (userId && (await isPaid(userId))) {
     return NextResponse.json({ alreadyPaid: true }, { status: 409 })
   }
 
@@ -32,12 +50,12 @@ export async function POST(req: Request) {
 
   let price
   try {
-    price = await resolvePriceForUser(userId)
+    price = await resolvePriceForUser(distinctId)
   } catch {
     return NextResponse.json({ error: 'Stripe price not configured' }, { status: 500 })
   }
 
-  const user = await currentUser()
+  const user = userId ? await currentUser() : null
   const email = user?.emailAddresses?.[0]?.emailAddress
   const base = getBaseUrl()
 
@@ -54,7 +72,9 @@ export async function POST(req: Request) {
     mode: 'payment',
     line_items: [{ price: price.priceId, quantity: 1 }],
     metadata: {
-      userId,
+      // No userId means pay-first checkout: fulfilment finds or creates the
+      // account from the email Stripe collects.
+      ...(userId ? { userId } : { guest: '1', ...(anonymousId && { phDistinctId: anonymousId }) }),
       priceVariant: price.variant,
       checkoutUi: ui,
       ...(referralCode && { referralCode }),
@@ -62,6 +82,9 @@ export async function POST(req: Request) {
     ...discountOptions,
     automatic_tax: { enabled: true },
     ...(email && { customer_email: email }),
+    // Guests: always create a Stripe customer so the email and billing ZIP
+    // are kept with the payment.
+    ...(!userId && { customer_creation: 'always' as const }),
   }
 
   const session = await getStripe().checkout.sessions.create(
@@ -80,13 +103,14 @@ export async function POST(req: Request) {
   )
 
   getPostHogClient().capture({
-    distinctId: userId,
+    distinctId,
     event: 'checkout_session_created',
     properties: {
       price_id: price.priceId,
       price_variant: price.variant,
       amount_cents: price.cents,
       checkout_ui: ui,
+      guest: !userId,
     },
   })
 

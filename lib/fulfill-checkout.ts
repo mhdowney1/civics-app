@@ -6,10 +6,11 @@ import { payments, usersMeta, referrals } from '@/db/schema'
 import { getPostHogClient } from '@/lib/posthog-server'
 import { sendEmail, paymentReceiptEmail } from '@/lib/email'
 import { getStripe } from '@/lib/stripe'
+import { resolveCheckoutUser } from '@/lib/checkout-user'
 
 export type FulfillResult =
-  | { status: 'fulfilled'; userId: string }
-  | { status: 'already_fulfilled'; userId: string }
+  | { status: 'fulfilled'; userId: string; createdUser: boolean }
+  | { status: 'already_fulfilled'; userId: string; createdUser: boolean }
   | { status: 'not_paid' }
   | { status: 'missing_user' }
 
@@ -25,12 +26,15 @@ export async function fulfillCheckoutSession(
       ? await getStripe().checkout.sessions.retrieve(sessionOrId)
       : sessionOrId
 
-  const userId = session.metadata?.userId
-  if (!userId) return { status: 'missing_user' }
-
+  // Check payment before resolving the user, so an unpaid session never
+  // creates a Clerk account.
   if (session.status !== 'complete' || session.payment_status === 'unpaid') {
     return { status: 'not_paid' }
   }
+
+  const buyer = await resolveCheckoutUser(session)
+  if (!buyer) return { status: 'missing_user' }
+  const { userId, createdUser } = buyer
 
   const paymentIntentId =
     typeof session.payment_intent === 'string'
@@ -77,7 +81,7 @@ export async function fulfillCheckoutSession(
         properties: { stripe_session_id: session.id, payment_intent: paymentIntentId },
       })
     }
-    return { status: 'already_fulfilled', userId }
+    return { status: 'already_fulfilled', userId, createdUser }
   }
 
   getPostHogClient().capture({
@@ -110,7 +114,7 @@ export async function fulfillCheckoutSession(
     await creditReferral(referralCode, userId)
   }
 
-  return { status: 'fulfilled', userId }
+  return { status: 'fulfilled', userId, createdUser }
 }
 
 async function creditReferral(referralCode: string, referredUserId: string) {

@@ -3,10 +3,7 @@ import { NextResponse } from 'next/server'
 import { db } from '@/db/client'
 import { usersMeta, emailSequences } from '@/db/schema'
 import { sendEmail, welcomeEmail } from '@/lib/email'
-
-function generateReferralCode(): string {
-  return crypto.randomUUID().replace(/-/g, '').slice(0, 10)
-}
+import { generateReferralCode } from '@/lib/referral-code'
 
 function addDays(date: Date, days: number): Date {
   const d = new Date(date)
@@ -26,6 +23,7 @@ interface ClerkUserCreatedEvent {
     email_addresses: ClerkEmailAddress[]
     first_name: string | null
     last_name: string | null
+    public_metadata?: { source?: string } | null
   }
 }
 
@@ -58,7 +56,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ received: true })
   }
 
-  const { id: userId, email_addresses, first_name } = (event as unknown as ClerkUserCreatedEvent).data
+  const { id: userId, email_addresses, first_name, public_metadata } = (event as unknown as ClerkUserCreatedEvent).data
   const email = email_addresses[0]?.email_address
   if (!userId || !email) {
     return NextResponse.json({ error: 'Missing user data' }, { status: 400 })
@@ -79,7 +77,11 @@ export async function POST(req: Request) {
     { userId, type: 'study_tip', scheduledFor: addDays(now, 14) },
   ])
 
-  await sendEmail(email, 'You\'re all set — start studying for your civics test', welcomeEmail(first_name))
+  // Accounts created by pay-first checkout already got the payment receipt,
+  // so skip the free-tier welcome email for them.
+  if (public_metadata?.source !== 'checkout') {
+    await sendEmail(email, 'You\'re all set — start studying for your civics test', welcomeEmail(first_name))
+  }
 
   return NextResponse.json({ received: true })
 }
