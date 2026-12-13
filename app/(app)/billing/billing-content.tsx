@@ -1,12 +1,8 @@
 'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import dynamic from 'next/dynamic'
-import { CheckoutButton } from './checkout-button'
-
-const ExpressUnlock = dynamic(() => import('@/components/express-unlock'), { ssr: false })
+import { BuyBox, Check } from '@/components/buy-box'
 
 export function BillingContent({
   price,
@@ -16,8 +12,6 @@ export function BillingContent({
   expressEnabled: boolean
 }) {
   const t = useTranslations('billing')
-  // null = still finding out whether this device has a wallet
-  const [walletsAvailable, setWalletsAvailable] = useState<boolean | null>(null)
 
   const features = [
     t('feature1'),
@@ -47,21 +41,13 @@ export function BillingContent({
         <ul className="mb-8 space-y-3 text-sm">
           {features.map((feature) => (
             <li key={feature} className="flex items-center gap-3">
-              <span className="text-confident">✓</span>
+              <Check className="text-confident" />
               <span>{feature}</span>
             </li>
           ))}
         </ul>
 
-        {expressEnabled && <ExpressUnlock onAvailabilityChange={setWalletsAvailable} />}
-
-        {walletsAvailable && (
-          <p className="my-4 text-center text-xs uppercase tracking-[0.18em] text-muted">
-            {t('orPayWithCard')}
-          </p>
-        )}
-
-        <CheckoutButton price={price} variant={walletsAvailable ? 'secondary' : 'primary'} />
+        <BuyBox placement="billing" expressEnabled={expressEnabled} price={price} />
       </div>
 
       <p className="mt-6 text-center text-xs text-muted">

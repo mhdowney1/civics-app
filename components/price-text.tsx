@@ -29,10 +29,15 @@ export function usePriceTestPrice(): string {
   return formatPrice(cents)
 }
 
-type LandingPriceKey = 'pricing.paid.price' | 'pricing.footnote' | 'cta.sub'
+type LandingPriceKey = 'pricing.footnote' | 'pricing.cta' | 'sticky.cta'
 
 export function LandingPriceText({ messageKey }: { messageKey: LandingPriceKey }) {
   const t = useTranslations('landing')
   const price = usePriceTestPrice()
   return <>{t(messageKey, { price })}</>
+}
+
+// Just the formatted price (for example "$12.99").
+export function LandingPrice() {
+  return <>{usePriceTestPrice()}</>
 }

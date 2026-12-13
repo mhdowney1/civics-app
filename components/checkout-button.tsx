@@ -4,22 +4,35 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { track } from '@/lib/analytics'
+import { usePriceTestPrice } from '@/components/price-text'
 
-// Card fallback: redirects to Stripe's hosted Checkout page.
+export type CheckoutPlacement = 'hero' | 'pricing' | 'sticky' | 'billing' | 'paywall'
+
+// Card checkout: redirects to Stripe's hosted Checkout page (which also offers
+// Apple Pay / Google Pay when the device supports them).
 export function CheckoutButton({
   price,
+  placement,
   variant = 'primary',
+  label,
+  className = '',
 }: {
-  price: string
-  variant?: 'primary' | 'secondary'
+  // Defaults to the visitor's price-test price.
+  price?: string
+  placement: CheckoutPlacement
+  variant?: 'primary' | 'secondary' | 'inverse'
+  label?: string
+  className?: string
 }) {
   const t = useTranslations('billing')
   const router = useRouter()
+  const fallbackPrice = usePriceTestPrice()
+  const shownPrice = price ?? fallbackPrice
   const [loading, setLoading] = useState(false)
 
   async function handleClick() {
     setLoading(true)
-    track('checkout_initiated', { checkout_ui: 'hosted' })
+    track('checkout_initiated', { checkout_ui: 'hosted', placement })
     const refCode = localStorage.getItem('ref_code')
     try {
       const res = await fetch('/api/checkout', {
@@ -48,19 +61,19 @@ export function CheckoutButton({
   const styles =
     variant === 'primary'
       ? 'bg-primary text-primary-foreground hover:opacity-90'
-      : 'border border-border hover:border-foreground/40'
+      : variant === 'inverse'
+        ? 'bg-card text-foreground hover:opacity-90'
+        : 'border-2 border-foreground/80 hover:border-foreground'
 
   return (
     <button
       onClick={handleClick}
       disabled={loading}
-      className={`w-full rounded-2xl px-6 py-5 font-display text-lg font-semibold transition active:scale-[0.99] disabled:opacity-60 ${styles}`}
+      className={`w-full rounded-2xl px-6 py-4 font-sans text-base font-semibold transition active:scale-[0.99] disabled:opacity-60 ${styles} ${className}`}
     >
       {loading
         ? t('redirecting')
-        : variant === 'primary'
-          ? t('unlockButton', { price })
-          : t('payWithCard')}
+        : label ?? (variant === 'secondary' ? t('payWithCard') : t('unlockButton', { price: shownPrice }))}
     </button>
   )
 }
