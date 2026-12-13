@@ -396,6 +396,7 @@
     "test6520": "Regla 65/20: 20 preguntas, 6 de 10 para aprobar",
     "finishTitle": "Termina de configurar",
     "finishDesc": "Tres preguntas rápidas para que tu práctica coincida con tu estado y tu fecha de entrevista.",
-    "finishCta": "Terminar configuración"
+    "finishCta": "Terminar configuración",
+    "vacant": "Escaño vacante actualmente"
   }
 }

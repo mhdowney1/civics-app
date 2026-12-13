@@ -1,6 +1,12 @@
 import { type NextRequest, NextResponse } from 'next/server'
+import officials from '@/data/officials/officials.json'
+import zipDistricts from '@/data/officials/zip-districts.json'
 
-const STATE_CAPITALS: Record<string, string> = {
+// Answers for the location questions (Q23 senators, Q29 representative,
+// Q61 governor, Q62 capital), from data bundled with the app and refreshed
+// weekly by scripts/update-officials.mjs (see that file for the sources).
+
+const CAPITALS: Record<string, string> = {
   AL: 'Montgomery', AK: 'Juneau', AZ: 'Phoenix', AR: 'Little Rock',
   CA: 'Sacramento', CO: 'Denver', CT: 'Hartford', DE: 'Dover',
   FL: 'Tallahassee', GA: 'Atlanta', HI: 'Honolulu', ID: 'Boise',
@@ -13,73 +19,38 @@ const STATE_CAPITALS: Record<string, string> = {
   OR: 'Salem', PA: 'Harrisburg', RI: 'Providence', SC: 'Columbia',
   SD: 'Pierre', TN: 'Nashville', TX: 'Austin', UT: 'Salt Lake City',
   VT: 'Montpelier', VA: 'Richmond', WA: 'Olympia', WV: 'Charleston',
-  WI: 'Madison', WY: 'Cheyenne', DC: 'Washington D.C.',
+  WI: 'Madison', WY: 'Cheyenne',
+  // USCIS: territory residents name the territory's capital. D.C. is not a
+  // state and has no capital, so it is left out on purpose.
+  PR: 'San Juan', GU: 'Hagåtña', VI: 'Charlotte Amalie', AS: 'Pago Pago', MP: 'Saipan',
 }
 
-// Update this map when governors change after elections.
-const GOVERNORS: Record<string, string> = {
-  AL: 'Kay Ivey',
-  AK: 'Mike Dunleavy',
-  AZ: 'Katie Hobbs',
-  AR: 'Sarah Huckabee Sanders',
-  CA: 'Gavin Newsom',
-  CO: 'Jared Polis',
-  CT: 'Ned Lamont',
-  DE: 'Matt Meyer',
-  FL: 'Ron DeSantis',
-  GA: 'Brian Kemp',
-  HI: 'Josh Green',
-  ID: 'Brad Little',
-  IL: 'JB Pritzker',
-  IN: 'Mike Braun',
-  IA: 'Kim Reynolds',
-  KS: 'Laura Kelly',
-  KY: 'Andy Beshear',
-  LA: 'Jeff Landry',
-  ME: 'Janet Mills',
-  MD: 'Wes Moore',
-  MA: 'Maura Healey',
-  MI: 'Gretchen Whitmer',
-  MN: 'Tim Walz',
-  MS: 'Tate Reeves',
-  MO: 'Mike Kehoe',
-  MT: 'Greg Gianforte',
-  NE: 'Jim Pillen',
-  NV: 'Joe Lombardo',
-  NH: 'Kelly Ayotte',
-  NM: 'Michelle Lujan Grisham',
-  NY: 'Kathy Hochul',
-  NC: 'Josh Stein',
-  ND: 'Kelly Armstrong',
-  OH: 'Mike DeWine',
-  OK: 'Kevin Stitt',
-  OR: 'Tina Kotek',
-  PA: 'Josh Shapiro',
-  RI: 'Dan McKee',
-  SC: 'Henry McMaster',
-  SD: 'Kristi Noem',
-  TN: 'Bill Lee',
-  TX: 'Greg Abbott',
-  UT: 'Spencer Cox',
-  VT: 'Phil Scott',
-  WA: 'Bob Ferguson',
-  WV: 'Patrick Morrisey',
-  WI: 'Tony Evers',
-  WY: 'Mark Gordon',
+// D.C. has a mayor, not a governor (the civics answer is that D.C. has no
+// governor), so its entry in the source data is ignored.
+const NO_GOVERNOR = new Set(['DC'])
+
+type GovernorTerm = { name: string; start: string | null; end: string | null }
+
+const data = officials as {
+  senators: Record<string, string[]>
+  representatives: Record<string, string>
+  governors: Record<string, GovernorTerm[]>
+}
+const zips = zipDistricts as Record<string, string[]>
+
+function todayIso(): string {
+  return new Date().toISOString().slice(0, 10)
 }
 
-interface WimrMember {
-  name: string
-  party: string
-  state: string
-  district: string
-  phone: string
-  office: string
-  link: string
-}
-
-interface WimrResponse {
-  results: WimrMember[]
+// Whoever holds office today. If the data hasn't caught up with a new term
+// yet, fall back to the most recent governor rather than none.
+function currentGovernor(state: string): string {
+  if (NO_GOVERNOR.has(state)) return ''
+  const terms = data.governors[state] ?? []
+  const today = todayIso()
+  const started = terms.filter((t) => !t.start || t.start <= today)
+  const current = started.find((t) => !t.end || today < t.end)
+  return (current ?? started[started.length - 1])?.name ?? ''
 }
 
 export async function GET(req: NextRequest) {
@@ -88,48 +59,36 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'invalid zip' }, { status: 400 })
   }
 
-  const res = await fetch(
-    `https://whoismyrepresentative.com/getall_mems.php?zip=${zip}&output=json`,
-  )
-
-  if (!res.ok) {
-    const body = await res.text()
-    console.error('[officials] whoismyrepresentative error', res.status, body)
-    return NextResponse.json({ error: 'lookup failed' }, { status: 502 })
-  }
-
-  let members: WimrMember[]
-  try {
-    members = ((await res.json()) as WimrResponse).results ?? []
-  } catch {
-    return NextResponse.json({ error: 'lookup failed' }, { status: 502 })
-  }
-  if (members.length === 0) {
+  // Districts are listed largest share of the ZIP first.
+  const districts = zips[zip]
+  if (!districts?.length) {
     return NextResponse.json({ error: 'not_found' }, { status: 404 })
   }
 
-  const senators = [...new Set(members.filter((m) => m.district === '').map((m) => m.name))]
-  // A ZIP can cross congressional districts; return them all so the user can
-  // pick theirs. `representative` stays the first one for older callers.
-  const seen = new Set<string>()
-  const representatives = members
-    .filter((m) => m.district !== '')
-    .filter((m) => (seen.has(m.name) ? false : (seen.add(m.name), true)))
-    .map((m) => ({ name: m.name, district: m.district, state: m.state }))
-  const representative = representatives[0]?.name ?? ''
-  const state = representatives[0]?.state ?? members[0]?.state ?? ''
-  // DC and the territories have no governor and no U.S. senators; the
-  // empty strings are shown as such in the UI.
-  const governor = GOVERNORS[state] ?? ''
-  const stateCapital = STATE_CAPITALS[state] ?? ''
+  const state = districts[0].split('-')[0]
+  const representatives = districts
+    .filter((key) => key.startsWith(`${state}-`))
+    .map((key) => {
+      const district = key.split('-')[1]
+      const name = data.representatives[key] ?? ''
+      return {
+        name,
+        district: district === '0' ? 'At large' : district,
+        state,
+        vacant: !name,
+      }
+    })
 
-  return NextResponse.json({
-    senators,
-    representative,
-    representatives,
-    multipleDistricts: representatives.length > 1,
-    governor,
-    stateCapital,
-    state,
-  })
+  return NextResponse.json(
+    {
+      senators: data.senators[state] ?? [],
+      representative: representatives[0]?.name ?? '',
+      representatives,
+      multipleDistricts: representatives.length > 1,
+      governor: currentGovernor(state),
+      stateCapital: CAPITALS[state] ?? '',
+      state,
+    },
+    { headers: { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' } },
+  )
 }

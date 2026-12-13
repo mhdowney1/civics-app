@@ -17,7 +17,7 @@ export function getPersonalizedAnswers(questionId: number, location: LocationDat
 export interface OfficialsResponse {
   senators: string[]
   representative: string
-  representatives?: { name: string; district: string; state: string }[]
+  representatives?: { name: string; district: string; state: string; vacant?: boolean }[]
   multipleDistricts?: boolean
   governor: string
   stateCapital: string

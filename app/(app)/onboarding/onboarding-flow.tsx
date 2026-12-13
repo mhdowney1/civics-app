@@ -205,13 +205,13 @@ export function OnboardingFlow({
                   <div className="grid gap-2 sm:grid-cols-2">
                     {found.representatives!.map((rep) => (
                       <button
-                        key={rep.name}
+                        key={rep.district}
                         type="button"
                         aria-pressed={representative === rep.name}
                         onClick={() => setRepresentative(rep.name)}
                         className={choice(representative === rep.name)}
                       >
-                        <span className="block font-semibold">{rep.name}</span>
+                        <span className="block font-semibold">{rep.name || t('vacant')}</span>
                         <span className="block text-sm text-muted">{t('districtLabel', { district: rep.district })}</span>
                       </button>
                     ))}
@@ -406,7 +406,7 @@ function AnswersCard({
   if (!officials) return null
   const rows = [
     { q: 'Q23', label: t('qSenators'), value: officials.senators.length ? officials.senators.join(` ${t('and')} `) : t('none') },
-    { q: 'Q29', label: t('qRepresentative'), value: representative || officials.representative || t('none') },
+    { q: 'Q29', label: t('qRepresentative'), value: representative || officials.representative || t('vacant') },
     { q: 'Q61', label: t('qGovernor'), value: officials.governor || t('none') },
     { q: 'Q62', label: t('qCapital'), value: officials.stateCapital || t('none') },
   ]
