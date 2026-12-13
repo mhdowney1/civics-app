@@ -135,9 +135,20 @@ function ExpressButtons({ placement, onAvailabilityChange }: Props) {
             buttonType: { applePay: 'buy', googlePay: 'buy' },
             buttonHeight: 55,
             buttonTheme: undefined,
+            // One button: the device's own wallet first. Without an explicit
+            // order Stripe could fill the single slot with Link, Amazon Pay or
+            // Klarna instead of Apple Pay / Google Pay. Those stay available
+            // on the hosted card checkout.
             layout: { maxRows: 1, maxColumns: 1, overflow: 'never' },
-            paymentMethodOrder: undefined,
-            paymentMethods: undefined,
+            paymentMethodOrder: ['apple_pay', 'google_pay', 'link'],
+            paymentMethods: {
+              applePay: 'always',
+              googlePay: 'always',
+              link: 'auto',
+              amazonPay: 'never',
+              klarna: 'never',
+              paypal: 'never',
+            },
           }}
           onReady={({ availablePaymentMethods }) => {
             const wallets = availablePaymentMethods
