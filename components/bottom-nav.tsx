@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { useUser } from '@clerk/nextjs'
 
 const icons = {
   study: (
@@ -37,6 +38,7 @@ const icons = {
 export function BottomNav() {
   const pathname = usePathname()
   const t = useTranslations('bottomNav')
+  const { isSignedIn } = useUser()
 
   const links = [
     { href: '/dashboard', label: t('study'), icon: icons.study },
@@ -44,6 +46,10 @@ export function BottomNav() {
     { href: '/test', label: t('mockTest'), icon: icons.test },
     { href: '/settings', label: t('settings'), icon: icons.settings },
   ]
+
+  // Every tab needs an account, so signed-out visitors (for example on
+  // /billing after pay-first checkout) don't get the app menu.
+  if (!isSignedIn) return null
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-background/95 backdrop-blur sm:hidden">

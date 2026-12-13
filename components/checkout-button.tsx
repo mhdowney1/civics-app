@@ -38,7 +38,7 @@ export function CheckoutButton({
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ui: 'hosted', referralCode: refCode ?? undefined }),
+        body: JSON.stringify({ ui: 'hosted', referralCode: refCode ?? undefined, placement }),
       })
       if (res.status === 401) {
         // Pay-first checkout is switched off: sign up first, then come back.
