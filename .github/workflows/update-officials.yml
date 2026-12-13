@@ -1,0 +1,46 @@
+name: Update officials data
+
+# Refreshes data/officials/ (senators, representatives, governors, ZIP code to
+# district) from public sources and opens a pull request when anything changed.
+on:
+  schedule:
+    - cron: '0 13 * * 1' # Mondays 13:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run officials:update
+
+      - name: Open a pull request if the data changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- data/officials; then
+            echo "No changes to officials data."
+            exit 0
+          fi
+          branch="data/officials-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/officials
+          git commit -m "Update officials data ($(date -u +%Y-%m-%d))"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Update officials data ($(date -u +%Y-%m-%d))" \
+            --body "Automatic weekly refresh of senators, representatives, governors and ZIP code to district data. Review the diff, then merge to deploy."

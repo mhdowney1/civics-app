@@ -396,6 +396,7 @@
     "test6520": "65/20 rule: 20 questions, 6 of 10 to pass",
     "finishTitle": "Finish setting up",
     "finishDesc": "Three quick questions so your practice matches your state and your interview date.",
-    "finishCta": "Finish setup"
+    "finishCta": "Finish setup",
+    "vacant": "Seat currently vacant"
   }
 }
