@@ -18,7 +18,6 @@
     "settings": "Settings"
   },
   "study": {
-    "guestBanner": "Progress won't be saved. <link>Sign up free to track it</link>.",
     "dismiss": "Dismiss",
     "questionOf": "Question {n} of {total}",
     "thinkPrompt": "Think of your answer, then tap below.",
@@ -52,11 +51,12 @@
     "sessionSummary": "You marked yourself confident on {confident} of {total} questions.",
     "studyAgain": "Study again",
     "backToDashboard": "Back to dashboard",
-    "signUpPrompt": "<link>Sign up free</link> to save your progress and track it over time.",
     "noQuestions": "No questions in this session.",
     "modeAll": "All 128 questions",
     "modeStarred": "Starred (65/20)",
-    "modeWeak": "Needs practice"
+    "modeWeak": "Needs practice",
+    "guestPrompt": "Nice work. <link>Create a free account</link> to save your progress and take a free mock interview.",
+    "guestUnlock": "or <link>unlock everything for {price}</link>"
   },
   "test": {
     "progressLabel": "Mock test · {n} of {total}",

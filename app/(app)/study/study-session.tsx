@@ -14,6 +14,10 @@ import { fireConfetti } from '@/lib/confetti'
 import { useLanguage } from '@/lib/use-language'
 import { getCategoryName } from '@/lib/category-names'
 import { saveSession, loadSession, clearSession, type SavedSession } from '@/lib/session-state'
+import { GuestSignupPrompt } from '@/components/guest-signup-prompt'
+
+// Answered questions before a signed-out visitor is asked to create an account.
+const GUEST_PROMPT_AFTER = 5
 
 interface Props {
   initialQuestions: Question[]
@@ -222,24 +226,10 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
 
   return (
     <div className="mx-auto flex min-h-[calc(100svh-64px-env(safe-area-inset-top))] max-w-2xl flex-col px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pt-10 sm:pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
-      {!isSignedIn && !bannerDismissed && (
-        <div className="mb-4 flex items-center justify-between rounded-xl border border-border bg-card px-4 py-2.5 text-sm">
-          <span className="text-muted">
-            {t.rich('guestBanner', {
-              link: (chunks) => (
-                <Link href="/sign-up" className="text-confident hover:underline">
-                  {chunks}
-                </Link>
-              ),
-            })}
-          </span>
-          <button
-            onClick={() => setBannerDismissed(true)}
-            className="ml-3 shrink-0 text-xs text-muted hover:text-foreground"
-            aria-label={t('dismiss')}
-          >
-            ×
-          </button>
+      {/* Ask signed-out visitors to save their progress once they've answered a few questions. */}
+      {!isSignedIn && !bannerDismissed && results.length >= GUEST_PROMPT_AFTER && (
+        <div className="mb-4">
+          <GuestSignupPrompt onDismiss={() => setBannerDismissed(true)} />
         </div>
       )}
       <header className="mb-4">
@@ -549,15 +539,9 @@ function SessionSummary({
       {total === 128 && <FeedbackPrompt trigger="all_128" />}
       {showSessionFeedback && <FeedbackPrompt trigger="session_end" />}
       {!isSignedIn && (
-        <p className="mt-6 text-sm text-muted">
-          {t.rich('signUpPrompt', {
-            link: (chunks) => (
-              <Link href="/sign-up" className="text-confident hover:underline">
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
+        <div className="mt-6">
+          <GuestSignupPrompt />
+        </div>
       )}
     </div>
   )
