@@ -163,7 +163,19 @@
     "payWithCard": "Pagar con tarjeta",
     "paymentFailed": "El pago no se completó. Inténtalo de nuevo o paga con tarjeta.",
     "processingTitle": "Procesando el pago",
-    "processingDesc": "Estamos esperando que se confirme tu pago. Tu cuenta se desbloqueará automáticamente, normalmente en unos minutos."
+    "processingDesc": "Estamos esperando que se confirme tu pago. Tu cuenta se desbloqueará automáticamente, normalmente en unos minutos.",
+    "savedTitle": "Tu compra está guardada",
+    "savedDesc": "El acceso completo está en la cuenta de {email}. Inicia sesión con ese correo para continuar. Te enviaremos un código.",
+    "signInToContinue": "Inicia sesión para continuar",
+    "claimingTitle": "Iniciando sesión",
+    "claimFailedTitle": "Este enlace ha caducado",
+    "claimFailedDesc": "Tu compra está segura. Inicia sesión con el correo con el que pagaste y te enviaremos un código.",
+    "welcomeTitle": "Ya tienes acceso completo.",
+    "welcomeDesc": "Pago recibido. Tu recibo está en camino a tu correo.",
+    "welcomeAccount": "Tu cuenta",
+    "welcomeSignInHint": "La próxima vez, inicia sesión con este correo y te enviaremos un código.",
+    "welcomeConnect": "Agregar inicio de sesión con Google o Apple",
+    "welcomeContinue": "Continuar"
   },
   "feedback": {
     "titleMockTest": "¿Cómo te fue?",

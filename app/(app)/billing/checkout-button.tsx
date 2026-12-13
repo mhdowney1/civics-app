@@ -27,6 +27,11 @@ export function CheckoutButton({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ui: 'hosted', referralCode: refCode ?? undefined }),
       })
+      if (res.status === 401) {
+        // Pay-first checkout is switched off: sign up first, then come back.
+        router.push('/sign-up?redirect_url=/billing')
+        return
+      }
       const data = await res.json()
       if (data.alreadyPaid) {
         router.replace('/dashboard')

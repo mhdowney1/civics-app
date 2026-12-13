@@ -1,10 +1,12 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 
+// /billing and /billing/complete are public: anyone can pay first and get
+// their account afterwards.
 const isProtectedRoute = createRouteMatcher([
   '/dashboard(.*)',
   '/test(.*)',
   '/progress(.*)',
-  '/billing(.*)',
+  '/welcome(.*)',
   '/api/progress(.*)',
 ])
 

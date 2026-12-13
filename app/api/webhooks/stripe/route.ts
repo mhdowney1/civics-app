@@ -28,7 +28,9 @@ export async function POST(req: Request) {
   ) {
     const result = await fulfillCheckoutSession(event.data.object)
     if (result.status === 'missing_user') {
-      return NextResponse.json({ error: 'Missing userId in metadata' }, { status: 400 })
+      // No signed-in user and no email on the session, so there is nobody to
+      // unlock. Acknowledge it so Stripe doesn't retry forever.
+      console.error('[stripe webhook] paid session with no user or email', event.data.object.id)
     }
   }
 

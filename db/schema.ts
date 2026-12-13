@@ -115,3 +115,17 @@ export const mockTests = pgTable('mock_tests', {
 })
 
 export type MockTestRow = typeof mockTests.$inferSelect
+
+// One row per Stripe Checkout Session that was paid without a signed-in user
+// (pay-first checkout). Records which Clerk user the purchase was attached to,
+// whether that user was created by this checkout, and whether a one-time
+// sign-in ticket has already been issued for it.
+export const checkoutClaims = pgTable('checkout_claims', {
+  stripeSessionId: text('stripe_session_id').primaryKey(),
+  userId: text('user_id').notNull(),
+  createdUser: boolean('created_user').notNull().default(false),
+  ticketIssuedAt: timestamp('ticket_issued_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+})
+
+export type CheckoutClaimRow = typeof checkoutClaims.$inferSelect

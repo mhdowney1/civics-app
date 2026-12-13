@@ -163,7 +163,19 @@
     "payWithCard": "Pay with card",
     "paymentFailed": "Payment didn’t go through. Try again or pay with card.",
     "processingTitle": "Payment processing",
-    "processingDesc": "We’re waiting for your payment to clear. Your account unlocks automatically, usually within a few minutes."
+    "processingDesc": "We’re waiting for your payment to clear. Your account unlocks automatically, usually within a few minutes.",
+    "savedTitle": "Your purchase is saved",
+    "savedDesc": "Full access is on the account for {email}. Sign in with that email to continue. We’ll send you a code.",
+    "signInToContinue": "Sign in to continue",
+    "claimingTitle": "Signing you in",
+    "claimFailedTitle": "This link has expired",
+    "claimFailedDesc": "Your purchase is safe. Sign in with the email you paid with and we’ll send you a code.",
+    "welcomeTitle": "You’re unlocked.",
+    "welcomeDesc": "Payment received. Your receipt is on its way to your email.",
+    "welcomeAccount": "Your account",
+    "welcomeSignInHint": "Next time, sign in with this email and we’ll send you a code.",
+    "welcomeConnect": "Add Google or Apple sign-in",
+    "welcomeContinue": "Continue"
   },
   "feedback": {
     "titleMockTest": "How did it go?",
