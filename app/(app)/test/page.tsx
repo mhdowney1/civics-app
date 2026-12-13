@@ -1,6 +1,8 @@
 import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
-import { QUESTIONS, shuffle } from '@/lib/questions'
+import { QUESTIONS, STARRED_QUESTIONS, shuffle } from '@/lib/questions'
+import { getOnboardingState } from '@/lib/server-settings'
+import { MOCK_MODES, type MockMode } from '@/lib/mock-modes'
 import { getTestAccess, stampFreeTestUsed } from '@/lib/server-access'
 import { isExpressCheckoutEnabled } from '@/lib/express-checkout'
 import { MockTest } from './mock-test'
@@ -26,6 +28,9 @@ export default async function TestPage() {
   // screen, instead of a redirect to /billing when they try another.
   const paywall = !access ? { expressEnabled: await isExpressCheckoutEnabled(userId) } : null
 
-  const sample = shuffle(QUESTIONS).slice(0, 20)
-  return <MockTest questions={sample} paywall={paywall} />
+  const settings = await getOnboardingState(userId)
+  const mode: MockMode = settings.rule6520 ? '6520' : 'standard'
+  const pool = mode === '6520' ? STARRED_QUESTIONS : QUESTIONS
+  const sample = shuffle(pool).slice(0, MOCK_MODES[mode].questions)
+  return <MockTest questions={sample} mode={mode} zip={settings.zip} paywall={paywall} />
 }

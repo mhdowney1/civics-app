@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useAuth, useSignIn } from '@clerk/nextjs'
 import { useTranslations } from 'next-intl'
+import { track } from '@/lib/analytics'
 
 export function ClaimTicket() {
   const t = useTranslations('billing')
@@ -29,19 +30,23 @@ export function ClaimTicket() {
 
     ;(async () => {
       if (!ticket) {
+        track('claim_failed', { reason: 'missing_ticket' })
         setFailed(true)
         return
       }
       const { error } = await signIn.ticket({ ticket })
       if (error || signIn.status !== 'complete') {
+        track('claim_failed', { reason: error?.code ?? signIn.status })
         setFailed(true)
         return
       }
       const { error: finalizeError } = await signIn.finalize()
       if (finalizeError) {
+        track('claim_failed', { reason: finalizeError.code ?? 'finalize' })
         setFailed(true)
         return
       }
+      track('claim_succeeded')
       router.replace('/welcome')
     })()
   }, [isLoaded, isSignedIn, signIn, router])

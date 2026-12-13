@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { UserButton, useUser } from '@clerk/nextjs'
 import { useTranslations } from 'next-intl'
-import { useLanguage, type Lang } from '@/lib/use-language'
+import { useLanguage } from '@/lib/use-language'
+import { LangSegmentView } from '@/components/lang-segment'
 import { clerkAppearance } from '@/lib/clerk-appearance'
 import { Wordmark } from '@/components/wordmark'
 
@@ -42,7 +43,7 @@ export function TopNav() {
               >
                 {t('mockTest')}
               </Link>
-              <LangSegment lang={lang} onToggle={toggleLang} />
+              <LangSegmentView lang={lang} onToggle={toggleLang} />
               <UserButton
             appearance={clerkAppearance}
             userProfileProps={{ appearance: clerkAppearance }}
@@ -58,7 +59,7 @@ export function TopNav() {
             </>
           ) : (
             <>
-              <LangSegment lang={lang} onToggle={toggleLang} />
+              <LangSegmentView lang={lang} onToggle={toggleLang} />
               <Link
                 href="/sign-up"
                 className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
@@ -73,23 +74,3 @@ export function TopNav() {
   )
 }
 
-function LangSegment({ lang, onToggle }: { lang: Lang; onToggle: () => void }) {
-  return (
-    <div className="flex items-center rounded-full border border-border bg-card p-0.5 text-xs font-semibold tracking-wider">
-      {(['en', 'es'] as const).map((l) => (
-        <button
-          key={l}
-          type="button"
-          onClick={() => lang !== l && onToggle()}
-          className={`rounded-full px-2.5 py-0.5 transition ${
-            lang === l
-              ? 'bg-foreground text-background'
-              : 'text-muted hover:text-foreground'
-          }`}
-        >
-          {l.toUpperCase()}
-        </button>
-      ))}
-    </div>
-  )
-}

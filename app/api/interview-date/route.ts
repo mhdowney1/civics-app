@@ -2,6 +2,7 @@ import { auth } from '@clerk/nextjs/server'
 import { eq } from 'drizzle-orm'
 import { db } from '@/db/client'
 import { usersMeta } from '@/db/schema'
+import { ensureUsersMeta } from '@/lib/server-settings'
 
 export async function POST(req: Request) {
   const { userId } = await auth()
@@ -14,6 +15,7 @@ export async function POST(req: Request) {
     return new Response('Invalid date format', { status: 400 })
   }
 
+  await ensureUsersMeta(userId)
   await db
     .update(usersMeta)
     .set({ interviewDate: date })

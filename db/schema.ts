@@ -66,6 +66,10 @@ export const usersMeta = pgTable(
     zip: text('zip'),
     dailyGoal: integer('daily_goal').default(10),
     fontSize: text('font_size'),
+    // 65 or older with a green card for 20+ years: studies the 20 starred
+    // questions, and the mock test asks 10 with 6 to pass.
+    rule6520: boolean('rule_6520').notNull().default(false),
+    onboardedAt: timestamp('onboarded_at'),
     createdAt: timestamp('created_at').defaultNow(),
   },
   (table) => ({
@@ -111,6 +115,8 @@ export const mockTests = pgTable('mock_tests', {
   score: integer('score').notNull(),
   total: integer('total').notNull(),
   passed: boolean('passed').notNull(),
+  // 'standard' (20 questions, 12 to pass) or '6520' (10 starred, 6 to pass)
+  mode: text('mode').notNull().default('standard'),
   takenAt: timestamp('taken_at').defaultNow().notNull(),
 })
 

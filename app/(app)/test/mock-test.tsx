@@ -14,23 +14,30 @@ import { useLanguage } from '@/lib/use-language'
 import { getCategoryName } from '@/lib/category-names'
 import { BuyBox, Check } from '@/components/buy-box'
 import { LandingPrice } from '@/components/price-text'
+import { MOCK_MODES, type MockMode } from '@/lib/mock-modes'
+import { LOCATION_QUESTION_IDS, getPersonalizedAnswers, useStoredLocation } from '@/lib/location-answers'
 
 interface Result {
   question: Question
   correct: boolean
 }
 
-const PASS_THRESHOLD = 12
-
 type Paywall = { expressEnabled: boolean } | null
 
 export function MockTest({
   questions,
+  mode = 'standard',
+  zip = null,
   paywall = null,
 }: {
   questions: Question[]
+  mode?: MockMode
+  // The account's ZIP, so location questions show the user's own officials.
+  zip?: string | null
   paywall?: Paywall
 }) {
+  const passThreshold = MOCK_MODES[mode].pass
+  const location = useStoredLocation(zip)
   const router = useRouter()
   const t = useTranslations('test')
   const [lang] = useLanguage()
@@ -64,12 +71,12 @@ export function MockTest({
     const next = [...results, { question: current, correct }]
     if (index + 1 >= total) {
       const score = next.filter((r) => r.correct).length
-      const passed = score >= PASS_THRESHOLD
-      track('mock_test_completed', { total, correct: score, passed })
+      const passed = score >= passThreshold
+      track('mock_test_completed', { total, correct: score, passed, mode })
       fetch('/api/tests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ score, total }),
+        body: JSON.stringify({ score, total, mode }),
       })
       setResults(next)
       setFinished(true)
@@ -84,6 +91,7 @@ export function MockTest({
     return (
       <TestSummary
         results={results}
+        passThreshold={passThreshold}
         paywall={paywall}
         onRetake={() => {
           setIndex(0)
@@ -111,7 +119,7 @@ export function MockTest({
       <header className="mb-4">
         <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-muted">
           <span>{t('progressLabel', { n: index + 1, total })}</span>
-          <span>{t('passHint', { threshold: PASS_THRESHOLD })}</span>
+          <span>{t('passHint', { threshold: passThreshold })}</span>
         </div>
         <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-card">
           <div
@@ -140,7 +148,9 @@ export function MockTest({
             <div className="animate-fade-in">
               <p className="mb-2 text-xs uppercase tracking-wider text-muted">{t('answers')}</p>
               <ul className="space-y-2">
-                {(lang === 'es' ? (current.answersEs ?? current.answers) : current.answers).map((a, i) => (
+                {((location && LOCATION_QUESTION_IDS.has(current.id) && getPersonalizedAnswers(current.id, location)) ||
+                  (lang === 'es' ? (current.answersEs ?? current.answers) : current.answers)
+                ).map((a, i) => (
                   <li key={i} className="rounded-xl border border-confident/20 bg-confident/5 px-4 py-3 text-base text-foreground">
                     {a}
                   </li>
@@ -211,20 +221,23 @@ export function MockTest({
 
 function TestSummary({
   results,
+  passThreshold,
   paywall,
   onRetake,
 }: {
   results: Result[]
+  passThreshold: number
   paywall: Paywall
   onRetake: () => void
 }) {
   const t = useTranslations('test')
   const [lang] = useLanguage()
   const score = results.filter((r) => r.correct).length
-  const passed = score >= PASS_THRESHOLD
+  const passed = score >= passThreshold
   const wrong = results.filter((r) => !r.correct)
 
   useEffect(() => {
+    if (paywall) track('paywall_viewed', { placement: 'paywall', passed })
     if (passed) fireConfetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -246,7 +259,7 @@ function TestSummary({
           {passed ? t('pass') : t('fail')}
         </p>
         <p className="mt-1 text-sm text-muted">
-          {t('passThreshold', { threshold: PASS_THRESHOLD, total: results.length })}
+          {t('passThreshold', { threshold: passThreshold, total: results.length })}
         </p>
       </div>
 
