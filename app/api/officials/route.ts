@@ -98,14 +98,38 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'lookup failed' }, { status: 502 })
   }
 
-  const data = (await res.json()) as WimrResponse
-  const members = data.results ?? []
+  let members: WimrMember[]
+  try {
+    members = ((await res.json()) as WimrResponse).results ?? []
+  } catch {
+    return NextResponse.json({ error: 'lookup failed' }, { status: 502 })
+  }
+  if (members.length === 0) {
+    return NextResponse.json({ error: 'not_found' }, { status: 404 })
+  }
 
-  const senators = members.filter((m) => m.district === '').map((m) => m.name)
-  const representative = members.find((m) => m.district !== '')?.name ?? ''
-  const state = members[0]?.state ?? ''
+  const senators = [...new Set(members.filter((m) => m.district === '').map((m) => m.name))]
+  // A ZIP can cross congressional districts; return them all so the user can
+  // pick theirs. `representative` stays the first one for older callers.
+  const seen = new Set<string>()
+  const representatives = members
+    .filter((m) => m.district !== '')
+    .filter((m) => (seen.has(m.name) ? false : (seen.add(m.name), true)))
+    .map((m) => ({ name: m.name, district: m.district, state: m.state }))
+  const representative = representatives[0]?.name ?? ''
+  const state = representatives[0]?.state ?? members[0]?.state ?? ''
+  // DC and the territories have no governor and no U.S. senators; the
+  // empty strings are shown as such in the UI.
   const governor = GOVERNORS[state] ?? ''
   const stateCapital = STATE_CAPITALS[state] ?? ''
 
-  return NextResponse.json({ senators, representative, governor, stateCapital, state })
+  return NextResponse.json({
+    senators,
+    representative,
+    representatives,
+    multipleDistricts: representatives.length > 1,
+    governor,
+    stateCapital,
+    state,
+  })
 }

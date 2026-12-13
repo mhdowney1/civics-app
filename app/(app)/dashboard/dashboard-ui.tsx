@@ -26,6 +26,9 @@ interface DashboardUIProps {
   weakCount: number
   paid: boolean
   paidParam: boolean
+  // Paid but hasn't finished (or skipped) onboarding yet.
+  needsSetup: boolean
+  rule6520: boolean
   recentTests: TestRun[]
   totalQuestions: number
   starredCount: number
@@ -44,6 +47,8 @@ export function DashboardUI({
   weakCount,
   paid,
   paidParam,
+  needsSetup,
+  rule6520,
   recentTests,
   totalQuestions,
   starredCount,
@@ -87,7 +92,7 @@ export function DashboardUI({
         totalQuestions={totalQuestions}
       />
 
-      {studied === 0 && <OnboardingCard t={t} />}
+      {needsSetup ? <FinishSetupCard /> : studied === 0 && <OnboardingCard t={t} />}
 
       <section className="mb-10 grid grid-cols-3 gap-3 sm:gap-4">
         <Stat label={t('confident')} value={confident} color="text-confident" />
@@ -98,18 +103,26 @@ export function DashboardUI({
       <section className="mb-8">
         <h2 className="mb-3 font-display text-xl font-semibold">{t('studyModes')}</h2>
         <div className="flex flex-col gap-4">
-          <StudyCard
-            href="/study"
-            title={t('allQuestionsTitle')}
-            description={t('allQuestionsDesc')}
-            badge={t('questionsCount', { n: totalQuestions })}
-          />
-          <StudyCard
-            href="/study?mode=starred"
-            title={t('starredTitle')}
-            description={t('starredDesc')}
-            badge={t('questionsCount', { n: starredCount })}
-          />
+          {/* 65/20 users study the starred list first. */}
+          {(rule6520 ? ['starred', 'all'] : ['all', 'starred']).map((key) =>
+            key === 'all' ? (
+              <StudyCard
+                key={key}
+                href="/study"
+                title={t('allQuestionsTitle')}
+                description={t('allQuestionsDesc')}
+                badge={t('questionsCount', { n: totalQuestions })}
+              />
+            ) : (
+              <StudyCard
+                key={key}
+                href="/study?mode=starred"
+                title={t('starredTitle')}
+                description={t('starredDesc')}
+                badge={t('questionsCount', { n: starredCount })}
+              />
+            ),
+          )}
           <StudyCard
             href="/study?mode=weak"
             title={t('needsPracticeTitle')}
@@ -293,5 +306,21 @@ function OnboardingCard({ t }: { t: (key: string) => string }) {
         {t('onboardingCta')}
       </Link>
     </div>
+  )
+}
+
+function FinishSetupCard() {
+  const t = useTranslations('onboarding')
+  return (
+    <section className="mb-10 rounded-3xl bg-primary p-6 text-primary-foreground">
+      <h2 className="font-display text-2xl font-semibold">{t('finishTitle')}</h2>
+      <p className="mt-2 opacity-85">{t('finishDesc')}</p>
+      <Link
+        href="/onboarding"
+        className="mt-5 inline-block rounded-2xl bg-card px-6 py-3 font-semibold text-foreground transition hover:opacity-90"
+      >
+        {t('finishCta')}
+      </Link>
+    </section>
   )
 }

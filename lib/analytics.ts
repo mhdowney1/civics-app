@@ -13,6 +13,11 @@ type EventName =
   | 'express_checkout_cancelled'
   | 'express_checkout_confirm_failed'
   | 'user_feedback_submitted'
+  | 'paywall_viewed'
+  | 'claim_succeeded'
+  | 'claim_failed'
+  | 'onboarding_step_completed'
+  | 'onboarding_completed'
 
 type EventProperties = Record<string, unknown>
 

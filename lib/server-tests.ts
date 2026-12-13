@@ -8,6 +8,7 @@ export type TestRun = {
   score: number
   total: number
   passed: boolean
+  mode: string
   takenAt: string
 }
 
@@ -25,6 +26,7 @@ export async function getRecentTests(limit = 5): Promise<TestRun[]> {
     score: r.score,
     total: r.total,
     passed: r.passed,
+    mode: r.mode,
     takenAt: r.takenAt.toISOString(),
   }))
 }
@@ -42,6 +44,7 @@ export async function getAllTests(): Promise<TestRun[]> {
     score: r.score,
     total: r.total,
     passed: r.passed,
+    mode: r.mode,
     takenAt: r.takenAt.toISOString(),
   }))
 }

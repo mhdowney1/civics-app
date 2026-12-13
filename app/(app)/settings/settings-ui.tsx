@@ -11,11 +11,12 @@ interface Props {
   zip: string | null
   dailyGoal: number | null
   fontSize: string | null
+  rule6520: boolean
   interviewDate: string | null
   userEmail: string
 }
 
-export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: initialFontSize, interviewDate, userEmail }: Props) {
+export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: initialFontSize, rule6520: initialRule6520, interviewDate, userEmail }: Props) {
   const t = useTranslations('settings')
   const locale = useLocale()
   const router = useRouter()
@@ -31,6 +32,7 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
 
   const [dailyGoal, setDailyGoalState] = useState<number>(initialGoal ?? 10)
   const [fontSize, setFontSizeState] = useState<FontSize>((initialFontSize as FontSize) ?? 'normal')
+  const [rule6520, setRule6520State] = useState(initialRule6520)
 
   // Seed localStorage from DB on new device
   useEffect(() => {
@@ -76,6 +78,15 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ dailyGoal: goal }),
+    })
+  }
+
+  async function saveRule6520(value: boolean) {
+    setRule6520State(value)
+    await fetch('/api/settings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rule6520: value }),
     })
   }
 
@@ -156,6 +167,25 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
           ))}
         </div>
         <p className="mt-2 text-xs text-muted">{t('dailyGoalSet', { n: dailyGoal })}</p>
+      </Section>
+
+      {/* 65/20 rule */}
+      <Section title={t('rule6520Title')}>
+        <p className="mb-3 text-sm text-muted">{t('rule6520Desc')}</p>
+        <div className="flex w-fit items-center rounded-full border border-border bg-background p-0.5">
+          {([false, true] as const).map((value) => (
+            <button
+              key={String(value)}
+              onClick={() => saveRule6520(value)}
+              aria-pressed={rule6520 === value}
+              className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+                rule6520 === value ? 'bg-foreground text-background' : 'text-muted hover:text-foreground'
+              }`}
+            >
+              {value ? t('rule6520On') : t('rule6520Off')}
+            </button>
+          ))}
+        </div>
       </Section>
 
       {/* Font size */}

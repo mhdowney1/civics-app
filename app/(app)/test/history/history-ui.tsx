@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
 import type { TestRun } from '@/lib/server-tests'
 
-const PASS_THRESHOLD = 12
 
 export function HistoryUI({ runs }: { runs: TestRun[] }) {
   const t = useTranslations('history')
@@ -91,8 +90,8 @@ function ScoreChart({ runs, label, oldest, latest }: { runs: TestRun[]; label: s
       <p className="mb-4 text-xs uppercase tracking-wider text-muted">{label}</p>
       <div className="flex h-20 items-end gap-1.5">
         {displayed.map((run) => {
-          const pct = (run.score / max) * 100
-          const isPass = run.score >= PASS_THRESHOLD
+          const pct = (run.score / (run.total || max)) * 100
+          const isPass = run.passed
           return (
             <div
               key={run.id}
@@ -131,6 +130,11 @@ function RunRow({ run, locale, pass, fail }: { run: TestRun; locale: string; pas
       <span className="text-sm text-muted">{date}</span>
       <span className="font-display text-sm font-semibold">
         {run.score} / {run.total}
+        {run.mode === '6520' && (
+          <span className="ml-2 rounded-full bg-background px-2 py-0.5 font-sans text-xs font-semibold text-muted ring-1 ring-border">
+            65/20
+          </span>
+        )}
       </span>
       <span
         className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${

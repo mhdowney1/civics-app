@@ -36,7 +36,7 @@ export default async function WelcomePage() {
       </div>
 
       <Link
-        href="/dashboard?paid=1"
+        href="/onboarding"
         className="mt-8 block rounded-2xl bg-primary px-6 py-4 text-center font-display text-lg font-semibold text-primary-foreground transition hover:opacity-90"
       >
         {t('welcomeContinue')}

@@ -8,7 +8,8 @@ import { saveProgress } from '@/lib/progress-client'
 import { track } from '@/lib/analytics'
 import { FeedbackPrompt } from '@/components/feedback-prompt'
 import { SpeakerButton } from '@/components/speaker-button'
-import { getStoredLocation, setStoredLocation, clearStoredLocation, type LocationData } from '@/lib/location'
+import { getStoredLocation, clearStoredLocation, type LocationData } from '@/lib/location'
+import { LOCATION_QUESTION_IDS, getPersonalizedAnswers, lookupOfficials, saveLocation } from '@/lib/location-answers'
 import { fireConfetti } from '@/lib/confetti'
 import { useLanguage } from '@/lib/use-language'
 import { getCategoryName } from '@/lib/category-names'
@@ -359,16 +360,6 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
   )
 }
 
-const LOCATION_QUESTION_IDS = new Set([23, 29, 61, 62])
-
-function getPersonalizedAnswers(questionId: number, location: LocationData): string[] | null {
-  if (questionId === 23) return location.senators.length ? location.senators : null
-  if (questionId === 29) return location.representative ? [location.representative] : null
-  if (questionId === 61) return location.governor ? [location.governor] : null
-  if (questionId === 62) return location.stateCapital ? [location.stateCapital] : null
-  return null
-}
-
 function AnswerPanel({
   question,
   showAll,
@@ -463,18 +454,15 @@ function ZipPrompt({ onSaved }: { onSaved: (data: LocationData) => void }) {
     }
     setLoading(true)
     setError('')
-    try {
-      const res = await fetch(`/api/officials?zip=${zip}`)
-      if (!res.ok) throw new Error('lookup failed')
-      const data = await res.json() as Omit<LocationData, 'zip'>
-      const locationData: LocationData = { zip, ...data }
-      setStoredLocation(locationData)
-      onSaved(locationData)
-    } catch {
+    const result = await lookupOfficials(zip)
+    if (result.ok) {
+      // Also saves the ZIP on the account, so the mock test and other
+      // devices get the same answers.
+      onSaved(await saveLocation(zip, result.officials))
+    } else {
       setError(t('zipLookupError'))
-    } finally {
-      setLoading(false)
     }
+    setLoading(false)
   }
 
   return (

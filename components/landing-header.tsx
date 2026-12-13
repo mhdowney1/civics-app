@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { useUser } from '@clerk/nextjs'
 import { useTranslations } from 'next-intl'
-import { useLanguage, type Lang } from '@/lib/use-language'
+import { useLanguage } from '@/lib/use-language'
+import { LangSegmentView } from '@/components/lang-segment'
 import { Wordmark } from '@/components/wordmark'
 
 export function LandingHeader() {
@@ -16,7 +17,7 @@ export function LandingHeader() {
     <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-6">
       <Wordmark />
       <nav className="flex items-center gap-3 text-sm text-muted">
-        <LangSegment lang={lang} onToggle={toggleLang} />
+        <LangSegmentView lang={lang} onToggle={toggleLang} />
         {isSignedIn ? (
           <>
             <Link href="/dashboard" className="hover:text-foreground">
@@ -42,23 +43,3 @@ export function LandingHeader() {
   )
 }
 
-function LangSegment({ lang, onToggle }: { lang: Lang; onToggle: () => void }) {
-  return (
-    <div className="flex items-center rounded-full border border-border bg-card p-0.5 text-xs font-semibold tracking-wider">
-      {(['en', 'es'] as const).map((l) => (
-        <button
-          key={l}
-          type="button"
-          onClick={() => lang !== l && onToggle()}
-          className={`rounded-full px-2.5 py-0.5 transition ${
-            lang === l
-              ? 'bg-foreground text-background'
-              : 'text-muted hover:text-foreground'
-          }`}
-        >
-          {l.toUpperCase()}
-        </button>
-      ))}
-    </div>
-  )
-}

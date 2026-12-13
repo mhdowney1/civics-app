@@ -10,6 +10,7 @@ import { getRecentTests } from '@/lib/server-tests'
 import { isPaid } from '@/lib/server-access'
 import { getServerStreak } from '@/lib/server-streak'
 import { getInterviewDate } from '@/lib/server-interview'
+import { getOnboardingState } from '@/lib/server-settings'
 import { DashboardUI } from './dashboard-ui'
 
 export const dynamic = 'force-dynamic'
@@ -21,13 +22,14 @@ export default async function DashboardPage({
   searchParams: Promise<{ paid?: string }>
 }) {
   const [{ userId }, { paid: paidParam }] = await Promise.all([auth(), searchParams])
-  const [user, progress, paid, recentTests, streak, interviewDate] = await Promise.all([
+  const [user, progress, paid, recentTests, streak, interviewDate, onboarding] = await Promise.all([
     currentUser(),
     getServerProgress(),
     userId ? isPaid(userId) : Promise.resolve(false),
     getRecentTests(3),
     userId ? getServerStreak(userId) : Promise.resolve({ streak: 0, lastStudied: null }),
     userId ? getInterviewDate(userId) : Promise.resolve(null),
+    userId ? getOnboardingState(userId) : Promise.resolve(null),
   ])
 
   const byId = new Map(progress.map((p) => [p.questionId, p]))
@@ -53,6 +55,8 @@ export default async function DashboardPage({
       weakCount={weakCount}
       paid={paid}
       paidParam={paidParam === '1'}
+      needsSetup={paid && !onboarding?.onboardedAt}
+      rule6520={onboarding?.rule6520 ?? false}
       recentTests={recentTests}
       totalQuestions={TOTAL_QUESTIONS}
       starredCount={STARRED_QUESTIONS.length}

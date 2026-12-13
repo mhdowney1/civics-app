@@ -3,10 +3,9 @@ import { NextResponse } from 'next/server'
 import { eq, desc } from 'drizzle-orm'
 import { db } from '@/db/client'
 import { mockTests } from '@/db/schema'
+import { MOCK_MODES, isMockMode } from '@/lib/mock-modes'
 
 export const runtime = 'nodejs'
-
-const PASS_THRESHOLD = 12
 
 export async function GET() {
   const { userId } = await auth()
@@ -26,6 +25,7 @@ export async function GET() {
       score: r.score,
       total: r.total,
       passed: r.passed,
+      mode: r.mode,
       takenAt: r.takenAt.toISOString(),
     })),
   )
@@ -37,13 +37,17 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'unauthenticated' }, { status: 401 })
   }
 
-  let body: { score: unknown; total: unknown }
+  let body: { score: unknown; total: unknown; mode?: unknown }
   try {
-    body = (await req.json()) as { score: unknown; total: unknown }
+    body = (await req.json()) as { score: unknown; total: unknown; mode?: unknown }
   } catch {
     return NextResponse.json({ error: 'invalid_json' }, { status: 400 })
   }
 
+  const mode = body.mode === undefined ? 'standard' : body.mode
+  if (!isMockMode(mode)) {
+    return NextResponse.json({ error: 'invalid_mode' }, { status: 400 })
+  }
   const score = Number(body.score)
   const total = Number(body.total)
   if (
@@ -60,7 +64,8 @@ export async function POST(req: Request) {
     userId,
     score,
     total,
-    passed: score >= PASS_THRESHOLD,
+    passed: score >= MOCK_MODES[mode].pass,
+    mode,
   })
 
   return NextResponse.json({ ok: true })
