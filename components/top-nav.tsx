@@ -1,34 +1,25 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { UserButton, useUser } from '@clerk/nextjs'
 import { useTranslations } from 'next-intl'
 import { useLanguage, type Lang } from '@/lib/use-language'
-import { getTheme, toggleTheme, type Theme } from '@/lib/theme'
+import { clerkAppearance } from '@/lib/clerk-appearance'
+import { Wordmark } from '@/components/wordmark'
 
 export function TopNav() {
   const { isSignedIn } = useUser()
   const [lang, toggleLang] = useLanguage()
   const t = useTranslations('nav')
-  const [theme, setTheme] = useState<Theme>('dark')
-
-  useEffect(() => {
-    setTheme(getTheme())
-  }, [])
-
-  function handleToggleTheme() {
-    setTheme(toggleTheme())
-  }
 
   return (
     <header className="sticky top-0 z-30 w-full border-b border-border bg-background/85 backdrop-blur pt-[env(safe-area-inset-top)]">
       <nav className="mx-auto flex w-full max-w-3xl items-center justify-between px-5 py-3">
         <Link
           href={isSignedIn ? '/dashboard' : '/'}
-          className="font-display text-lg font-semibold tracking-tight"
+          aria-label="Civics Study home"
         >
-          Civics Study
+          <Wordmark className="text-lg" />
         </Link>
         <div className="flex items-center gap-4 text-sm text-muted">
           {isSignedIn ? (
@@ -52,42 +43,9 @@ export function TopNav() {
                 {t('mockTest')}
               </Link>
               <LangSegment lang={lang} onToggle={toggleLang} />
-              <button
-                type="button"
-                onClick={handleToggleTheme}
-                className="rounded border border-border px-2 py-0.5 text-xs hover:border-foreground/40 hover:text-foreground"
-                aria-label={theme === 'dark' ? t('switchToLight') : t('switchToDark')}
-              >
-                {theme === 'dark' ? '☀︎' : '☾'}
-              </button>
               <UserButton
-            appearance={{
-
-              variables: {
-                colorBackground: '#1a1a1a',
-                colorNeutral: 'white',
-                colorPrimary: '#ffffff',
-                colorForeground: 'white',
-                colorInput: '#2a2a2a',
-                colorInputForeground: 'white',
-              },
-              elements: {
-                userButtonAvatarBox: 'h-8 w-8',
-                userButtonPopoverCard: 'border border-[#2a2a2a]',
-              },
-            }}
-            userProfileProps={{
-              appearance: {
-                variables: {
-                  colorBackground: '#1a1a1a',
-                  colorNeutral: 'white',
-                  colorPrimary: '#ffffff',
-                  colorForeground: 'white',
-                  colorInput: '#2a2a2a',
-                  colorInputForeground: 'white',
-                },
-              },
-            }}
+            appearance={clerkAppearance}
+            userProfileProps={{ appearance: clerkAppearance }}
           >
             <UserButton.MenuItems>
               <UserButton.Link
@@ -101,17 +59,9 @@ export function TopNav() {
           ) : (
             <>
               <LangSegment lang={lang} onToggle={toggleLang} />
-              <button
-                type="button"
-                onClick={handleToggleTheme}
-                className="rounded border border-border px-2 py-0.5 text-xs hover:border-foreground/40 hover:text-foreground"
-                aria-label={theme === 'dark' ? t('switchToLight') : t('switchToDark')}
-              >
-                {theme === 'dark' ? '☀︎' : '☾'}
-              </button>
               <Link
                 href="/sign-up"
-                className="rounded-full bg-confident px-3 py-1.5 text-xs font-semibold text-black"
+                className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
               >
                 {t('signUp')}
               </Link>

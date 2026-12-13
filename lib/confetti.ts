@@ -1,4 +1,4 @@
-const COLORS = ['#4ade80', '#ffffff', '#000000']
+const COLORS = ['#16233F', '#B8915A', '#B23B3B']
 
 export function fireConfetti(opts: {
   particleCount?: number

@@ -71,7 +71,7 @@ export function FeedbackPrompt({ trigger }: { trigger: Trigger }) {
       <button
         onClick={submit}
         disabled={!rating}
-        className="mt-3 rounded-xl bg-confident px-4 py-2 text-xs font-semibold text-black transition hover:opacity-90 disabled:opacity-40"
+        className="mt-3 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-40"
       >
         {t('send')}
       </button>

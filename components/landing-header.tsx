@@ -1,40 +1,24 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useUser } from '@clerk/nextjs'
 import { useTranslations } from 'next-intl'
 import { useLanguage, type Lang } from '@/lib/use-language'
-import { getTheme, toggleTheme, type Theme } from '@/lib/theme'
+import { Wordmark } from '@/components/wordmark'
 
 export function LandingHeader() {
   const { isSignedIn } = useUser()
   const [lang, toggleLang] = useLanguage()
   const t = useTranslations('nav')
-  const [theme, setTheme] = useState<Theme>('dark')
-
-  useEffect(() => {
-    setTheme(getTheme())
-  }, [])
 
   return (
     <header className="w-full pt-[env(safe-area-inset-top)]">
     <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-6">
-      <div className="font-display text-lg font-semibold tracking-tight">
-        Civics Study
-      </div>
+      <Wordmark />
       <nav className="flex items-center gap-3 text-sm text-muted">
         <LangSegment lang={lang} onToggle={toggleLang} />
         {isSignedIn ? (
           <>
-            <button
-              type="button"
-              onClick={() => setTheme(toggleTheme())}
-              className="rounded border border-border px-2 py-0.5 text-xs hover:border-foreground/40 hover:text-foreground"
-              aria-label={theme === 'dark' ? t('switchToLight') : t('switchToDark')}
-            >
-              {theme === 'dark' ? '☀︎' : '☾'}
-            </button>
             <Link href="/dashboard" className="hover:text-foreground">
               Dashboard →
             </Link>
@@ -46,7 +30,7 @@ export function LandingHeader() {
             </Link>
             <Link
               href="/sign-up"
-              className="rounded-full bg-confident px-3 py-1.5 text-xs font-semibold text-black"
+              className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
             >
               {t('signUp')}
             </Link>

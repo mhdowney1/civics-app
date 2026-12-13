@@ -96,15 +96,6 @@ export default async function LandingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[80vh] opacity-60"
-        style={{
-          background:
-            'radial-gradient(60% 50% at 50% 0%, rgba(74,222,128,0.18) 0%, rgba(15,15,15,0) 70%)',
-        }}
-      />
-
       <LandingHeader />
 
       {/* Hero */}
@@ -124,7 +115,7 @@ export default async function LandingPage() {
           {isSignedIn ? (
             <Link
               href="/dashboard"
-              className="rounded-2xl bg-confident px-6 py-3.5 font-display text-base font-semibold text-black transition hover:opacity-90"
+              className="rounded-2xl bg-primary px-6 py-3.5 font-display text-base font-semibold text-primary-foreground transition hover:opacity-90"
             >
               {t('hero.ctaDashboard')}
             </Link>
@@ -132,7 +123,7 @@ export default async function LandingPage() {
             <>
               <Link
                 href="/sign-up"
-                className="rounded-2xl bg-confident px-6 py-3.5 font-display text-base font-semibold text-black transition hover:opacity-90"
+                className="rounded-2xl bg-primary px-6 py-3.5 font-display text-base font-semibold text-primary-foreground transition hover:opacity-90"
               >
                 {t('hero.ctaSignUp')}
               </Link>
@@ -168,15 +159,15 @@ export default async function LandingPage() {
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-muted">
                 <li className="flex items-start gap-2">
-                  <span className="mt-px shrink-0 text-red-500/60">✕</span>
+                  <span className="mt-px shrink-0 text-muted">✕</span>
                   {t('problem.bad1')}
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="mt-px shrink-0 text-red-500/60">✕</span>
+                  <span className="mt-px shrink-0 text-muted">✕</span>
                   {t('problem.bad2')}
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="mt-px shrink-0 text-red-500/60">✕</span>
+                  <span className="mt-px shrink-0 text-muted">✕</span>
                   {t('problem.bad3')}
                 </li>
               </ul>
@@ -300,7 +291,7 @@ export default async function LandingPage() {
             </ul>
             <Link
               href="/sign-up"
-              className="mt-8 block rounded-2xl bg-confident px-6 py-3.5 text-center font-display text-base font-semibold text-black transition hover:opacity-90"
+              className="mt-8 block rounded-2xl bg-primary px-6 py-3.5 text-center font-display text-base font-semibold text-primary-foreground transition hover:opacity-90"
             >
               {t('pricing.paid.cta')}
             </Link>
@@ -382,7 +373,7 @@ export default async function LandingPage() {
             <div className="mt-8 flex flex-col items-center gap-3">
               <Link
                 href="/sign-up"
-                className="rounded-2xl bg-confident px-8 py-4 font-display text-base font-semibold text-black transition hover:opacity-90"
+                className="rounded-2xl bg-primary px-8 py-4 font-display text-base font-semibold text-primary-foreground transition hover:opacity-90"
               >
                 {t('cta.signUp')}
               </Link>

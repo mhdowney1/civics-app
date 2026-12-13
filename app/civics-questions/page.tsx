@@ -42,7 +42,7 @@ export default function CivicsQuestionsPage() {
         </p>
         <Link
           href="/sign-up"
-          className="mt-5 inline-block rounded-xl bg-confident px-5 py-3 font-display font-semibold text-black text-sm transition hover:opacity-90"
+          className="mt-5 inline-block rounded-xl bg-primary px-5 py-3 font-display font-semibold text-primary-foreground text-sm transition hover:opacity-90"
         >
           Practice all 128 free →
         </Link>
@@ -82,7 +82,7 @@ export default function CivicsQuestionsPage() {
         </p>
         <Link
           href="/sign-up"
-          className="mt-4 inline-block rounded-xl bg-confident px-6 py-3 font-display font-semibold text-black text-sm transition hover:opacity-90"
+          className="mt-4 inline-block rounded-xl bg-primary px-6 py-3 font-display font-semibold text-primary-foreground text-sm transition hover:opacity-90"
         >
           Start studying free →
         </Link>

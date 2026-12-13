@@ -42,7 +42,7 @@ export function CheckoutButton({
 
   const styles =
     variant === 'primary'
-      ? 'bg-confident text-white hover:opacity-90'
+      ? 'bg-primary text-primary-foreground hover:opacity-90'
       : 'border border-border hover:border-foreground/40'
 
   return (

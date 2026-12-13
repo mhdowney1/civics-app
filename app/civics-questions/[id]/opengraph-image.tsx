@@ -25,7 +25,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
     (
       <div
         style={{
-          background: '#0f0f0f',
+          background: '#F3EDE1',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -41,12 +41,12 @@ export default async function Image({ params }: { params: Promise<{ id: string }
               width: '8px',
               height: '8px',
               borderRadius: '50%',
-              background: '#4ade80',
+              background: '#B23B3B',
             }}
           />
           <span
             style={{
-              color: '#4ade80',
+              color: '#4B5468',
               fontSize: '14px',
               fontWeight: 600,
               letterSpacing: '0.2em',
@@ -60,7 +60,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <span
             style={{
-              color: '#666',
+              color: '#4B5468',
               fontSize: '16px',
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
@@ -70,7 +70,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
           </span>
           <div
             style={{
-              color: '#ffffff',
+              color: '#16233F',
               fontSize: '52px',
               fontWeight: 700,
               lineHeight: 1.1,
@@ -83,7 +83,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
 
         <div
           style={{
-            color: '#888',
+            color: '#4B5468',
             fontSize: '20px',
           }}
         >
