@@ -117,13 +117,15 @@ function ExpressButtons({ placement, onAvailabilityChange }: Props) {
   const [visible, setVisible] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const errorMessage = state.type === 'error' ? state.error.message : null
   useEffect(() => {
-    if (state.type !== 'error') return
+    if (errorMessage === null) return
     // A cached session may have expired or already been paid. Start fresh
     // next time; the card button stays available meanwhile.
     clearCachedCheckoutSecret()
     onAvailabilityChange?.(false)
-  }, [state.type, onAvailabilityChange])
+    track('express_checkout_unavailable', { placement, reason: 'checkout_error', message: errorMessage })
+  }, [errorMessage, onAvailabilityChange, placement])
 
   if (state.type === 'error') return null
 
@@ -159,7 +161,22 @@ function ExpressButtons({ placement, onAvailabilityChange }: Props) {
             const available = wallets.length > 0
             setVisible(available)
             onAvailabilityChange?.(available)
-            track('express_checkout_shown', { wallets, placement })
+            track(available ? 'express_checkout_shown' : 'express_checkout_unavailable', {
+              wallets,
+              placement,
+              reason: available ? undefined : 'no_wallets',
+              available_payment_methods: availablePaymentMethods ?? null,
+            })
+          }}
+          onLoadError={(event) => {
+            setVisible(false)
+            onAvailabilityChange?.(false)
+            track('express_checkout_unavailable', {
+              placement,
+              reason: 'load_error',
+              message: event.error?.message,
+              code: event.error?.code,
+            })
           }}
           onCancel={() => track('express_checkout_cancelled')}
           onConfirm={async (event) => {

@@ -12,6 +12,7 @@ type EventName =
   | 'express_checkout_confirmed'
   | 'express_checkout_cancelled'
   | 'express_checkout_confirm_failed'
+  | 'express_checkout_unavailable'
   | 'user_feedback_submitted'
   | 'paywall_viewed'
   | 'claim_succeeded'
