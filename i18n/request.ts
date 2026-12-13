@@ -1,13 +1,19 @@
 import { getRequestConfig } from 'next-intl/server'
 import { cookies, headers } from 'next/headers'
 
+// Picks whichever of English or Spanish the browser ranks higher, e.g.
+// "es-MX,es;q=0.9,en;q=0.8" -> es, "en-US,en;q=0.9,es;q=0.8" -> en.
 function detectLocale(acceptLanguage: string): 'en' | 'es' {
-  // Parse "es-MX,es;q=0.9,en-US;q=0.8,en;q=0.7" → check for any 'es' preference
-  return acceptLanguage
-    .split(',')
-    .some((tag) => tag.trim().toLowerCase().startsWith('es'))
-    ? 'es'
-    : 'en'
+  let best: { lang: 'en' | 'es'; q: number } | null = null
+  for (const part of acceptLanguage.split(',')) {
+    const [tag = '', ...params] = part.trim().toLowerCase().split(';')
+    const lang = tag.startsWith('es') ? 'es' : tag.startsWith('en') ? 'en' : null
+    if (!lang) continue
+    const qParam = params.map((p) => p.trim()).find((p) => p.startsWith('q='))
+    const q = qParam ? Number.parseFloat(qParam.slice(2)) || 0 : 1
+    if (!best || q > best.q) best = { lang, q }
+  }
+  return best?.lang ?? 'en'
 }
 
 export default getRequestConfig(async () => {
