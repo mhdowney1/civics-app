@@ -7,6 +7,7 @@ import { LandingHeader } from '@/components/landing-header'
 import { LandingPrice, LandingPriceText } from '@/components/price-text'
 import { BuyBox, Check } from '@/components/buy-box'
 import { CheckoutButton } from '@/components/checkout-button'
+import { StickyBuyBar } from '@/components/sticky-buy-bar'
 import { isPaid } from '@/lib/server-access'
 import { isExpressCheckoutEnabled } from '@/lib/express-checkout'
 import { getAnonymousDistinctId } from '@/lib/posthog-distinct-id'
@@ -121,7 +122,7 @@ export default async function LandingPage() {
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{t('hero.sub')}</p>
         </div>
 
-        <div className="rounded-3xl border border-border bg-card p-6 shadow-[0_24px_60px_rgba(22,35,63,0.10)] sm:p-7">
+        <div id="hero-buy" className="rounded-3xl border border-border bg-card p-6 shadow-[0_24px_60px_rgba(22,35,63,0.10)] sm:p-7">
           {paid ? (
             <Link
               href="/dashboard"
@@ -331,19 +332,14 @@ export default async function LandingPage() {
         </div>
       </footer>
 
-      {/* Sticky buy bar on phones */}
+      {/* Sticky buy bar on phones, shown once the hero buy box is scrolled past */}
       {!paid && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 px-5 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 backdrop-blur sm:hidden">
-          <div className="flex items-center gap-4">
-            <div className="shrink-0">
-              <p className="font-display text-xl font-semibold leading-none">
-                <LandingPrice />
-              </p>
-              <p className="mt-1 text-xs text-muted">{t('sticky.priceSub')}</p>
-            </div>
-            <CheckoutButton placement="sticky" className="py-3.5" />
-          </div>
-        </div>
+        <StickyBuyBar watchId="hero-buy">
+          <p className="font-display text-xl font-semibold leading-none">
+            <LandingPrice />
+          </p>
+          <p className="mt-1 text-xs text-muted">{t('sticky.priceSub')}</p>
+        </StickyBuyBar>
       )}
     </main>
   )
