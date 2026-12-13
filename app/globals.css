@@ -1,31 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0f0f0f;
-  --color-card: #1a1a1a;
-  --color-border: #2a2a2a;
-  --color-foreground: #ffffff;
-  --color-muted: #888888;
-  --color-confident: #4ade80;
-  --color-needs-practice: #fbbf24;
-  --color-unseen: #6b7280;
-  --font-display: var(--font-syne);
-  --font-sans: var(--font-dm-sans);
+  /* Union & Parchment palette. Light only. */
+  --color-background: #F3EDE1; /* parchment */
+  --color-card: #FBF8F2;
+  --color-border: #DDD3BF;
+  --color-foreground: #16233F; /* ink navy */
+  --color-muted: #4B5468;
+  --color-primary: #16233F;
+  --color-primary-foreground: #FBF8F2;
+  --color-accent: #B8915A; /* brass: decoration, or on navy only (fails contrast as text on parchment) */
+  --color-brand-red: #B23B3B; /* logo accent only, never errors or wrong answers */
+  --color-confident: #2F6B4F;
+  --color-needs-practice: #A1661A;
+  --color-unseen: #8A8F9C;
+  --font-display: var(--font-newsreader);
+  --font-sans: var(--font-public-sans);
 }
 
 :root.font-large  { font-size: 112.5%; }
 :root.font-larger { font-size: 125%; }
-
-:root.light {
-  --color-background: #ffffff;
-  --color-card: #f4f4f5;
-  --color-border: #e4e4e7;
-  --color-foreground: #09090b;
-  --color-muted: #71717a;
-  --color-confident: #16a34a;
-  --color-needs-practice: #d97706;
-  --color-unseen: #9ca3af;
-}
 
 html,
 body {
@@ -34,7 +28,7 @@ body {
 }
 
 body {
-  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -43,8 +37,8 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.01em;
+  font-family: var(--font-newsreader), Georgia, ui-serif, serif;
+  letter-spacing: -0.005em;
 }
 
 @keyframes fade-in {
@@ -77,7 +71,7 @@ h4 {
 }
 
 ::selection {
-  background: rgba(74, 222, 128, 0.25);
+  background: rgba(184, 145, 90, 0.3);
   color: var(--color-foreground);
 }
 

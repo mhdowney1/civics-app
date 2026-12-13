@@ -115,7 +115,7 @@ function ExpressButtons({ onAvailabilityChange }: Props) {
           }}
         />
       </div>
-      {error && <p className="mt-3 text-center text-sm text-red-500">{error}</p>}
+      {error && <p className="mt-3 text-center text-sm text-brand-red">{error}</p>}
     </div>
   )
 }

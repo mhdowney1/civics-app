@@ -68,7 +68,7 @@ export default async function ResultsPage({ searchParams }: Props) {
       <div className="mt-6 w-full space-y-3">
         <Link
           href="/sign-up"
-          className="block w-full rounded-2xl bg-confident px-5 py-4 text-center font-display font-semibold text-black transition hover:opacity-90"
+          className="block w-full rounded-2xl bg-primary px-5 py-4 text-center font-display font-semibold text-primary-foreground transition hover:opacity-90"
         >
           Practice free — all 128 questions →
         </Link>

@@ -12,7 +12,7 @@ export function GET(req: Request) {
     (
       <div
         style={{
-          background: '#0f0f0f',
+          background: '#F3EDE1',
           width: '1200px',
           height: '630px',
           display: 'flex',
@@ -28,12 +28,12 @@ export function GET(req: Request) {
               width: '8px',
               height: '8px',
               borderRadius: '50%',
-              background: '#4ade80',
+              background: '#B23B3B',
             }}
           />
           <span
             style={{
-              color: '#4ade80',
+              color: '#4B5468',
               fontSize: '14px',
               fontWeight: 600,
               letterSpacing: '0.2em',
@@ -46,13 +46,13 @@ export function GET(req: Request) {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <span
-            style={{ color: '#666', fontSize: '18px', letterSpacing: '0.1em', textTransform: 'uppercase' }}
+            style={{ color: '#4B5468', fontSize: '18px', letterSpacing: '0.1em', textTransform: 'uppercase' }}
           >
             US Civics Mock Test
           </span>
           <div
             style={{
-              color: '#ffffff',
+              color: '#16233F',
               fontSize: '96px',
               fontWeight: 700,
               lineHeight: 1,
@@ -63,7 +63,7 @@ export function GET(req: Request) {
           </div>
           <div
             style={{
-              color: passed ? '#4ade80' : '#f87171',
+              color: passed ? '#2F6B4F' : '#A1661A',
               fontSize: '32px',
               fontWeight: 700,
             }}
@@ -72,7 +72,7 @@ export function GET(req: Request) {
           </div>
         </div>
 
-        <div style={{ color: '#888', fontSize: '20px' }}>
+        <div style={{ color: '#4B5468', fontSize: '20px' }}>
           Think you can beat this? Practice free at civicsstudy.com
         </div>
       </div>

@@ -9,7 +9,7 @@ export default function Image() {
     (
       <div
         style={{
-          background: '#0f0f0f',
+          background: '#F3EDE1',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -32,12 +32,12 @@ export default function Image() {
               width: '10px',
               height: '10px',
               borderRadius: '50%',
-              background: '#4ade80',
+              background: '#B23B3B',
             }}
           />
           <span
             style={{
-              color: '#4ade80',
+              color: '#4B5468',
               fontSize: '16px',
               fontWeight: 600,
               letterSpacing: '0.2em',
@@ -51,7 +51,7 @@ export default function Image() {
           style={{
             display: 'flex',
             flexDirection: 'column',
-            color: '#ffffff',
+            color: '#16233F',
             fontSize: '72px',
             fontWeight: 700,
             lineHeight: 1.05,
@@ -64,7 +64,7 @@ export default function Image() {
         </div>
         <div
           style={{
-            color: '#888888',
+            color: '#4B5468',
             fontSize: '28px',
             fontWeight: 400,
             lineHeight: 1.4,
