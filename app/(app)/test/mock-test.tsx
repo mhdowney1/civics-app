@@ -12,6 +12,8 @@ import { SpeakerButton } from '@/components/speaker-button'
 import { fireConfetti } from '@/lib/confetti'
 import { useLanguage } from '@/lib/use-language'
 import { getCategoryName } from '@/lib/category-names'
+import { BuyBox, Check } from '@/components/buy-box'
+import { LandingPrice } from '@/components/price-text'
 
 interface Result {
   question: Question
@@ -20,7 +22,15 @@ interface Result {
 
 const PASS_THRESHOLD = 12
 
-export function MockTest({ questions }: { questions: Question[] }) {
+type Paywall = { expressEnabled: boolean } | null
+
+export function MockTest({
+  questions,
+  paywall = null,
+}: {
+  questions: Question[]
+  paywall?: Paywall
+}) {
   const router = useRouter()
   const t = useTranslations('test')
   const [lang] = useLanguage()
@@ -74,6 +84,7 @@ export function MockTest({ questions }: { questions: Question[] }) {
     return (
       <TestSummary
         results={results}
+        paywall={paywall}
         onRetake={() => {
           setIndex(0)
           setResults([])
@@ -200,9 +211,11 @@ export function MockTest({ questions }: { questions: Question[] }) {
 
 function TestSummary({
   results,
+  paywall,
   onRetake,
 }: {
   results: Result[]
+  paywall: Paywall
   onRetake: () => void
 }) {
   const t = useTranslations('test')
@@ -237,6 +250,34 @@ function TestSummary({
         </p>
       </div>
 
+      {paywall && (
+        <section className="mt-6 rounded-3xl border border-border bg-card p-6 shadow-[0_24px_60px_rgba(22,35,63,0.10)] sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted">{t('paywallLabel')}</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold leading-tight tracking-tight">
+            {t('paywallH2')}
+          </h2>
+          <ul className="mt-4 space-y-2">
+            {[t('paywallFeature1'), t('paywallFeature2'), t('paywallFeature3')].map((f) => (
+              <li key={f} className="flex items-center gap-2.5">
+                <Check className="text-confident" />
+                {f}
+              </li>
+            ))}
+          </ul>
+          <p className="mb-4 mt-5 flex items-baseline gap-3">
+            <span className="font-display text-4xl font-semibold tracking-tight">
+              <LandingPrice />
+            </span>
+            <span className="text-sm text-muted">{t('paywallPriceSub')}</span>
+          </p>
+          <BuyBox
+            placement="paywall"
+            expressEnabled={paywall.expressEnabled}
+            tryFree={{ href: '/study', label: t('paywallNotNow') }}
+          />
+        </section>
+      )}
+
       {wrong.length > 0 && (
         <section className="mt-8">
           <h2 className="mb-3 font-display text-lg font-semibold">
@@ -270,13 +311,15 @@ function TestSummary({
         </section>
       )}
 
-      <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <button
-          onClick={onRetake}
-          className="rounded-2xl border border-border bg-card px-5 py-4 font-display font-semibold transition hover:border-confident/40"
-        >
-          {t('retake')}
-        </button>
+      <div className={`mt-8 grid grid-cols-1 gap-3 ${paywall ? '' : 'sm:grid-cols-2'}`}>
+        {!paywall && (
+          <button
+            onClick={onRetake}
+            className="rounded-2xl border border-border bg-card px-5 py-4 font-display font-semibold transition hover:border-confident/40"
+          >
+            {t('retake')}
+          </button>
+        )}
         <Link
           href="/dashboard"
           className="rounded-2xl border border-confident/40 bg-confident/10 px-5 py-4 text-center font-display font-semibold text-confident transition hover:bg-confident/15"
