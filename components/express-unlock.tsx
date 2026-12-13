@@ -53,7 +53,7 @@ export function clearCachedCheckoutSecret() {
   } catch {}
 }
 
-function getClientSecret(onAlreadyPaid: () => void): Promise<string> {
+function getClientSecret(onAlreadyPaid: () => void, placement?: string): Promise<string> {
   if (pendingSecret) return pendingSecret
   const cached = readCachedSecret()
   if (cached) {
@@ -64,7 +64,7 @@ function getClientSecret(onAlreadyPaid: () => void): Promise<string> {
   pendingSecret = fetch('/api/checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ui: 'elements', referralCode: refCode ?? undefined }),
+    body: JSON.stringify({ ui: 'elements', referralCode: refCode ?? undefined, placement }),
   })
     .then(async (res) => {
       const data = await res.json()
@@ -93,7 +93,7 @@ function getClientSecret(onAlreadyPaid: () => void): Promise<string> {
 export default function ExpressUnlock({ placement, onAvailabilityChange }: Props) {
   const router = useRouter()
   const [clientSecret] = useState(() =>
-    getClientSecret(() => router.replace('/dashboard')),
+    getClientSecret(() => router.replace('/dashboard'), placement),
   )
 
   if (!stripePromise) return null
@@ -138,10 +138,13 @@ function ExpressButtons({ placement, onAvailabilityChange }: Props) {
             buttonHeight: 55,
             buttonTheme: undefined,
             // One button: the device's own wallet first. Without an explicit
-            // order Stripe could fill the single slot with Link, Amazon Pay or
-            // Klarna instead of Apple Pay / Google Pay. Those stay available
-            // on the hosted card checkout.
-            layout: { maxRows: 1, maxColumns: 1, overflow: 'never' },
+            // order Stripe could fill the slot with Link, Amazon Pay or Klarna
+            // instead of Apple Pay / Google Pay. Those stay available on the
+            // hosted card checkout. overflow must be 'auto' with a row limit
+            // (Stripe rejects 'never' unless maxRows is 0, and the button then
+            // fails to render at all); 'auto' adds a "more options" link when
+            // the device has more than one wallet.
+            layout: { maxRows: 1, maxColumns: 1, overflow: 'auto' },
             paymentMethodOrder: ['apple_pay', 'google_pay', 'link'],
             paymentMethods: {
               applePay: 'always',

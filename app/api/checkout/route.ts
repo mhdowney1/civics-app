@@ -44,9 +44,15 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as {
     referralCode?: unknown
     ui?: unknown
+    placement?: unknown
   }
   const referralCode = typeof body.referralCode === 'string' ? body.referralCode : undefined
   const ui: CheckoutUi = body.ui === 'elements' ? 'elements' : 'hosted'
+  // Where "Back" on Stripe's hosted checkout returns to: the page the buyer
+  // came from, not /billing (which is inside the app shell).
+  const placement = typeof body.placement === 'string' ? body.placement : ''
+  const cancelPath =
+    placement === 'billing' ? '/billing' : placement === 'paywall' ? '/dashboard' : '/'
 
   let price
   try {
@@ -97,7 +103,7 @@ export async function POST(req: Request) {
       : {
           ...common,
           success_url: `${base}/billing/complete?session_id={CHECKOUT_SESSION_ID}`,
-          cancel_url: `${base}/billing`,
+          cancel_url: `${base}${cancelPath}`,
           locale: 'auto',
         },
   )
