@@ -71,7 +71,7 @@ const jsonLd = {
       name: 'Michael Downey',
       url: 'https://vampcreatives.com',
       description:
-        'Built this app while studying for his own USCIS naturalization interview. Passed 12/12 on May 20, 2026.',
+        'Built this app while studying for his own USCIS naturalization interview. Originally from Ireland. Practiced with this app for two weeks and passed the civics test 12 out of 12 in May 2026.',
     },
   ],
 }
@@ -261,6 +261,10 @@ export default async function LandingPage() {
             <span>
               <span className="block font-semibold">{t('founder.name')}</span>
               <span className="block text-sm text-muted">{t('founder.role')}</span>
+              <span className="mt-1 flex items-center gap-1.5 text-sm text-muted">
+                <IrishFlag />
+                {t('founder.origin')}
+              </span>
             </span>
           </figcaption>
         </figure>
@@ -342,5 +346,16 @@ export default async function LandingPage() {
         </div>
       )}
     </main>
+  )
+}
+
+// Inline SVG rather than the flag emoji, which Windows shows as the letters "IE".
+function IrishFlag() {
+  return (
+    <svg aria-hidden="true" width="18" height="12" viewBox="0 0 3 2" className="shrink-0 rounded-[2px] ring-1 ring-border">
+      <rect width="1" height="2" x="0" fill="#169B62" />
+      <rect width="1" height="2" x="1" fill="#FFFFFF" />
+      <rect width="1" height="2" x="2" fill="#FF883E" />
+    </svg>
   )
 }
