@@ -2,6 +2,7 @@ import { auth, currentUser } from '@clerk/nextjs/server'
 import type Stripe from 'stripe'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
+import { googleCheckoutMetadata } from '@/lib/google-conversions'
 import { metaCheckoutMetadata } from '@/lib/meta-conversions'
 import { getPostHogClient } from '@/lib/posthog-server'
 import { getStripe, getBaseUrl } from '@/lib/stripe'
@@ -67,6 +68,7 @@ export async function POST(req: Request) {
   const email = user?.emailAddresses?.[0]?.emailAddress
   const base = getBaseUrl()
   const cookieStore = await cookies()
+  const getCookie = (name: string) => cookieStore.get(name)?.value
 
   const referralCouponId = process.env.STRIPE_REFERRAL_COUPON_ID
   const discountOptions: Pick<
@@ -87,7 +89,8 @@ export async function POST(req: Request) {
       priceVariant: price.variant,
       checkoutUi: ui,
       ...(referralCode && { referralCode }),
-      ...metaCheckoutMetadata(req.headers, (name) => cookieStore.get(name)?.value),
+      ...metaCheckoutMetadata(req.headers, getCookie),
+      ...googleCheckoutMetadata(req.headers, getCookie),
     },
     ...discountOptions,
     automatic_tax: { enabled: true },

@@ -6,6 +6,7 @@ import { db } from '@/db/client'
 import { payments, usersMeta, referrals } from '@/db/schema'
 import { getPostHogClient } from '@/lib/posthog-server'
 import { sendEmail, paymentReceiptEmail } from '@/lib/email'
+import { sendGooglePurchase } from '@/lib/google-conversions'
 import { sendMetaPurchase } from '@/lib/meta-conversions'
 import { getStripe } from '@/lib/stripe'
 import { resolveCheckoutUser } from '@/lib/checkout-user'
@@ -100,7 +101,9 @@ export async function fulfillCheckoutSession(
 
   // Report the sale to the ad platform it came from, after the response so the
   // buyer and Stripe never wait on it.
-  after(() => sendMetaPurchase(session, userId, paidAt))
+  after(() =>
+    Promise.all([sendMetaPurchase(session, userId, paidAt), sendGooglePurchase(session, paidAt)]),
+  )
 
   const userRow = await db
     .select({ email: usersMeta.email, firstName: usersMeta.firstName })
