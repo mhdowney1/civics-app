@@ -115,7 +115,7 @@ export async function fulfillCheckoutSession(
   if (userRow[0]) {
     await sendEmail(
       userRow[0].email,
-      'You\'re unlocked — unlimited mock tests on civicsstudy.com',
+      'You\'re unlocked: unlimited mock tests on Civics Study',
       paymentReceiptEmail(userRow[0].firstName),
     )
   }

@@ -64,7 +64,7 @@ export async function GET(req: Request) {
   for (const user of candidates) {
     await sendEmail(
       user.email,
-      'Your citizenship prep is waiting — 5 minutes today keeps you on track',
+      'Your citizenship prep is waiting. 5 minutes today keeps you on track',
       reEngagementEmail(user.firstName),
     )
     await db.insert(emailSequences).values({

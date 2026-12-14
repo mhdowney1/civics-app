@@ -80,7 +80,7 @@ export async function POST(req: Request) {
   // Accounts created by pay-first checkout already got the payment receipt,
   // so skip the free-tier welcome email for them.
   if (public_metadata?.source !== 'checkout') {
-    await sendEmail(email, 'You\'re all set — start studying for your civics test', welcomeEmail(first_name))
+    await sendEmail(email, 'You\'re all set to start studying for your civics test', welcomeEmail(first_name))
   }
 
   return NextResponse.json({ received: true })
