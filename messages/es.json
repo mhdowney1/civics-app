@@ -399,5 +399,12 @@
     "finishDesc": "Tres preguntas rápidas para que tu práctica coincida con tu estado y tu fecha de entrevista.",
     "finishCta": "Terminar configuración",
     "vacant": "Escaño vacante actualmente"
+  },
+  "auth": {
+    "panelTitle": "Tu cuenta gratis",
+    "benefit1": "Tu progreso se guarda en todos tus dispositivos",
+    "benefit2": "Una entrevista de práctica gratis, respondida en voz alta",
+    "benefit3": "Las 128 preguntas oficiales, en inglés y español",
+    "panelNote": "No necesitas contraseña. Te enviamos un código por correo para iniciar sesión."
   }
 }

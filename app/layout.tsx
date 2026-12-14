@@ -8,6 +8,8 @@ import { OfflineSync } from '@/components/offline-sync'
 import { ServiceWorkerRegister } from '@/components/sw-register'
 import { organizationJsonLd, jsonLdScript } from '@/lib/structured-data'
 import { clerkAppearance } from '@/lib/clerk-appearance'
+import { getClerkLocalization } from '@/lib/clerk-localization'
+import { getLocale } from 'next-intl/server'
 import './globals.css'
 
 // Fonts are committed in app/fonts (latin subset, from @fontsource) rather than
@@ -83,14 +85,14 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const cookieStore = await cookies()
+  const [cookieStore, locale] = await Promise.all([cookies(), getLocale()])
   const fontSizeCookie = cookieStore.get('civics:font-size')?.value
   const fontSizeClass = fontSizeCookie === 'larger' ? ' font-larger' : fontSizeCookie === 'large' ? ' font-large' : ''
 
   return (
-    <ClerkProvider appearance={clerkAppearance}>
+    <ClerkProvider appearance={clerkAppearance} localization={getClerkLocalization(locale)}>
       <html
-        lang="en"
+        lang={locale}
         className={`${newsreader.variable} ${publicSans.variable} h-full antialiased${fontSizeClass}`}
         suppressHydrationWarning
       >
