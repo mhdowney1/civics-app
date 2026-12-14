@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { track } from '@/lib/analytics'
 import { usePriceTestPrice } from '@/components/price-text'
+import { useCheckoutEventProps } from '@/components/use-checkout-event-props'
 
 export type CheckoutPlacement = 'hero' | 'pricing' | 'sticky' | 'billing' | 'paywall'
 
@@ -26,13 +27,14 @@ export function CheckoutButton({
 }) {
   const t = useTranslations('billing')
   const router = useRouter()
+  const checkoutEventProps = useCheckoutEventProps()
   const fallbackPrice = usePriceTestPrice()
   const shownPrice = price ?? fallbackPrice
   const [loading, setLoading] = useState(false)
 
   async function handleClick() {
     setLoading(true)
-    track('checkout_initiated', { checkout_ui: 'hosted', placement })
+    track('checkout_initiated', { checkout_ui: 'hosted', placement, ...checkoutEventProps() })
     const refCode = localStorage.getItem('ref_code')
     try {
       const res = await fetch('/api/checkout', {
