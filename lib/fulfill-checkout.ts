@@ -92,6 +92,7 @@ export async function fulfillCheckoutSession(
       stripe_session_id: session.id,
       price_variant: session.metadata?.priceVariant,
       checkout_ui: session.metadata?.checkoutUi,
+      guest: !session.metadata?.userId,
     },
   })
 

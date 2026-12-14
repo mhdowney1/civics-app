@@ -10,6 +10,7 @@ import {
   useCheckoutElements,
 } from '@stripe/react-stripe-js/checkout'
 import { track } from '@/lib/analytics'
+import { useCheckoutEventProps } from '@/components/use-checkout-event-props'
 
 const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
 // Created once at module scope, per Stripe's guidance.
@@ -114,6 +115,7 @@ export default function ExpressUnlock({ placement, onAvailabilityChange }: Props
 function ExpressButtons({ placement, onAvailabilityChange }: Props) {
   const t = useTranslations('billing')
   const state = useCheckoutElements()
+  const checkoutEventProps = useCheckoutEventProps()
   const [visible, setVisible] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -185,6 +187,13 @@ function ExpressButtons({ placement, onAvailabilityChange }: Props) {
           onConfirm={async (event) => {
             if (state.type !== 'success') return
             setError(null)
+            // Stripe gives no click event here, so wallet buyers enter the
+            // purchase funnel when they approve the payment.
+            track('checkout_initiated', {
+              checkout_ui: 'elements',
+              placement,
+              ...checkoutEventProps(),
+            })
             track('express_checkout_confirmed', { wallet: event.expressPaymentType, placement })
             const result = await state.checkout.confirm({
               expressCheckoutConfirmEvent: event,
