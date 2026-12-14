@@ -18,6 +18,7 @@ interface Props {
 
 export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: initialFontSize, rule6520: initialRule6520, interviewDate, userEmail }: Props) {
   const t = useTranslations('settings')
+  const tf = useTranslations('landing.footer')
   const locale = useLocale()
   const router = useRouter()
   const [, startTransition] = useTransition()
@@ -250,6 +251,10 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
           </>
         )}
       </Section>
+
+      <Link href="/privacy" className="text-sm text-muted underline hover:text-foreground">
+        {tf('privacy')}
+      </Link>
     </div>
   )
 }

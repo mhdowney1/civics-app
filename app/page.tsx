@@ -318,6 +318,9 @@ export default async function LandingPage() {
           <Link href="/civics-questions" className="underline underline-offset-2 hover:text-foreground">
             {t('footer.questions')}
           </Link>
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+            {t('footer.privacy')}
+          </Link>
           <span>
             {t('footer.builtBy')}{' '}
             <a

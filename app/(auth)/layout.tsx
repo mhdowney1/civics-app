@@ -1,7 +1,9 @@
 import Link from 'next/link'
+import { getTranslations } from 'next-intl/server'
 import { Wordmark } from '@/components/wordmark'
 
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
+export default async function AuthLayout({ children }: { children: React.ReactNode }) {
+  const t = await getTranslations('landing.footer')
   return (
     <div className="flex min-h-screen flex-col">
       <header className="w-full border-b border-border pt-[env(safe-area-inset-top)]">
@@ -12,6 +14,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </div>
       </header>
       {children}
+      <footer className="px-6 pb-8 text-center text-xs text-muted">
+        <Link href="/privacy" className="underline hover:text-foreground">
+          {t('privacy')}
+        </Link>
+      </footer>
     </div>
   )
 }
