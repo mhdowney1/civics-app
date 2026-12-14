@@ -12,6 +12,7 @@ import { isPaid } from '@/lib/server-access'
 import { isExpressCheckoutEnabled } from '@/lib/express-checkout'
 import { getAnonymousDistinctId } from '@/lib/posthog-distinct-id'
 import { getQuestionById } from '@/lib/questions'
+import { DEFAULT_PRICE_VARIANT, PRICE_VARIANTS } from '@/lib/pricing'
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -25,7 +26,12 @@ const jsonLd = {
       operatingSystem: 'Web',
       offers: [
         { '@type': 'Offer', name: 'Free study mode', price: '0', priceCurrency: 'USD' },
-        { '@type': 'Offer', name: 'Full access (one-time)', price: '12.99', priceCurrency: 'USD' },
+        {
+          '@type': 'Offer',
+          name: 'Full access (one-time)',
+          price: (PRICE_VARIANTS[DEFAULT_PRICE_VARIANT].cents / 100).toFixed(2),
+          priceCurrency: 'USD',
+        },
       ],
       description:
         'The oral-format practice tool for the 128-question 2025 USCIS civics test. Mock interviews that stop at 12 correct or 9 wrong, audio playback, and progress tracking.',

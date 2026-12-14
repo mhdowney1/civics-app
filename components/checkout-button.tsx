@@ -28,8 +28,8 @@ export function CheckoutButton({
   const t = useTranslations('billing')
   const router = useRouter()
   const checkoutEventProps = useCheckoutEventProps()
-  const fallbackPrice = usePriceTestPrice()
-  const shownPrice = price ?? fallbackPrice
+  const testPrice = usePriceTestPrice()
+  const shownPrice = price ?? testPrice.price
   const [loading, setLoading] = useState(false)
 
   async function handleClick() {
@@ -75,7 +75,13 @@ export function CheckoutButton({
     >
       {loading
         ? t('redirecting')
-        : label ?? (variant === 'secondary' ? t('payWithCard') : t('unlockButton', { price: shownPrice }))}
+        : label ?? (variant === 'secondary' ? (
+            t('payWithCard')
+          ) : (
+            <span className={price || testPrice.ready ? '' : 'invisible'}>
+              {t('unlockButton', { price: shownPrice })}
+            </span>
+          ))}
     </button>
   )
 }
