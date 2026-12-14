@@ -2,7 +2,9 @@ import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
 import {
   AD_COOKIE_MAX_AGE_SECONDS,
+  GOOGLE_CLICK_COOKIE,
   META_CLICK_COOKIE,
+  googleClickValue,
   hasPrivacySignal,
   metaClickValue,
 } from '@/lib/ad-attribution'
@@ -35,21 +37,25 @@ export default clerkMiddleware(async (auth, req) => {
     await auth.protect()
   }
 
-  // Landing from a Meta ad: remember the click so a purchase can be reported.
-  if (process.env.META_PIXEL_ID && !hasPrivacySignal(req.headers)) {
-    const click = metaClickValue(
-      req.nextUrl.searchParams,
-      req.cookies.get(META_CLICK_COOKIE)?.value,
-    )
-    if (click) {
+  // Landing from an ad: remember the click so a purchase can be reported.
+  if (!hasPrivacySignal(req.headers)) {
+    const params = req.nextUrl.searchParams
+    const metaClick = process.env.META_PIXEL_ID
+      ? metaClickValue(params, req.cookies.get(META_CLICK_COOKIE)?.value)
+      : null
+    const googleClick = process.env.GOOGLE_ADS_CUSTOMER_ID ? googleClickValue(params) : null
+
+    if (metaClick || googleClick) {
       const res = NextResponse.next()
-      res.cookies.set(META_CLICK_COOKIE, click, {
+      const options = {
         path: '/',
         maxAge: AD_COOKIE_MAX_AGE_SECONDS,
         sameSite: 'lax',
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-      })
+      } as const
+      if (metaClick) res.cookies.set(META_CLICK_COOKIE, metaClick, options)
+      if (googleClick) res.cookies.set(GOOGLE_CLICK_COOKIE, googleClick, options)
       return res
     }
   }

@@ -5,6 +5,7 @@
 // purchase is shared.
 
 export const META_CLICK_COOKIE = 'civics-fbc'
+export const GOOGLE_CLICK_COOKIE = 'civics-gclick'
 
 export const AD_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 90
 
@@ -30,6 +31,25 @@ export function parseMetaClick(value: string | undefined): string | null {
   return value && value.length <= 500 && /^fb\.1\.\d{13}\.[A-Za-z0-9_.-]+$/.test(value)
     ? value
     : null
+}
+
+// Google uses one of three click ids, depending on the device. Stored as
+// "<type>:<id>". Returns null when the landing URL has none.
+const GOOGLE_CLICK_TYPES = ['gclid', 'gbraid', 'wbraid'] as const
+type GoogleClick = { type: (typeof GOOGLE_CLICK_TYPES)[number]; id: string }
+
+export function googleClickValue(params: URLSearchParams): string | null {
+  for (const type of GOOGLE_CLICK_TYPES) {
+    const id = params.get(type)
+    if (id && CLICK_ID.test(id)) return `${type}:${id}`
+  }
+  return null
+}
+
+export function parseGoogleClick(value: string | undefined): GoogleClick | null {
+  const [prefix, id] = value?.split(':') ?? []
+  const type = GOOGLE_CLICK_TYPES.find((known) => known === prefix)
+  return type && id && CLICK_ID.test(id) ? { type, id } : null
 }
 
 // Global Privacy Control: the browser is asking not to have data shared.

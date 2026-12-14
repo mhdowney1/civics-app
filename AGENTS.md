@@ -109,3 +109,9 @@ Purchases are reported from the server by `lib/fulfill-checkout.ts`, only in the
 | `META_PIXEL_ID` | Meta | Dataset (pixel) ID from Events Manager |
 | `META_CAPI_ACCESS_TOKEN` | Meta | Conversions API token from the dataset's settings (secret) |
 | `META_TEST_EVENT_CODE` | Meta | Optional. Sends Stripe test-mode purchases to the Test Events tab. Without it they are not sent |
+| `GOOGLE_ADS_CUSTOMER_ID` | Google | Google Ads account ID (10 digits) |
+| `GOOGLE_ADS_CONVERSION_ACTION_ID` | Google | ID of the "Purchase" conversion action (type: Website, import from clicks) |
+| `GOOGLE_ADS_SERVICE_ACCOUNT_EMAIL` | Google | Service account with access to the Google Ads account and the Data Manager API |
+| `GOOGLE_ADS_SERVICE_ACCOUNT_KEY` | Google | That service account's `private_key` (secret) |
+
+Stripe test-mode purchases are sent to Google with `validateOnly`, so they are checked but never recorded.
