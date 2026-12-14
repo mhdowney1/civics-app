@@ -5,7 +5,6 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
 import { CheckoutButton, type CheckoutPlacement } from '@/components/checkout-button'
-import { usePriceTestPrice } from '@/components/price-text'
 
 const ExpressUnlock = dynamic(() => import('@/components/express-unlock'), { ssr: false })
 
@@ -21,15 +20,13 @@ export function BuyBox({
 }: {
   placement: CheckoutPlacement
   expressEnabled: boolean
-  // Server-resolved price; falls back to the visitor's price-test price.
+  // Server-resolved price. CheckoutButton uses the price-test price without it.
   price?: string
   showTrust?: boolean
   tryFree?: { href: string; label: string }
 }) {
   const t = useTranslations('landing')
   const tb = useTranslations('billing')
-  const fallbackPrice = usePriceTestPrice()
-  const shownPrice = price ?? fallbackPrice
 
   // Only create a Checkout Session once the buy box is close to the screen.
   const ref = useRef<HTMLDivElement>(null)
@@ -65,7 +62,7 @@ export function BuyBox({
         </p>
       )}
       <CheckoutButton
-        price={shownPrice}
+        price={price}
         placement={placement}
         variant={walletsAvailable ? 'secondary' : 'primary'}
       />

@@ -10,7 +10,7 @@ import { usePriceTestPrice } from '@/components/price-text'
 // us follow up by email) first, with buying as the smaller second option.
 export function GuestSignupPrompt({ onDismiss }: { onDismiss?: () => void }) {
   const t = useTranslations('study')
-  const price = usePriceTestPrice()
+  const { price, ready } = usePriceTestPrice()
   const pathname = usePathname()
   const search = useSearchParams().toString()
   // Come back to the same study session after signing up.
@@ -31,7 +31,7 @@ export function GuestSignupPrompt({ onDismiss }: { onDismiss?: () => void }) {
             ),
           })}
         </p>
-        <p className="text-muted">
+        <p className={`text-muted ${ready ? '' : 'invisible'}`}>
           {t.rich('guestUnlock', {
             price,
             link: (chunks) => (
