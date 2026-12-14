@@ -1,6 +1,6 @@
 import { Resend } from 'resend'
 
-const FROM = 'US Civics Study <hello@mail.civicsstudy.com>'
+const FROM = 'Civics Study <hello@mail.civicsstudy.com>'
 const BASE_URL = 'https://civicsstudy.com'
 
 function getResend() {
@@ -32,34 +32,74 @@ export async function sendEmail(to: string, subject: string, html: string, reply
   }
 }
 
-function base(content: string): string {
+// Union & Parchment palette, matching app/globals.css. Email clients need the
+// colors inline, so they are repeated here.
+const C = {
+  parchment: '#F3EDE1',
+  card: '#FBF8F2',
+  border: '#DDD3BF',
+  ink: '#16233F',
+  muted: '#4B5468',
+  red: '#B23B3B',
+}
+// Webfonts don't load in most email clients: Georgia stands in for Newsreader.
+const SERIF = "Newsreader,Georgia,'Times New Roman',serif"
+const SANS = "'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+
+// Names and messages are typed by users, so never put them in HTML as they are.
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+}
+
+// Email-only sign-ups have no name, so the heading has to work without one.
+function withName(heading: string, firstName: string | null): string {
+  const name = firstName?.trim()
+  return name ? `${heading}, ${escapeHtml(name)}` : heading
+}
+
+// `preview` is the line inboxes show after the subject.
+function base(preview: string, content: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>US Civics Study</title>
+  <meta name="color-scheme" content="light" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>Civics Study</title>
 </head>
-<body style="margin:0;padding:0;background:#F3EDE1;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F3EDE1;padding:40px 16px;">
-    <tr><td align="center">
-      <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;">
+<body style="margin:0;padding:0;background:${C.parchment};font-family:${SANS};">
+  <div style="display:none;max-height:0;overflow:hidden;">${preview}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.parchment};">
+    <tr><td align="center" style="padding:32px 16px;">
+      <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">
         <tr>
-          <td style="background:#16233F;padding:24px 32px;">
-            <span style="color:#B8915A;font-size:13px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;">● US Civics Study</span>
+          <td style="padding:0 4px 20px;">
+            <table role="presentation" cellpadding="0" cellspacing="0">
+              <tr>
+                <td style="padding-right:12px;vertical-align:middle;">
+                  <a href="${BASE_URL}"><img src="${BASE_URL}/icons/icon-192.png" width="40" height="40" alt="" style="display:block;border:0;border-radius:9px;" /></a>
+                </td>
+                <td style="vertical-align:middle;">
+                  <a href="${BASE_URL}" style="font-family:${SERIF};font-size:22px;font-weight:600;letter-spacing:-0.01em;color:${C.ink};text-decoration:none;">Civics Study<span style="color:${C.red};">.</span></a>
+                </td>
+              </tr>
+            </table>
           </td>
         </tr>
         <tr>
-          <td style="padding:32px;">
+          <td style="background:${C.card};border:1px solid ${C.border};border-radius:20px;padding:32px 28px;">
             ${content}
           </td>
         </tr>
         <tr>
-          <td style="padding:20px 32px;border-top:1px solid #e5e5e5;">
-            <p style="margin:0;color:#999;font-size:12px;line-height:1.5;">
-              civicsstudy.com — Free civics test prep for the USCIS naturalization interview.<br/>
-              Not affiliated with USCIS. <a href="${BASE_URL}/sign-in" style="color:#999;">Manage account</a>
-            </p>
+          <td style="padding:20px 4px 0;font-size:13px;line-height:1.6;color:${C.muted};">
+            Practice for the oral civics test at <a href="${BASE_URL}" style="color:${C.muted};">civicsstudy.com</a>.<br/>
+            Not affiliated with USCIS or the US government.
           </td>
         </tr>
       </table>
@@ -69,93 +109,127 @@ function base(content: string): string {
 </html>`
 }
 
+function h1(text: string): string {
+  return `<h1 style="margin:0 0 16px;font-family:${SERIF};font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-0.01em;color:${C.ink};">${text}</h1>`
+}
+
+function p(text: string): string {
+  return `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:${C.ink};">${text}</p>`
+}
+
+// Smaller closing note.
+function note(text: string): string {
+  return `<p style="margin:0;font-size:14px;line-height:1.6;color:${C.muted};">${text}</p>`
+}
+
+function list(items: string[]): string {
+  return `<ul style="margin:0 0 16px;padding-left:20px;font-size:16px;line-height:1.6;color:${C.ink};">
+    ${items.map((item) => `<li style="margin:0 0 8px;">${item}</li>`).join('\n    ')}
+  </ul>`
+}
+
+function panel(content: string): string {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 8px;">
+    <tr><td style="background:${C.parchment};border-radius:14px;padding:20px 24px 12px;">${content}</td></tr>
+  </table>`
+}
+
 function btn(text: string, url: string): string {
-  return `<table cellpadding="0" cellspacing="0" style="margin:24px 0;">
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0;">
     <tr>
-      <td style="background:#16233F;border-radius:8px;">
-        <a href="${url}" style="display:inline-block;padding:14px 28px;color:#FBF8F2;font-weight:700;font-size:15px;text-decoration:none;">${text}</a>
+      <td style="background:${C.ink};border-radius:14px;">
+        <a href="${url}" style="display:inline-block;padding:15px 28px;font-size:16px;font-weight:600;color:${C.card};text-decoration:none;">${text}</a>
       </td>
     </tr>
   </table>`
 }
 
 export function welcomeEmail(firstName: string | null): string {
-  const name = firstName ?? 'there'
-  return base(`
-    <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;color:#16233F;line-height:1.2;">Hi ${name} 👋</h1>
-    <p style="margin:0 0 20px;color:#444;font-size:16px;line-height:1.6;">You're all set to start studying for the US citizenship civics test.</p>
-    <p style="margin:0 0 20px;color:#444;font-size:16px;line-height:1.6;">The best way to start: go through all 128 questions once, marking each as "got it" or "needs practice." It takes about 20–30 minutes and gives you a clear picture of where you stand.</p>
-    ${btn('Start studying now →', `${BASE_URL}/dashboard`)}
-    <p style="margin:0;color:#999;font-size:14px;line-height:1.6;"><strong style="color:#444;">Tip:</strong> The test is oral — an officer asks you questions and you answer out loud. This app is built to mimic that exact format.</p>
-  `)
+  return base(
+    'Start with all 128 questions. It takes about 20 to 30 minutes.',
+    `
+    ${h1(withName('Welcome', firstName))}
+    ${p("You're all set to start studying for the US citizenship civics test.")}
+    ${p('The best way to start: go through all 128 questions once and mark each one as “Confident” or “Needs practice”. It takes about 20 to 30 minutes and shows you clearly where you stand.')}
+    ${btn('Start studying', `${BASE_URL}/dashboard`)}
+    ${note('<strong>Tip:</strong> The test is oral. An officer asks you questions and you answer out loud, so practice out loud too.')}
+  `,
+  )
 }
 
 export function nudgeEmail(firstName: string | null): string {
-  const name = firstName ?? 'there'
-  return base(`
-    <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;color:#16233F;line-height:1.2;">Quick check-in, ${name}</h1>
-    <p style="margin:0 0 20px;color:#444;font-size:16px;line-height:1.6;">Have you tried the mock test yet? It's 20 questions — the same format as the real USCIS interview. You need 12 right to pass.</p>
-    <p style="margin:0 0 20px;color:#444;font-size:16px;line-height:1.6;">Your first mock test is free. Give it a try and see exactly where you stand before the real thing.</p>
-    ${btn('Take the mock test →', `${BASE_URL}/test`)}
-    <p style="margin:0;color:#999;font-size:14px;line-height:1.6;">Already studied? Great — keep going. The more you practice, the more confident you'll feel walking into that interview.</p>
-  `)
+  return base(
+    'Your first mock test is free.',
+    `
+    ${h1(withName('Quick check-in', firstName))}
+    ${p('Have you tried the mock test yet? It works like the real interview: up to 20 questions, and 12 correct to pass.')}
+    ${p('Your first one is free. Try it and see where you stand before the real thing.')}
+    ${btn('Take the mock test', `${BASE_URL}/test`)}
+    ${note("Already studied? Great, keep going. The more you practice, the more confident you'll feel in your interview.")}
+  `,
+  )
 }
 
 export function reEngagementEmail(firstName: string | null): string {
-  const name = firstName ?? 'there'
-  return base(`
-    <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;color:#16233F;line-height:1.2;">Your prep is waiting, ${name}</h1>
-    <p style="margin:0 0 20px;color:#444;font-size:16px;line-height:1.6;">It's been a few days since you last studied. Even 5 minutes of practice today keeps the questions fresh in your mind.</p>
-    <p style="margin:0 0 20px;color:#444;font-size:16px;line-height:1.6;">The USCIS interview isn't just about knowing the answers — it's about being able to recall them calmly under pressure. Daily practice makes that easy.</p>
-    ${btn('Resume studying →', `${BASE_URL}/dashboard`)}
-    <p style="margin:0;color:#999;font-size:14px;line-height:1.6;">You've already put in the work to sign up. Don't let that effort go to waste — 5 minutes a day is all it takes to stay sharp.</p>
-  `)
+  return base(
+    'Five minutes today keeps the answers fresh.',
+    `
+    ${h1(withName('Your prep is waiting', firstName))}
+    ${p("It's been a few days since you last studied. Even 5 minutes today keeps the questions fresh in your mind.")}
+    ${p('In the interview you need to remember the answers calmly, out loud. A little practice each day makes that much easier.')}
+    ${btn('Continue studying', `${BASE_URL}/dashboard`)}
+    ${note('Your progress is saved, so you can pick up where you left off.')}
+  `,
+  )
 }
 
 export function studyTipEmail(firstName: string | null): string {
-  const name = firstName ?? 'there'
-  return base(`
-    <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;color:#16233F;line-height:1.2;">A few things to help you pass, ${name}</h1>
-    <p style="margin:0 0 16px;color:#444;font-size:16px;line-height:1.6;">You've been at this for a couple of weeks. Here are the most important things to know before your interview:</p>
-    <ul style="margin:0 0 20px;padding-left:20px;color:#444;font-size:16px;line-height:1.8;">
-      <li><strong>The officer asks up to 20 questions</strong> — you need 12 correct to pass (60%).</li>
-      <li><strong>Any acceptable answer counts</strong> — most questions have multiple valid answers.</li>
-      <li><strong>The test stops early</strong> — once you hit 12 correct, you pass right there.</li>
-      <li><strong>Speak clearly and confidently</strong> — it's okay to pause before answering.</li>
-    </ul>
-    ${btn('Take a mock test →', `${BASE_URL}/test`)}
-    <p style="margin:0;color:#999;font-size:14px;line-height:1.6;">Unlimited mock tests are available for a one-time unlock. No subscription, no recurring charges.</p>
-  `)
+  return base(
+    'Four things to know before your interview.',
+    `
+    ${h1(withName('Tips to help you pass', firstName))}
+    ${p('Here are the most important things to know before your interview:')}
+    ${list([
+      '<strong>The officer asks up to 20 questions.</strong> You need 12 correct to pass.',
+      '<strong>The test stops early.</strong> Once you have 12 correct, you pass right there.',
+      '<strong>Many questions have more than one right answer.</strong> You only need to give what the question asks for.',
+      "<strong>Take your time.</strong> It's okay to pause before you answer.",
+    ])}
+    ${btn('Take a mock test', `${BASE_URL}/test`)}
+    ${note('Unlimited mock tests are available for a one-time unlock. No subscription, no recurring charges.')}
+  `,
+  )
 }
 
 export function contactFormEmail(userEmail: string, message: string): string {
-  return base(`
-    <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#16233F;line-height:1.2;">New message from a user</h1>
-    <p style="margin:0 0 20px;color:#999;font-size:14px;">From: <strong style="color:#444;">${userEmail}</strong></p>
-    <div style="background:#f9f9f9;border-radius:8px;padding:20px 24px;margin:0 0 20px;">
-      <p style="margin:0;color:#333;font-size:15px;line-height:1.7;white-space:pre-wrap;">${message}</p>
-    </div>
-    <p style="margin:0;color:#999;font-size:13px;">Reply to this email to respond directly to the user.</p>
-  `)
+  return base(
+    `From ${escapeHtml(userEmail)}`,
+    `
+    ${h1('New message from a user')}
+    ${p(`From: <strong>${escapeHtml(userEmail)}</strong>`)}
+    ${panel(`<p style="margin:0 0 8px;font-size:16px;line-height:1.6;color:${C.ink};white-space:pre-wrap;">${escapeHtml(message)}</p>`)}
+    ${note('Reply to this email to answer them directly.')}
+  `,
+  )
 }
 
 export function paymentReceiptEmail(firstName: string | null): string {
-  const name = firstName ?? 'there'
-  return base(`
-    <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;color:#16233F;line-height:1.2;">You're unlocked, ${name} ✓</h1>
-    <p style="margin:0 0 20px;color:#444;font-size:16px;line-height:1.6;">Your one-time payment is confirmed. You now have unlimited access to mock tests — take as many as you need until you feel completely ready.</p>
-    <table cellpadding="0" cellspacing="0" style="margin:0 0 24px;width:100%;background:#f9f9f9;border-radius:8px;">
-      <tr><td style="padding:20px 24px;">
-        <p style="margin:0 0 8px;font-size:13px;color:#999;text-transform:uppercase;letter-spacing:0.1em;">What's included</p>
-        <ul style="margin:0;padding-left:20px;color:#333;font-size:15px;line-height:2;">
-          <li>Unlimited mock tests</li>
-          <li>Detailed progress analytics</li>
-          <li>All 128 official USCIS questions</li>
-          <li>Works offline, no subscription</li>
-        </ul>
-      </td></tr>
-    </table>
-    ${btn('Go to dashboard →', `${BASE_URL}/dashboard`)}
-    <p style="margin:0;color:#999;font-size:14px;line-height:1.6;">Good luck with your interview. You've got this.</p>
-  `)
+  return base(
+    'Your payment is confirmed. Take as many mock tests as you need.',
+    `
+    ${h1(withName("You're unlocked", firstName))}
+    ${p('Your one-time payment is confirmed. Take as many mock tests as you need until you feel ready.')}
+    ${panel(`
+      <p style="margin:0 0 12px;font-size:14px;font-weight:600;color:${C.muted};">What's included</p>
+      ${list([
+        'Unlimited mock tests',
+        'Detailed progress tracking',
+        'All 128 official USCIS questions',
+        'Works offline, with no subscription',
+      ])}
+    `)}
+    ${btn('Go to your dashboard', `${BASE_URL}/dashboard`)}
+    ${note("Good luck with your interview. You've got this.")}
+  `,
+  )
 }
