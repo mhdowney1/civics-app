@@ -1,5 +1,11 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
+import {
+  AD_COOKIE_MAX_AGE_SECONDS,
+  META_CLICK_COOKIE,
+  hasPrivacySignal,
+  metaClickValue,
+} from '@/lib/ad-attribution'
 
 // /billing and /billing/complete are public: anyone can pay first and get
 // their account afterwards.
@@ -27,6 +33,25 @@ export default clerkMiddleware(async (auth, req) => {
 
   if (isProtectedRoute(req)) {
     await auth.protect()
+  }
+
+  // Landing from a Meta ad: remember the click so a purchase can be reported.
+  if (process.env.META_PIXEL_ID && !hasPrivacySignal(req.headers)) {
+    const click = metaClickValue(
+      req.nextUrl.searchParams,
+      req.cookies.get(META_CLICK_COOKIE)?.value,
+    )
+    if (click) {
+      const res = NextResponse.next()
+      res.cookies.set(META_CLICK_COOKIE, click, {
+        path: '/',
+        maxAge: AD_COOKIE_MAX_AGE_SECONDS,
+        sameSite: 'lax',
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+      })
+      return res
+    }
   }
 })
 

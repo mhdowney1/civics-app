@@ -1,10 +1,12 @@
 import 'server-only'
+import { after } from 'next/server'
 import type Stripe from 'stripe'
 import { and, eq, ne, sql } from 'drizzle-orm'
 import { db } from '@/db/client'
 import { payments, usersMeta, referrals } from '@/db/schema'
 import { getPostHogClient } from '@/lib/posthog-server'
 import { sendEmail, paymentReceiptEmail } from '@/lib/email'
+import { sendMetaPurchase } from '@/lib/meta-conversions'
 import { getStripe } from '@/lib/stripe'
 import { resolveCheckoutUser } from '@/lib/checkout-user'
 
@@ -43,6 +45,7 @@ export async function fulfillCheckoutSession(
   const customerId =
     typeof session.customer === 'string' ? session.customer : session.customer?.id ?? null
 
+  const paidAt = new Date()
   const claimed = await db
     .insert(payments)
     .values({
@@ -51,7 +54,7 @@ export async function fulfillCheckoutSession(
       stripePaymentIntentId: paymentIntentId,
       stripeCustomerId: customerId,
       amountCents: session.amount_total,
-      paidAt: new Date(),
+      paidAt,
     })
     .onConflictDoUpdate({
       target: payments.userId,
@@ -60,7 +63,7 @@ export async function fulfillCheckoutSession(
         stripePaymentIntentId: paymentIntentId,
         stripeCustomerId: customerId,
         amountCents: session.amount_total,
-        paidAt: new Date(),
+        paidAt,
       },
       setWhere: ne(payments.status, 'paid'),
     })
@@ -94,6 +97,10 @@ export async function fulfillCheckoutSession(
       checkout_ui: session.metadata?.checkoutUi,
     },
   })
+
+  // Report the sale to the ad platform it came from, after the response so the
+  // buyer and Stripe never wait on it.
+  after(() => sendMetaPurchase(session, userId, paidAt))
 
   const userRow = await db
     .select({ email: usersMeta.email, firstName: usersMeta.firstName })

@@ -97,3 +97,15 @@ This catches pre-render errors (e.g. OG image bugs) before they cause a failed V
 - All Vercel-pointed DNS records (A / CNAME for the apex and www) must be **DNS-only (grey cloud)**. Cloudflare proxying conflicts with Vercel's SSL certificate provisioning.
 - Clerk DNS records (accounts, clerk, clk._domainkey, etc.) must also be DNS-only.
 - Do not add Cloudflare redirect rules or page rules for domains handled by Vercel — use Next.js rewrites/redirects in `next.config.ts` instead, or Vercel's domain settings. Duplicate redirect rules cause loops.
+
+---
+
+## Ad conversion tracking
+
+Purchases are reported from the server by `lib/fulfill-checkout.ts`, only in the call that actually fulfils the order. There is no browser pixel. Only buyers who arrived from that platform's ad are reported, and browsers that send Global Privacy Control are skipped. Each platform is off until its variables are set in Vercel production.
+
+| Variable | Platform | What it is |
+|---|---|---|
+| `META_PIXEL_ID` | Meta | Dataset (pixel) ID from Events Manager |
+| `META_CAPI_ACCESS_TOKEN` | Meta | Conversions API token from the dataset's settings (secret) |
+| `META_TEST_EVENT_CODE` | Meta | Optional. Sends Stripe test-mode purchases to the Test Events tab. Without it they are not sent |
