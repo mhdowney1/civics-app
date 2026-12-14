@@ -16,7 +16,13 @@ export const clerkAppearance = {
   },
   elements: {
     card: 'border border-border shadow-xl',
-    headerTitle: 'font-display',
+    // Clerk's own styles win over a utility class, so set the font directly.
+    headerTitle: {
+      fontFamily: 'var(--font-newsreader), Georgia, serif',
+      fontSize: '1.75rem',
+      fontWeight: 600,
+      letterSpacing: '-0.01em',
+    },
     userButtonAvatarBox: 'h-8 w-8',
   },
 }

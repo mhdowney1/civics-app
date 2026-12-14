@@ -399,5 +399,12 @@
     "finishDesc": "Three quick questions so your practice matches your state and your interview date.",
     "finishCta": "Finish setup",
     "vacant": "Seat currently vacant"
+  },
+  "auth": {
+    "panelTitle": "Your free account",
+    "benefit1": "Your progress is saved on every device",
+    "benefit2": "One free mock interview, answered out loud",
+    "benefit3": "All 128 official questions, in English and Spanish",
+    "panelNote": "No password needed. We email you a code to sign in."
   }
 }
