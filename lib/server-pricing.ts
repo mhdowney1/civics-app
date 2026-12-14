@@ -17,7 +17,11 @@ export type ResolvedPrice = {
 
 // Which price-test variant this user is in. Falls back to the default when
 // PostHog is unreachable or the flag is off, so checkout never breaks.
-export async function getPriceVariant(distinctId: string): Promise<PriceVariant> {
+//
+// Null means a visitor PostHog can't identify (an ad blocker, for example).
+// Their browser shows the default price, so they must be charged it too.
+export async function getPriceVariant(distinctId: string | null): Promise<PriceVariant> {
+  if (!distinctId) return DEFAULT_PRICE_VARIANT
   try {
     const value = await getPostHogClient().getFeatureFlag(PRICE_TEST_FLAG, distinctId)
     return toPriceVariant(value)
@@ -52,7 +56,7 @@ async function lookupPrice(variant: PriceVariant): Promise<ResolvedPrice | null>
 // 1. their price-test variant's lookup_key
 // 2. the default variant's lookup_key
 // 3. the legacy STRIPE_PRICE_ID env var (until lookup-key prices exist in every environment)
-export async function resolvePriceForUser(distinctId: string): Promise<ResolvedPrice> {
+export async function resolvePriceForUser(distinctId: string | null): Promise<ResolvedPrice> {
   const variant = await getPriceVariant(distinctId)
 
   const fromVariant = await lookupPrice(variant)

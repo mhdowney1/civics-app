@@ -16,8 +16,7 @@ export const PRICE_VARIANTS = {
 export type PriceVariant = keyof typeof PRICE_VARIANTS
 
 // Used when the flag is off, missing, or returns an unknown variant.
-// Matches the price before the test started.
-export const DEFAULT_PRICE_VARIANT: PriceVariant = '1299'
+export const DEFAULT_PRICE_VARIANT: PriceVariant = '1499'
 
 export function toPriceVariant(value: unknown): PriceVariant {
   return typeof value === 'string' && value in PRICE_VARIANTS

@@ -59,7 +59,7 @@ export async function POST(req: Request) {
 
   let price
   try {
-    price = await resolvePriceForUser(distinctId)
+    price = await resolvePriceForUser(userId ?? anonymousId)
   } catch {
     return NextResponse.json({ error: 'Stripe price not configured' }, { status: 500 })
   }

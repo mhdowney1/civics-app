@@ -124,7 +124,7 @@ export function studyTipEmail(firstName: string | null): string {
       <li><strong>Speak clearly and confidently</strong> — it's okay to pause before answering.</li>
     </ul>
     ${btn('Take a mock test →', `${BASE_URL}/test`)}
-    <p style="margin:0;color:#999;font-size:14px;line-height:1.6;">Unlimited mock tests are available for a one-time $10 unlock — no subscription, no recurring charges.</p>
+    <p style="margin:0;color:#999;font-size:14px;line-height:1.6;">Unlimited mock tests are available for a one-time unlock. No subscription, no recurring charges.</p>
   `)
 }
 

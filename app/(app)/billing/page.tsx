@@ -15,13 +15,13 @@ export default async function BillingPage() {
   // created from the checkout email afterwards.
   const { userId } = await auth()
   if (userId && (await isPaid(userId))) redirect('/dashboard')
-  const distinctId = userId ?? (await getAnonymousDistinctId()) ?? 'anonymous'
+  const distinctId = userId ?? (await getAnonymousDistinctId())
 
   const [cents, expressEnabled] = await Promise.all([
     resolvePriceForUser(distinctId)
       .then((p) => p.cents)
       .catch(() => PRICE_VARIANTS[DEFAULT_PRICE_VARIANT].cents),
-    isExpressCheckoutEnabled(distinctId),
+    isExpressCheckoutEnabled(distinctId ?? 'anonymous'),
   ])
 
   return <BillingContent price={formatPrice(cents)} expressEnabled={expressEnabled} />
