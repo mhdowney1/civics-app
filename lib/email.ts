@@ -8,27 +8,30 @@ function getResend() {
   return new Resend(process.env.RESEND_API_KEY)
 }
 
-export async function sendEmail(to: string, subject: string, html: string, replyTo?: string) {
+// Returns whether the email was accepted for sending. Never throws.
+export async function sendEmail(
+  to: string,
+  subject: string,
+  html: string,
+  options: { replyTo?: string; headers?: Record<string, string> } = {},
+): Promise<boolean> {
   const resend = getResend()
   if (!resend) {
     console.warn('[email] RESEND_API_KEY not set; skipping email to', to)
-    return
+    return false
   }
   try {
     // The Resend SDK returns API errors (bad key, unverified domain, rate limit)
     // instead of throwing them, so they have to be checked explicitly.
-    const { error } = await resend.emails.send({
-      from: FROM,
-      to,
-      subject,
-      html,
-      ...(replyTo ? { replyTo } : {}),
-    })
+    const { error } = await resend.emails.send({ from: FROM, to, subject, html, ...options })
     if (error) {
       console.error('[email] Resend rejected send to', to, error)
+      return false
     }
+    return true
   } catch (err) {
     console.error('[email] Failed to send to', to, err)
+    return false
   }
 }
 
@@ -61,8 +64,11 @@ function withName(heading: string, firstName: string | null): string {
   return name ? `${heading}, ${escapeHtml(name)}` : heading
 }
 
-// `preview` is the line inboxes show after the subject.
-function base(preview: string, content: string): string {
+type ReminderFooter = { unsubscribeUrl: string; postalAddress: string }
+
+// `preview` is the line inboxes show after the subject. Reminder emails must
+// pass `footer`, which adds the unsubscribe link and postal address.
+function base(preview: string, content: string, footer?: ReminderFooter): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -99,7 +105,13 @@ function base(preview: string, content: string): string {
         <tr>
           <td style="padding:20px 4px 0;font-size:13px;line-height:1.6;color:${C.muted};">
             Practice for the oral civics test at <a href="${BASE_URL}" style="color:${C.muted};">civicsstudy.com</a>.<br/>
-            Not affiliated with USCIS or the US government.
+            Not affiliated with USCIS or the US government.${
+              footer
+                ? `<br/><br/>You're getting this study reminder because you have a Civics Study account.
+            <a href="${escapeHtml(footer.unsubscribeUrl)}" style="color:${C.muted};">Unsubscribe from reminders</a><br/>
+            ${escapeHtml(footer.postalAddress)}`
+                : ''
+            }
           </td>
         </tr>
       </table>
@@ -157,7 +169,7 @@ export function welcomeEmail(firstName: string | null): string {
   )
 }
 
-export function nudgeEmail(firstName: string | null): string {
+export function nudgeEmail(firstName: string | null, footer: ReminderFooter): string {
   return base(
     'Your first mock test is free.',
     `
@@ -167,10 +179,11 @@ export function nudgeEmail(firstName: string | null): string {
     ${btn('Take the mock test', `${BASE_URL}/test`)}
     ${note("Already studied? Great, keep going. The more you practice, the more confident you'll feel in your interview.")}
   `,
+    footer,
   )
 }
 
-export function reEngagementEmail(firstName: string | null): string {
+export function reEngagementEmail(firstName: string | null, footer: ReminderFooter): string {
   return base(
     'Five minutes today keeps the answers fresh.',
     `
@@ -180,10 +193,11 @@ export function reEngagementEmail(firstName: string | null): string {
     ${btn('Continue studying', `${BASE_URL}/dashboard`)}
     ${note('Your progress is saved, so you can pick up where you left off.')}
   `,
+    footer,
   )
 }
 
-export function studyTipEmail(firstName: string | null): string {
+export function studyTipEmail(firstName: string | null, footer: ReminderFooter, paid: boolean): string {
   return base(
     'Four things to know before your interview.',
     `
@@ -196,8 +210,13 @@ export function studyTipEmail(firstName: string | null): string {
       "<strong>Take your time.</strong> It's okay to pause before you answer.",
     ])}
     ${btn('Take a mock test', `${BASE_URL}/test`)}
-    ${note('Unlimited mock tests are available for a one-time unlock. No subscription, no recurring charges.')}
+    ${note(
+      paid
+        ? 'You have unlimited mock tests, so take as many as you like.'
+        : 'Unlimited mock tests are available for a one-time unlock. No subscription, no recurring charges.',
+    )}
   `,
+    footer,
   )
 }
 

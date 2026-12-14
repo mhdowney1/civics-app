@@ -1,4 +1,12 @@
 {
+  "unsubscribe": {
+    "title": "Stop study reminders?",
+    "body": "You’ll stop getting study tips and reminders. We’ll still email you about your account and payments.",
+    "button": "Stop reminders",
+    "done": "Done. You won’t get any more study reminders.",
+    "error": "That didn’t work. Please try again.",
+    "invalid": "This link isn’t valid. Open the unsubscribe link from your latest reminder email."
+  },
   "nav": {
     "study": "Study",
     "progress": "Progress",

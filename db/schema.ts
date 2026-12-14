@@ -70,6 +70,9 @@ export const usersMeta = pgTable(
     // questions, and the mock test asks 10 with 6 to pass.
     rule6520: boolean('rule_6520').notNull().default(false),
     onboardedAt: timestamp('onboarded_at'),
+    // Set when the user unsubscribes from reminder emails. Account and payment
+    // emails are still sent.
+    remindersStoppedAt: timestamp('reminders_stopped_at'),
     createdAt: timestamp('created_at').defaultNow(),
   },
   (table) => ({
