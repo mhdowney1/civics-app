@@ -36,8 +36,8 @@ export default function PrivacyPage() {
 
       <Section title="Who we are">
         <p>
-          Civics Study (civicsstudy.com) is run by Michael Downey, Vamp Creatives. In this policy, “we” means
-          Civics Study. Questions? Email <Email />.
+          Civics Study (civicsstudy.com) is owned and run by Michael Downey, founder of Vamp Creatives. In this
+          policy, “we” means Michael Downey, running Civics Study. Questions? Email <Email />.
         </p>
       </Section>
 
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-2 pl-5">
           <li>To run the app, save your progress and show answers for where you live.</li>
           <li>To take payment and give you what you bought.</li>
-          <li>To send account and payment emails, and occasional study tips and reminders. Email us to stop the tips and reminders.</li>
+          <li>To send account and payment emails, and occasional study tips and reminders. Every reminder has an unsubscribe link.</li>
           <li>To find and fix problems, and to learn what is useful. This includes testing different versions of a page or price.</li>
           <li>To see which ads lead to purchases.</li>
         </ul>
