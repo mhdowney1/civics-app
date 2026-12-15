@@ -41,7 +41,7 @@ export const payments = pgTable(
     stripePaymentIntentId: text('stripe_payment_intent_id'),
     stripeCustomerId: text('stripe_customer_id'),
     amountCents: integer('amount_cents'),
-    status: text('status').notNull().default('pending'), // pending | paid
+    status: text('status').notNull().default('pending'), // pending | paid | refunded
     freeTestUsedAt: timestamp('free_test_used_at'),
     paidAt: timestamp('paid_at'),
     bonusTests: integer('bonus_tests').notNull().default(0),
