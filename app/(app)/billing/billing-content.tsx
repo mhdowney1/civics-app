@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { BuyBox, Check } from '@/components/buy-box'
+import { REFUND_DAYS } from '@/lib/contact'
 
 export function BillingContent({
   price,
@@ -49,6 +50,11 @@ export function BillingContent({
         </ul>
 
         <BuyBox placement="billing" expressEnabled={expressEnabled} price={price} />
+        <p className="mt-4 text-center text-xs text-muted">
+          <Link href="/terms#refunds" className="underline hover:text-foreground">
+            {t('refundNote', { days: REFUND_DAYS })}
+          </Link>
+        </p>
       </div>
 
       <p className="mt-6 text-center text-xs text-muted">
@@ -59,6 +65,10 @@ export function BillingContent({
         {' · '}
         <Link href="/privacy" className="underline hover:text-foreground">
           {tf('privacy')}
+        </Link>
+        {' · '}
+        <Link href="/terms" className="underline hover:text-foreground">
+          {tf('terms')}
         </Link>
       </p>
     </div>

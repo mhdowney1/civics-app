@@ -328,6 +328,9 @@ export default async function LandingPage() {
           <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
             {t('footer.privacy')}
           </Link>
+          <Link href="/terms" className="underline underline-offset-2 hover:text-foreground">
+            {t('footer.terms')}
+          </Link>
           <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">
             {CONTACT_EMAIL}
           </a>

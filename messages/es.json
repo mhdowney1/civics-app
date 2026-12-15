@@ -170,6 +170,7 @@
     "feature2": "Análisis detallado del progreso",
     "feature3": "Las 128 preguntas oficiales de USCIS",
     "feature4": "Funciona sin conexión, sin suscripción",
+    "refundNote": "Reembolso completo dentro de {days} días, sin preguntas.",
     "alreadyUnlocked": "¿Ya desbloqueado?",
     "goToDashboard": "Ir al panel",
     "unlockButton": "Desbloquear por {price}",
@@ -344,6 +345,7 @@
     },
     "footer": {
       "privacy": "Privacidad",
+      "terms": "Términos",
       "disclaimer": "No afiliada a USCIS ni al gobierno de EE. UU.",
       "builtBy": "Creado por",
       "guides": "Guías",

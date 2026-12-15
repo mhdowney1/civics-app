@@ -18,6 +18,10 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         <Link href="/privacy" className="underline hover:text-foreground">
           {t('privacy')}
         </Link>
+        {' · '}
+        <Link href="/terms" className="underline hover:text-foreground">
+          {t('terms')}
+        </Link>
       </footer>
     </div>
   )
