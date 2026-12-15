@@ -9,6 +9,7 @@ import { ProcessReferral } from '@/components/share-score'
 import { StreakBadge } from '@/components/streak-badge'
 import type { TestRun } from '@/lib/server-tests'
 import type { StreakResult } from '@/lib/server-streak'
+import { useLocalToday } from '@/lib/local-date'
 import { InterviewCountdown } from '@/components/interview-countdown'
 
 interface Category {
@@ -34,7 +35,7 @@ interface DashboardUIProps {
   starredCount: number
   categories: Category[]
   streak: StreakResult['streak']
-  lastStudied: StreakResult['lastStudied']
+  lastStudiedAt: StreakResult['lastStudiedAt']
   interviewDate: string | null
 }
 
@@ -54,7 +55,7 @@ export function DashboardUI({
   starredCount,
   categories,
   streak,
-  lastStudied,
+  lastStudiedAt,
   interviewDate,
 }: DashboardUIProps) {
   const t = useTranslations('dashboard')
@@ -82,7 +83,7 @@ export function DashboardUI({
         <p className="mt-3 text-muted">
           {t('progressText', { studied, total: totalQuestions })}
         </p>
-        <StreakBadge streak={streak} lastStudied={lastStudied} />
+        <StreakBadge streak={streak} lastStudiedAt={lastStudiedAt} />
       </div>
 
       <InterviewCountdown
@@ -206,6 +207,8 @@ function Stat({ label, value, color }: { label: string; value: number; color: st
 
 function TestRunRow({ run, pass, fail }: { run: TestRun; pass: string; fail: string }) {
   const locale = useLocale()
+  // Formatted in the visitor's time zone, so it waits for the browser.
+  const today = useLocalToday()
   const date = new Intl.DateTimeFormat(locale, {
     month: 'short',
     day: 'numeric',
@@ -213,7 +216,7 @@ function TestRunRow({ run, pass, fail }: { run: TestRun; pass: string; fail: str
 
   return (
     <li className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3">
-      <span className="text-sm text-muted">{date}</span>
+      <span className={`text-sm text-muted ${today ? '' : 'invisible'}`}>{date}</span>
       <span className="font-display text-sm font-semibold">
         {run.score} / {run.total}
       </span>
