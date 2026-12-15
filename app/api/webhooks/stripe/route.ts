@@ -2,6 +2,7 @@ import type Stripe from 'stripe'
 import { NextResponse } from 'next/server'
 import { getStripe } from '@/lib/stripe'
 import { fulfillCheckoutSession } from '@/lib/fulfill-checkout'
+import { revokeRefundedAccess } from '@/lib/refunds'
 
 export async function POST(req: Request) {
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET
@@ -32,6 +33,10 @@ export async function POST(req: Request) {
       // unlock. Acknowledge it so Stripe doesn't retry forever.
       console.error('[stripe webhook] paid session with no user or email', event.data.object.id)
     }
+  }
+
+  if (event.type === 'charge.refunded') {
+    await revokeRefundedAccess(event.data.object)
   }
 
   return NextResponse.json({ received: true })

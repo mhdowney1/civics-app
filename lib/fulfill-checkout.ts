@@ -66,7 +66,15 @@ export async function fulfillCheckoutSession(
         amountCents: session.amount_total,
         paidAt,
       },
-      setWhere: ne(payments.status, 'paid'),
+      // Never re-grant access for a payment that was refunded (from a revisited
+      // return page or a retried webhook). A new purchase has a new payment
+      // intent, so it still unlocks.
+      setWhere: paymentIntentId
+        ? and(
+            ne(payments.status, 'paid'),
+            sql`NOT (${payments.status} = 'refunded' AND ${payments.stripePaymentIntentId} IS NOT DISTINCT FROM ${paymentIntentId})`,
+          )
+        : ne(payments.status, 'paid'),
     })
     .returning({ id: payments.id })
 
