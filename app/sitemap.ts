@@ -42,6 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      url: 'https://civicsstudy.com/privacy',
+      lastModified: new Date('2026-12-14'),
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
     ...guidePages,
     ...questionPages,
   ]

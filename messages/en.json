@@ -343,6 +343,7 @@
       "a5": "No. Pay first, and we set up your account from your checkout email. You can study for free without an account too."
     },
     "footer": {
+      "privacy": "Privacy",
       "disclaimer": "Not affiliated with USCIS or the US government.",
       "builtBy": "Built by",
       "guides": "Guides",

@@ -12,6 +12,7 @@ export function BillingContent({
   expressEnabled: boolean
 }) {
   const t = useTranslations('billing')
+  const tf = useTranslations('landing.footer')
 
   const features = [
     t('feature1'),
@@ -54,6 +55,10 @@ export function BillingContent({
         {t('alreadyUnlocked')}{' '}
         <Link href="/dashboard" className="underline hover:text-foreground">
           {t('goToDashboard')}
+        </Link>
+        {' · '}
+        <Link href="/privacy" className="underline hover:text-foreground">
+          {tf('privacy')}
         </Link>
       </p>
     </div>
