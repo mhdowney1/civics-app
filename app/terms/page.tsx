@@ -7,7 +7,7 @@ const UPDATED = 'December 15, 2026'
 
 export const metadata: Metadata = {
   title: 'Terms of Service | Civics Study',
-  description: 'The rules for using Civics Study, including our 30-day refund policy.',
+  description: `The rules for using Civics Study, including our ${REFUND_DAYS}-day refund policy.`,
   alternates: { canonical: '/terms' },
   openGraph: { title: 'Terms of Service', url: `${SITE_URL}/terms` },
 }
