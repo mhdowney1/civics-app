@@ -1,9 +1,10 @@
 import { Resend } from 'resend'
+import { CONTACT_EMAIL } from '@/lib/contact'
 
 const FROM = 'Civics Study <hello@mail.civicsstudy.com>'
 // The sending subdomain can't receive mail, so replies go here instead
 // (Cloudflare Email Routing forwards it).
-const REPLY_TO = 'hello@civicsstudy.com'
+const REPLY_TO = CONTACT_EMAIL
 const BASE_URL = 'https://civicsstudy.com'
 
 function getResend() {

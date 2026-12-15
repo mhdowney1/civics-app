@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/structured-data'
+import { CONTACT_EMAIL } from '@/lib/contact'
 
 const UPDATED = 'December 14, 2026'
-const CONTACT_EMAIL = 'hello@civicsstudy.com'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Civics Study',
