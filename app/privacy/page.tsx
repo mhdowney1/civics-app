@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { SITE_URL } from '@/lib/structured-data'
 import { CONTACT_EMAIL } from '@/lib/contact'
 
-const UPDATED = 'December 14, 2026'
+const UPDATED = 'December 15, 2026'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Civics Study',
@@ -48,6 +48,7 @@ export default function PrivacyPage() {
           <li><strong>Details you choose to add:</strong> your ZIP code (to show your own senators, representative and governor), your interview date, and whether you use the 65/20 rule. You can skip all of these.</li>
           <li><strong>Payment records:</strong> the amount, date and payment reference. Stripe handles your card. We never see or store your full card number.</li>
           <li><strong>How you use the site:</strong> pages you visit, buttons you press, your device and browser, your IP address, and the approximate location it suggests.</li>
+          <li><strong>Session recordings:</strong> a replay of how you move through the site, such as scrolling, clicks and the pages you see, so we can find what’s confusing. Anything you type is hidden, and card details are never recorded. Recordings can show what’s on the page, such as your progress. We keep them for 30 days.</li>
           <li><strong>Error reports:</strong> technical details when something breaks.</li>
           <li><strong>Ad clicks:</strong> if you come from one of our ads, the click ID the ad company adds to the link.</li>
           <li><strong>Messages</strong> you send us.</li>
@@ -72,7 +73,7 @@ export default function PrivacyPage() {
           <li><strong>Stripe:</strong> payments</li>
           <li><strong>Vercel</strong> and <strong>Neon:</strong> website hosting and database</li>
           <li><strong>Resend:</strong> sending email</li>
-          <li><strong>PostHog:</strong> usage analytics, linked to your email address if you have an account</li>
+          <li><strong>PostHog:</strong> usage analytics and session recordings, linked to your email address if you have an account</li>
           <li><strong>Sentry:</strong> error reports</li>
           <li><strong>ElevenLabs:</strong> reading text aloud. It gets the text to read, not who you are.</li>
         </ul>
