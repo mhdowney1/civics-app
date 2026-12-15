@@ -1,5 +1,5 @@
 import { Resend } from 'resend'
-import { CONTACT_EMAIL } from '@/lib/contact'
+import { CONTACT_EMAIL, REFUND_DAYS } from '@/lib/contact'
 
 const FROM = 'Civics Study <hello@mail.civicsstudy.com>'
 // The sending subdomain can't receive mail, so replies go here instead
@@ -259,7 +259,7 @@ export function paymentReceiptEmail(firstName: string | null): string {
       ])}
     `)}
     ${btn('Go to your dashboard', `${BASE_URL}/dashboard`)}
-    ${note("Good luck with your interview. You've got this.")}
+    ${note(`Changed your mind? Reply to this email within ${REFUND_DAYS} days for a full refund.<br/>Good luck with your interview. You've got this.`)}
   `,
   )
 }

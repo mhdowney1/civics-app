@@ -48,6 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.2,
     },
+    {
+      url: 'https://civicsstudy.com/terms',
+      lastModified: new Date('2026-12-15'),
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
     ...guidePages,
     ...questionPages,
   ]

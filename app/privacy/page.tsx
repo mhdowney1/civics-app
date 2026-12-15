@@ -36,7 +36,7 @@ export default function PrivacyPage() {
 
       <Section title="Who we are">
         <p>
-          Civics Study (civicsstudy.com) is owned and run by Michael Downey, founder of Vamp Creatives. In this
+          See also our <Link href="/terms" className="underline">Terms of Service</Link>. Civics Study (civicsstudy.com) is owned and run by Michael Downey, founder of Vamp Creatives. In this
           policy, “we” means Michael Downey, running Civics Study. Questions? Email <Email />.
         </p>
       </Section>

@@ -259,9 +259,14 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
         )}
       </Section>
 
-      <Link href="/privacy" className="text-sm text-muted underline hover:text-foreground">
-        {tf('privacy')}
-      </Link>
+      <p className="flex gap-4 text-sm text-muted">
+        <Link href="/privacy" className="underline hover:text-foreground">
+          {tf('privacy')}
+        </Link>
+        <Link href="/terms" className="underline hover:text-foreground">
+          {tf('terms')}
+        </Link>
+      </p>
     </div>
   )
 }

@@ -170,6 +170,7 @@
     "feature2": "Detailed progress analytics",
     "feature3": "All 128 official USCIS questions",
     "feature4": "Works offline, no subscription",
+    "refundNote": "Full refund within {days} days, no questions asked.",
     "alreadyUnlocked": "Already unlocked?",
     "goToDashboard": "Go to dashboard",
     "unlockButton": "Unlock for {price}",
@@ -344,6 +345,7 @@
     },
     "footer": {
       "privacy": "Privacy",
+      "terms": "Terms",
       "disclaimer": "Not affiliated with USCIS or the US government.",
       "builtBy": "Built by",
       "guides": "Guides",
