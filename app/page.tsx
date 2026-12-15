@@ -13,6 +13,7 @@ import { isExpressCheckoutEnabled } from '@/lib/express-checkout'
 import { getAnonymousDistinctId } from '@/lib/posthog-distinct-id'
 import { getQuestionById } from '@/lib/questions'
 import { DEFAULT_PRICE_VARIANT, PRICE_VARIANTS } from '@/lib/pricing'
+import { CONTACT_EMAIL } from '@/lib/contact'
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -327,6 +328,9 @@ export default async function LandingPage() {
           <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
             {t('footer.privacy')}
           </Link>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">
+            {CONTACT_EMAIL}
+          </a>
           <span>
             {t('footer.builtBy')}{' '}
             <a

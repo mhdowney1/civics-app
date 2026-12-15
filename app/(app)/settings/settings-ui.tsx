@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations, useLocale } from 'next-intl'
 import { setFontSize, type FontSize } from '@/lib/font-size'
 import { getStoredLocation, setStoredLocation, type LocationData } from '@/lib/location'
+import { CONTACT_EMAIL } from '@/lib/contact'
 
 interface Props {
   zip: string | null
@@ -226,7 +227,13 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
 
       {/* Contact */}
       <Section title="Contact us">
-        <p className="mb-3 text-sm text-muted">Have a question or feedback? Send us a message and we&apos;ll reply to {userEmail || 'your email'}.</p>
+        <p className="mb-3 text-sm text-muted">
+          Have a question or feedback? Send us a message and we&apos;ll reply to {userEmail || 'your email'}, or email{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-foreground">
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
         {contactStatus === 'sent' ? (
           <p className="text-sm text-confident">Message sent — we&apos;ll be in touch soon.</p>
         ) : (
