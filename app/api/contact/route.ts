@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     'mhdowney1@gmail.com',
     `Contact from ${userEmail}`,
     contactFormEmail(userEmail, message.trim()),
-    userEmail,
+    { replyTo: userEmail },
   )
 
   return NextResponse.json({ ok: true })

@@ -1,4 +1,12 @@
 {
+  "unsubscribe": {
+    "title": "¿Dejar de recibir recordatorios?",
+    "body": "Ya no recibirás consejos ni recordatorios de estudio. Seguiremos escribiéndote sobre tu cuenta y tus pagos.",
+    "button": "Dejar de recibirlos",
+    "done": "Listo. Ya no recibirás recordatorios de estudio.",
+    "error": "No funcionó. Inténtalo de nuevo.",
+    "invalid": "Este enlace no es válido. Abre el enlace del último recordatorio que recibiste."
+  },
   "nav": {
     "study": "Estudiar",
     "progress": "Progreso",

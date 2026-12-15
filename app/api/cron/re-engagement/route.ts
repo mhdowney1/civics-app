@@ -1,16 +1,18 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/db/client'
 import { emailSequences, usersMeta, progress } from '@/db/schema'
-import { and, isNotNull, lt, gt, notInArray, max, sql } from 'drizzle-orm'
-import { sendEmail, reEngagementEmail } from '@/lib/email'
+import { and, isNotNull, isNull, lt, gt, notInArray, max, sql } from 'drizzle-orm'
+import { reEngagementEmail } from '@/lib/email'
+import { isCronRequest } from '@/lib/cron-auth'
+import { remindersConfigured, sendReminder } from '@/lib/reminders'
 
 // Runs daily via Vercel Cron. Re-engages users inactive for 3–30 days.
 export async function GET(req: Request) {
-  if (process.env.NODE_ENV !== 'development') {
-    const auth = req.headers.get('authorization')
-    if (auth !== `Bearer ${process.env.CRON_SECRET}`) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
+  if (!isCronRequest(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  if (!remindersConfigured()) {
+    return NextResponse.json({ sent: 0, skipped: 'not configured' })
   }
 
   const now = new Date()
@@ -51,6 +53,7 @@ export async function GET(req: Request) {
     .innerJoin(activeUsersQuery, sql`${usersMeta.userId} = ${activeUsersQuery.userId}`)
     .where(
       and(
+        isNull(usersMeta.remindersStoppedAt),
         lt(activeUsersQuery.lastActive, threeDaysAgo),
         gt(activeUsersQuery.lastActive, thirtyDaysAgo),
         excludeIds.length > 0
@@ -62,11 +65,12 @@ export async function GET(req: Request) {
 
   let sent = 0
   for (const user of candidates) {
-    await sendEmail(
-      user.email,
+    const ok = await sendReminder(
+      user,
       'Your citizenship prep is waiting. 5 minutes today keeps you on track',
-      reEngagementEmail(user.firstName),
+      (footer) => reEngagementEmail(user.firstName, footer),
     )
+    if (!ok) continue
     await db.insert(emailSequences).values({
       userId: user.userId,
       type: 're_engagement',

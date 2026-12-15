@@ -115,3 +115,17 @@ Purchases are reported from the server by `lib/fulfill-checkout.ts`, only in the
 | `GOOGLE_ADS_SERVICE_ACCOUNT_KEY` | Google | That service account's `private_key` (secret) |
 
 Stripe test-mode purchases are sent to Google with `validateOnly`, so they are checked but never recorded.
+
+---
+
+## Reminder emails
+
+Two daily Vercel crons send study reminders: `/api/cron/email-sequences` (mock test nudge on day 2, study tips on day 14) and `/api/cron/re-engagement` (after 3 idle days). Reminders more than 3 days late are dropped, and people who unsubscribed (`users_meta.reminders_stopped_at`) are skipped. Send any new marketing-style email with `sendReminder`, which adds the unsubscribe link and postal address that US law requires.
+
+Nothing is sent until all three of these are set in Vercel production:
+
+| Variable | What it is |
+|---|---|
+| `CRON_SECRET` | Random secret. Vercel sends it with each scheduled run |
+| `UNSUBSCRIBE_SECRET` | Random secret that signs unsubscribe links. Changing it breaks links in emails already sent |
+| `EMAIL_POSTAL_ADDRESS` | Postal address shown in the footer. A PO box is fine |
