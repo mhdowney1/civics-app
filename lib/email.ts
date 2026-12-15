@@ -1,6 +1,9 @@
 import { Resend } from 'resend'
 
 const FROM = 'Civics Study <hello@mail.civicsstudy.com>'
+// The sending subdomain can't receive mail, so replies go here instead
+// (Cloudflare Email Routing forwards it).
+const REPLY_TO = 'hello@civicsstudy.com'
 const BASE_URL = 'https://civicsstudy.com'
 
 function getResend() {
@@ -23,7 +26,14 @@ export async function sendEmail(
   try {
     // The Resend SDK returns API errors (bad key, unverified domain, rate limit)
     // instead of throwing them, so they have to be checked explicitly.
-    const { error } = await resend.emails.send({ from: FROM, to, subject, html, ...options })
+    const { error } = await resend.emails.send({
+      from: FROM,
+      to,
+      subject,
+      html,
+      replyTo: REPLY_TO,
+      ...options,
+    })
     if (error) {
       console.error('[email] Resend rejected send to', to, error)
       return false
