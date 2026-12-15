@@ -1,26 +1,22 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import { daysBetween, localDateKey, useLocalToday } from '@/lib/local-date'
 
 interface StreakBadgeProps {
   streak: number
-  lastStudied: string | null // YYYY-MM-DD
+  lastStudiedAt: string | null // ISO timestamp
 }
 
-function daysAgo(dateStr: string): number {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  const last = new Date(dateStr)
-  last.setHours(0, 0, 0, 0)
-  return Math.round((today.getTime() - last.getTime()) / 86400000)
-}
-
-export function StreakBadge({ streak, lastStudied }: StreakBadgeProps) {
+export function StreakBadge({ streak, lastStudiedAt }: StreakBadgeProps) {
   const t = useTranslations('streak')
+  const today = useLocalToday()
 
-  if (!streak && !lastStudied) return null
+  if (!streak && !lastStudiedAt) return null
 
-  const ago = lastStudied ? daysAgo(lastStudied) : null
+  // "Studied today" depends on the visitor's date, so it waits for the browser.
+  const ago =
+    lastStudiedAt && today ? daysBetween(localDateKey(new Date(lastStudiedAt)), today) : null
 
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted">

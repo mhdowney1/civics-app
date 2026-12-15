@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
+import { daysBetween, parseLocalDate, useLocalToday } from '@/lib/local-date'
 
 interface Props {
   interviewDate: string | null
@@ -11,16 +12,8 @@ interface Props {
   totalQuestions: number
 }
 
-function daysUntil(dateStr: string): number {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  const target = new Date(dateStr)
-  target.setHours(0, 0, 0, 0)
-  return Math.ceil((target.getTime() - today.getTime()) / 86400000)
-}
-
 function formatDate(dateStr: string, locale: string): string {
-  return new Date(dateStr + 'T12:00:00').toLocaleDateString(locale, {
+  return parseLocalDate(dateStr).toLocaleDateString(locale, {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -50,7 +43,9 @@ export function InterviewCountdown({ interviewDate, confident, needsPractice, to
 
   const mastery = totalQuestions > 0 ? confident / totalQuestions : 0
   const unseen = totalQuestions - confident - needsPractice
-  const days = interviewDate ? daysUntil(interviewDate) : null
+  const today = useLocalToday()
+  // Null until the browser knows today's date (see useLocalToday).
+  const days = interviewDate && today ? daysBetween(today, interviewDate) : null
   const readiness = readinessLabel(mastery, days)
   const masteryPct = Math.round(mastery * 100)
   const practicePct = Math.round((needsPractice / totalQuestions) * 100)
@@ -100,7 +95,7 @@ export function InterviewCountdown({ interviewDate, confident, needsPractice, to
             type="date"
             value={inputDate}
             onChange={(e) => setInputDate(e.target.value)}
-            min={new Date().toISOString().slice(0, 10)}
+            min={today ?? undefined}
             className="rounded-lg border border-border bg-background px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-confident/40"
           />
           <button
@@ -132,7 +127,11 @@ export function InterviewCountdown({ interviewDate, confident, needsPractice, to
       {/* Header row */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          {isPast ? (
+          {days === null ? (
+            <p aria-hidden="true" className="font-display text-base font-semibold invisible">
+              {t('daysUntil', { n: 0 })}
+            </p>
+          ) : isPast ? (
             <p className="font-display text-base font-semibold">{t('pastInterview')}</p>
           ) : isToday ? (
             <p className="font-display text-base font-semibold text-confident">{t('interviewToday')}</p>

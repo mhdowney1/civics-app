@@ -1,10 +1,13 @@
-import { sql, eq } from 'drizzle-orm'
+import { sql, eq, max } from 'drizzle-orm'
 import { db } from '@/db/client'
 import { progress } from '@/db/schema'
 
 export interface StreakResult {
   streak: number
-  lastStudied: string | null // YYYY-MM-DD
+  lastStudied: string | null // YYYY-MM-DD, in UTC
+  // When they last answered a question, so the browser can work out which day
+  // that was in the visitor's own time zone.
+  lastStudiedAt: string | null
 }
 
 export async function getServerStreak(userId: string): Promise<StreakResult> {
@@ -19,11 +22,17 @@ export async function getServerStreak(userId: string): Promise<StreakResult> {
     ORDER BY study_date DESC
   `)
 
+  const [latest] = await db
+    .select({ at: max(progress.lastReviewed) })
+    .from(progress)
+    .where(eq(progress.userId, userId))
+  const lastStudiedAt = latest?.at ? latest.at.toISOString() : null
+
   const dates = (result.rows as Array<{ study_date: string }>)
     .map((r) => r.study_date)
     .filter(Boolean)
 
-  if (dates.length === 0) return { streak: 0, lastStudied: null }
+  if (dates.length === 0) return { streak: 0, lastStudied: null, lastStudiedAt: null }
 
   const lastStudied = dates[0]
   const dateSet = new Set(dates)
@@ -41,10 +50,10 @@ export async function getServerStreak(userId: string): Promise<StreakResult> {
 
   // If neither today nor yesterday has a study event the streak has broken.
   if (!dateSet.has(todayStr) && !dateSet.has(yesterdayStr)) {
-    return { streak: 0, lastStudied }
+    return { streak: 0, lastStudied, lastStudiedAt }
   }
 
-  let cursor = new Date(dateSet.has(todayStr) ? todayUTC : prev)
+  const cursor = new Date(dateSet.has(todayStr) ? todayUTC : prev)
   let streak = 0
 
   while (dateSet.has(cursor.toISOString().slice(0, 10))) {
@@ -52,5 +61,5 @@ export async function getServerStreak(userId: string): Promise<StreakResult> {
     cursor.setUTCDate(cursor.getUTCDate() - 1)
   }
 
-  return { streak, lastStudied }
+  return { streak, lastStudied, lastStudiedAt }
 }

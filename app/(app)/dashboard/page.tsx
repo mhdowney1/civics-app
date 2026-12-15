@@ -27,7 +27,7 @@ export default async function DashboardPage({
     getServerProgress(),
     userId ? isPaid(userId) : Promise.resolve(false),
     getRecentTests(3),
-    userId ? getServerStreak(userId) : Promise.resolve({ streak: 0, lastStudied: null }),
+    userId ? getServerStreak(userId) : Promise.resolve({ streak: 0, lastStudied: null, lastStudiedAt: null }),
     userId ? getInterviewDate(userId) : Promise.resolve(null),
     userId ? getOnboardingState(userId) : Promise.resolve(null),
   ])
@@ -62,7 +62,7 @@ export default async function DashboardPage({
       starredCount={STARRED_QUESTIONS.length}
       categories={categories}
       streak={streak.streak}
-      lastStudied={streak.lastStudied}
+      lastStudiedAt={streak.lastStudiedAt}
       interviewDate={interviewDate}
     />
   )
