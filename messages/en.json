@@ -1,4 +1,15 @@
 {
+  "install": {
+    "bannerTitle": "Add Civics Study to your Home Screen",
+    "iosStep1": "Tap Share",
+    "iosStep2": "Tap “Add to Home Screen”. If you don’t see it, tap ••• first.",
+    "installButton": "Install app",
+    "dismiss": "Dismiss",
+    "installed": "Installed. You’re using the app.",
+    "otherDevice": "On your phone, open civicsstudy.com and add it to your Home Screen.",
+    "settingsTitle": "Install on your phone",
+    "settingsDesc": "Open Civics Study from your Home Screen like an app, full screen, even offline."
+  },
   "unsubscribe": {
     "title": "Stop study reminders?",
     "body": "You’ll stop getting study tips and reminders. We’ll still email you about your account and payments.",

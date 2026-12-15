@@ -15,6 +15,7 @@ import { useLanguage } from '@/lib/use-language'
 import { getCategoryName } from '@/lib/category-names'
 import { saveSession, loadSession, clearSession, type SavedSession } from '@/lib/session-state'
 import { GuestSignupPrompt } from '@/components/guest-signup-prompt'
+import { InstallBanner } from '@/components/install-prompt'
 
 // Answered questions before a signed-out visitor is asked to create an account.
 const GUEST_PROMPT_AFTER = 5
@@ -541,6 +542,12 @@ function SessionSummary({
       {!isSignedIn && (
         <div className="mt-6">
           <GuestSignupPrompt />
+        </div>
+      )}
+      {/* The installed app opens on the dashboard, which needs an account. */}
+      {isSignedIn && (
+        <div className="mt-6 w-full">
+          <InstallBanner placement="study_complete" />
         </div>
       )}
     </div>

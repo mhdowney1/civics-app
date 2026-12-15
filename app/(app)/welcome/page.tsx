@@ -4,6 +4,7 @@ import { auth, currentUser } from '@clerk/nextjs/server'
 import { getTranslations } from 'next-intl/server'
 import { isPaid } from '@/lib/server-access'
 import { ConnectSignInButton } from './connect-sign-in-button'
+import { InstallBanner } from '@/components/install-prompt'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'You’re unlocked · Civics Study', robots: { index: false } }
@@ -33,6 +34,10 @@ export default async function WelcomePage() {
         <p className="mt-1 break-all font-semibold">{email}</p>
         <p className="mt-3 text-sm text-muted">{t('welcomeSignInHint')}</p>
         <ConnectSignInButton label={t('welcomeConnect')} />
+      </div>
+
+      <div className="mt-4">
+        <InstallBanner placement="welcome" />
       </div>
 
       <Link
