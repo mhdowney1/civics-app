@@ -22,6 +22,14 @@
 - Works offline as an installable web app
 - Free to start; optional one-time unlock, no subscription
 
+## Pricing and how to buy
+
+- Studying all 128 questions is free, with no account needed: https://civicsstudy.com/study
+- Full access (unlimited mock interviews) is a one-time payment, currently $14.99 USD. No subscription.
+- Buy directly, with or without an account (card, Apple Pay or Google Pay): https://civicsstudy.com/billing
+- 14-day refund, no questions asked: https://civicsstudy.com/terms#refunds
+- Contact: hello@civicsstudy.com
+
 ## Guides
 
 - [How to practice for the oral civics test](https://civicsstudy.com/guides/how-to-practice-oral-civics-test)
