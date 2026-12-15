@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import posthog from 'posthog-js'
 import { useUser } from '@clerk/nextjs'
+import { isStandalone } from '@/components/install-prompt'
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
   return (
@@ -15,6 +16,13 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
 
 function PostHogIdentify() {
   const { user, isSignedIn } = useUser()
+
+  // Tag every event with whether this is the installed app, so installs can be
+  // compared with browser use.
+  useEffect(() => {
+    if (!posthog.__loaded) return
+    posthog.register({ display_mode: isStandalone() ? 'standalone' : 'browser' })
+  }, [])
 
   useEffect(() => {
     if (!posthog.__loaded) return

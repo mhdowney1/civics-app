@@ -167,6 +167,12 @@ function btn(text: string, url: string): string {
   </table>`
 }
 
+function homeScreenTip(): string {
+  return note(
+    'Tip: on your phone, open civicsstudy.com and add it to your Home Screen. On iPhone, tap Share, then “Add to Home Screen”. It opens like an app.',
+  )
+}
+
 export function welcomeEmail(firstName: string | null): string {
   return base(
     'Start with all 128 questions. It takes about 20 to 30 minutes.',
@@ -176,6 +182,8 @@ export function welcomeEmail(firstName: string | null): string {
     ${p('The best way to start: go through all 128 questions once and mark each one as “Confident” or “Needs practice”. It takes about 20 to 30 minutes and shows you clearly where you stand.')}
     ${btn('Start studying', `${BASE_URL}/dashboard`)}
     ${note('<strong>Tip:</strong> The test is oral. An officer asks you questions and you answer out loud, so practice out loud too.')}
+    <div style="height:12px;"></div>
+    ${homeScreenTip()}
   `,
   )
 }
@@ -259,6 +267,8 @@ export function paymentReceiptEmail(firstName: string | null): string {
       ])}
     `)}
     ${btn('Go to your dashboard', `${BASE_URL}/dashboard`)}
+    ${homeScreenTip()}
+    <div style="height:12px;"></div>
     ${note(`Changed your mind? Reply to this email within ${REFUND_DAYS} days for a full refund.<br/>Good luck with your interview. You've got this.`)}
   `,
   )

@@ -7,6 +7,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import { setFontSize, type FontSize } from '@/lib/font-size'
 import { getStoredLocation, setStoredLocation, type LocationData } from '@/lib/location'
 import { CONTACT_EMAIL } from '@/lib/contact'
+import { InstallInstructions } from '@/components/install-prompt'
 
 interface Props {
   zip: string | null
@@ -20,6 +21,7 @@ interface Props {
 export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: initialFontSize, rule6520: initialRule6520, interviewDate, userEmail }: Props) {
   const t = useTranslations('settings')
   const tf = useTranslations('landing.footer')
+  const ti = useTranslations('install')
   const locale = useLocale()
   const router = useRouter()
   const [, startTransition] = useTransition()
@@ -191,6 +193,11 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
       </Section>
 
       {/* Font size */}
+      <Section title={ti('settingsTitle')}>
+        <p className="mb-3 text-sm text-muted">{ti('settingsDesc')}</p>
+        <InstallInstructions />
+      </Section>
+
       <Section title={t('fontSizeTitle')}>
         <p className="mb-3 text-sm text-muted">{t('fontSizeDesc')}</p>
         <div className="flex w-fit items-center gap-1 rounded-full border border-border bg-background p-0.5">

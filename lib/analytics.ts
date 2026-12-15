@@ -19,6 +19,9 @@ type EventName =
   | 'claim_failed'
   | 'onboarding_step_completed'
   | 'onboarding_completed'
+  | 'install_prompt_shown'
+  | 'install_prompt_dismissed'
+  | 'install_prompt_answered'
 
 type EventProperties = Record<string, unknown>
 

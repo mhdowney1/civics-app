@@ -1,4 +1,15 @@
 {
+  "install": {
+    "bannerTitle": "Agrega Civics Study a tu pantalla de inicio",
+    "iosStep1": "Toca Compartir",
+    "iosStep2": "Toca “Agregar a pantalla de inicio”. Si no lo ves, toca ••• primero.",
+    "installButton": "Instalar la app",
+    "dismiss": "Cerrar",
+    "installed": "Instalada. Estás usando la app.",
+    "otherDevice": "En tu teléfono, abre civicsstudy.com y agrégala a tu pantalla de inicio.",
+    "settingsTitle": "Instalar en tu teléfono",
+    "settingsDesc": "Abre Civics Study desde tu pantalla de inicio como una app, a pantalla completa, incluso sin conexión."
+  },
   "unsubscribe": {
     "title": "¿Dejar de recibir recordatorios?",
     "body": "Ya no recibirás consejos ni recordatorios de estudio. Seguiremos escribiéndote sobre tu cuenta y tus pagos.",
