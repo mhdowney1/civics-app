@@ -428,5 +428,18 @@
     "benefit2": "Una entrevista de práctica gratis, respondida en voz alta",
     "benefit3": "Las 128 preguntas oficiales, en inglés y español",
     "panelNote": "No necesitas contraseña. Te enviamos un código por correo para iniciar sesión."
+  },
+  "offline": {
+    "eyebrow": "Modo sin conexión",
+    "title": "Sigue estudiando sin conexión",
+    "subtitle": "No hay conexión ahora, pero las 128 preguntas están guardadas en este dispositivo.",
+    "subtitleOnline": "Las 128 preguntas están guardadas en este dispositivo, así que esta página funciona con o sin conexión.",
+    "pending": "{n, plural, one {# respuesta se sincronizará} other {# respuestas se sincronizarán}} cuando vuelvas a conectarte.",
+    "savedLocally": "Tus respuestas se guardan en este dispositivo y se sincronizan al volver a conectarte.",
+    "backOnline": "Ya tienes conexión.",
+    "backOnlineCta": "Ir al panel",
+    "banner": "Sin conexión.",
+    "bannerCta": "Estudiar sin conexión",
+    "categoryCount": "{n} preguntas"
   }
 }

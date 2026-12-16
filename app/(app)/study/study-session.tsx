@@ -25,6 +25,9 @@ interface Props {
   mode: string
   category?: string
   isSignedIn?: boolean
+  /** Offline study mode: exit and finish return to the offline menu
+   * instead of server pages, and prompts that need the network are hidden. */
+  onExit?: () => void
 }
 
 interface SessionResult {
@@ -34,7 +37,7 @@ interface SessionResult {
 
 const ADVANCE_MS = 800
 
-export function StudySession({ initialQuestions, mode, category, isSignedIn = true }: Props) {
+export function StudySession({ initialQuestions, mode, category, isSignedIn = true, onExit }: Props) {
   const t = useTranslations('study')
   const [lang] = useLanguage()
   const modeLabel = mode === 'starred'
@@ -212,7 +215,7 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
 
   if (finished) {
     const correct = results.filter((r) => r.status === 'confident').length
-    return <SessionSummary correct={correct} total={results.length} isSignedIn={isSignedIn} mode={mode} />
+    return <SessionSummary correct={correct} total={results.length} isSignedIn={isSignedIn} mode={mode} onExit={onExit} />
   }
 
   if (!current) {
@@ -228,7 +231,7 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
   return (
     <div className="mx-auto flex min-h-[calc(100svh-64px-env(safe-area-inset-top))] max-w-2xl flex-col px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pt-10 sm:pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
       {/* Ask signed-out visitors to save their progress once they've answered a few questions. */}
-      {!isSignedIn && !bannerDismissed && results.length >= GUEST_PROMPT_AFTER && (
+      {!onExit && !isSignedIn && !bannerDismissed && results.length >= GUEST_PROMPT_AFTER && (
         <div className="mb-4">
           <GuestSignupPrompt onDismiss={() => setBannerDismissed(true)} />
         </div>
@@ -322,16 +325,26 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
         {exitConfirm ? (
           <span className="flex items-center gap-2">
             <span>{t('exitConfirm')}</span>
-            <Link href={exitHref} className="font-semibold text-needs-practice hover:underline">
-              {t('exitYes')}
-            </Link>
+            {onExit ? (
+              <button onClick={onExit} className="font-semibold text-needs-practice hover:underline">
+                {t('exitYes')}
+              </button>
+            ) : (
+              <Link href={exitHref} className="font-semibold text-needs-practice hover:underline">
+                {t('exitYes')}
+              </Link>
+            )}
             <button onClick={() => setExitConfirm(false)} className="hover:text-foreground">
               {t('exitNo')}
             </button>
           </span>
         ) : (
           <button
-            onClick={() => { if (index > 0) setExitConfirm(true); else window.location.href = exitHref }}
+            onClick={() => {
+              if (index > 0) setExitConfirm(true)
+              else if (onExit) onExit()
+              else window.location.href = exitHref
+            }}
             className="hover:text-foreground"
           >
             {t('exit')}
@@ -489,11 +502,13 @@ function SessionSummary({
   total,
   isSignedIn,
   mode,
+  onExit,
 }: {
   correct: number
   total: number
   isSignedIn: boolean
   mode: string
+  onExit?: () => void
 }) {
   const t = useTranslations('study')
   const [showSessionFeedback] = useState(() => {
@@ -523,6 +538,16 @@ function SessionSummary({
       <p className="mt-3 text-muted">
         {t('sessionSummary', { confident: correct, total })}
       </p>
+      {onExit ? (
+        <div className="mt-8 w-full">
+          <button
+            onClick={onExit}
+            className="w-full rounded-2xl border border-confident/40 bg-confident/10 px-5 py-4 font-display font-semibold text-confident transition hover:bg-confident/15"
+          >
+            {t('studyAgain')}
+          </button>
+        </div>
+      ) : (
       <div className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
         <Link
           href="/study"
@@ -537,15 +562,16 @@ function SessionSummary({
           {t('backToDashboard')}
         </Link>
       </div>
-      {total === 128 && <FeedbackPrompt trigger="all_128" />}
-      {showSessionFeedback && <FeedbackPrompt trigger="session_end" />}
-      {!isSignedIn && (
+      )}
+      {!onExit && total === 128 && <FeedbackPrompt trigger="all_128" />}
+      {!onExit && showSessionFeedback && <FeedbackPrompt trigger="session_end" />}
+      {!onExit && !isSignedIn && (
         <div className="mt-6">
           <GuestSignupPrompt />
         </div>
       )}
       {/* The installed app opens on the dashboard, which needs an account. */}
-      {isSignedIn && (
+      {!onExit && isSignedIn && (
         <div className="mt-6 w-full">
           <InstallBanner placement="study_complete" />
         </div>

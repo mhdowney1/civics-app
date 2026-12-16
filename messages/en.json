@@ -428,5 +428,18 @@
     "benefit2": "One free mock interview, answered out loud",
     "benefit3": "All 128 official questions, in English and Spanish",
     "panelNote": "No password needed. We email you a code to sign in."
+  },
+  "offline": {
+    "eyebrow": "Offline mode",
+    "title": "Keep studying offline",
+    "subtitle": "No connection right now, but all 128 questions are saved on this device.",
+    "subtitleOnline": "All 128 questions are saved on this device, so this page works with or without a connection.",
+    "pending": "{n, plural, one {# answer} other {# answers}} will sync when you reconnect.",
+    "savedLocally": "Your answers are saved on this device and sync when you reconnect.",
+    "backOnline": "You're back online.",
+    "backOnlineCta": "Go to dashboard",
+    "banner": "You're offline.",
+    "bannerCta": "Study offline",
+    "categoryCount": "{n} questions"
   }
 }
