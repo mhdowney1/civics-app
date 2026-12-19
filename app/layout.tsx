@@ -39,24 +39,24 @@ const publicSans = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://civicsstudy.com'),
-  title: 'Citizenship Test Practice: 2025 Mock Interview | Civics Study',
+  title: 'Citizenship Test Practice 2026: Mock Interview | Civics Study',
   description:
-    'Practice the 128 questions of the 2025 US citizenship test out loud. Mock interviews stop at 12 right or 9 wrong. Free to start, in English and Spanish.',
+    'Practice the 128 questions of the 2025 civics test out loud. Mock interviews stop at 12 right or 9 wrong. Free to start, in English and Spanish.',
   applicationName: 'Civics Study',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Citizenship Test Practice: 2025 Mock Interview | Civics Study',
+    title: 'Citizenship Test Practice 2026: Mock Interview | Civics Study',
     description:
-      'Practice the 128 questions of the 2025 US citizenship test out loud. Mock interviews stop at 12 right or 9 wrong. Free to start, in English and Spanish.',
+      'Practice the 128 questions of the 2025 civics test out loud. Mock interviews stop at 12 right or 9 wrong. Free to start, in English and Spanish.',
     type: 'website',
     url: 'https://civicsstudy.com',
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Civics Study — Citizenship Test Prep' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Citizenship Test Practice: 2025 Mock Interview | Civics Study',
+    title: 'Citizenship Test Practice 2026: Mock Interview | Civics Study',
     description:
-      'Practice the 128 questions of the 2025 US citizenship test out loud. Mock interviews stop at 12 right or 9 wrong. Free to start, in English and Spanish.',
+      'Practice the 128 questions of the 2025 civics test out loud. Mock interviews stop at 12 right or 9 wrong. Free to start, in English and Spanish.',
     images: ['/opengraph-image'],
   },
   appleWebApp: {
