@@ -93,6 +93,8 @@
     "score": "{right} right · {wrong} wrong",
     "complete": "Mock test complete",
     "passThreshold": "Pass requires {threshold} out of {total}.",
+    "endedPassed": "You reached {threshold} right at question {n}. The officer stops here too.",
+    "endedFailed": "{wrong} wrong at question {n}. The officer stops here too, so keep practicing.",
     "pass": "Pass",
     "fail": "Fail",
     "reviewThese": "Review these",

@@ -93,6 +93,8 @@
     "score": "{right} correctas · {wrong} incorrectas",
     "complete": "Examen completado",
     "passThreshold": "Se requieren {threshold} de {total} para aprobar.",
+    "endedPassed": "Llegaste a {threshold} correctas en la pregunta {n}. El oficial también se detiene aquí.",
+    "endedFailed": "{wrong} incorrectas en la pregunta {n}. El oficial también se detiene aquí, así que sigue practicando.",
     "pass": "Aprobado",
     "fail": "Reprobado",
     "reviewThese": "Repasa estos",

@@ -12,3 +12,15 @@ export type MockMode = keyof typeof MOCK_MODES
 export function isMockMode(value: unknown): value is MockMode {
   return value === 'standard' || value === '6520'
 }
+
+// Like the real interview, a mock ends as soon as the result is settled: at
+// the pass mark, or once so many are wrong that the pass mark is out of reach
+// (9 wrong in standard, 5 in 65/20).
+export function wrongToFail(mode: MockMode): number {
+  const { questions, pass } = MOCK_MODES[mode]
+  return questions - pass + 1
+}
+
+export function isMockOver(mode: MockMode, right: number, wrong: number): boolean {
+  return right >= MOCK_MODES[mode].pass || wrong >= wrongToFail(mode)
+}
