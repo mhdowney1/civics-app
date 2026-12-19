@@ -14,7 +14,7 @@ import { useLanguage } from '@/lib/use-language'
 import { getCategoryName } from '@/lib/category-names'
 import { BuyBox, Check } from '@/components/buy-box'
 import { LandingPrice } from '@/components/price-text'
-import { MOCK_MODES, type MockMode } from '@/lib/mock-modes'
+import { MOCK_MODES, isMockOver, wrongToFail, type MockMode } from '@/lib/mock-modes'
 import { LOCATION_QUESTION_IDS, getPersonalizedAnswers, useStoredLocation } from '@/lib/location-answers'
 
 interface Result {
@@ -69,14 +69,16 @@ export function MockTest({
   function record(correct: boolean) {
     if (!current) return
     const next = [...results, { question: current, correct }]
-    if (index + 1 >= total) {
-      const score = next.filter((r) => r.correct).length
+    const score = next.filter((r) => r.correct).length
+    const missed = next.filter((r) => !r.correct).map((r) => r.question.id)
+    if (isMockOver(mode, score, missed.length) || index + 1 >= total) {
       const passed = score >= passThreshold
-      track('mock_test_completed', { total, correct: score, passed, mode })
+      const asked = next.length
+      track('mock_test_completed', { total: asked, correct: score, passed, mode })
       fetch('/api/tests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ score, total, mode }),
+        body: JSON.stringify({ score, total: asked, mode, missedQuestionIds: missed }),
       })
       setResults(next)
       setFinished(true)
@@ -91,6 +93,7 @@ export function MockTest({
     return (
       <TestSummary
         results={results}
+        mode={mode}
         passThreshold={passThreshold}
         paywall={paywall}
         onRetake={() => {
@@ -221,11 +224,13 @@ export function MockTest({
 
 function TestSummary({
   results,
+  mode,
   passThreshold,
   paywall,
   onRetake,
 }: {
   results: Result[]
+  mode: MockMode
   passThreshold: number
   paywall: Paywall
   onRetake: () => void
@@ -235,6 +240,7 @@ function TestSummary({
   const score = results.filter((r) => r.correct).length
   const passed = score >= passThreshold
   const wrong = results.filter((r) => !r.correct)
+  const endedEarly = results.length < MOCK_MODES[mode].questions
 
   useEffect(() => {
     if (paywall) track('paywall_viewed', { placement: 'paywall', passed })
@@ -259,7 +265,11 @@ function TestSummary({
           {passed ? t('pass') : t('fail')}
         </p>
         <p className="mt-1 text-sm text-muted">
-          {t('passThreshold', { threshold: passThreshold, total: results.length })}
+          {endedEarly
+            ? passed
+              ? t('endedPassed', { threshold: passThreshold, n: results.length })
+              : t('endedFailed', { wrong: wrongToFail(mode), n: results.length })
+            : t('passThreshold', { threshold: passThreshold, total: MOCK_MODES[mode].questions })}
         </p>
       </div>
 

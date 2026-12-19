@@ -1,9 +1,10 @@
 import { auth } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
-import { eq, desc } from 'drizzle-orm'
+import { eq, desc, sql } from 'drizzle-orm'
 import { db } from '@/db/client'
-import { mockTests } from '@/db/schema'
+import { mockTests, progress } from '@/db/schema'
 import { MOCK_MODES, isMockMode } from '@/lib/mock-modes'
+import { TOTAL_QUESTIONS } from '@/lib/questions'
 
 export const runtime = 'nodejs'
 
@@ -26,6 +27,7 @@ export async function GET() {
       total: r.total,
       passed: r.passed,
       mode: r.mode,
+      missedQuestionIds: r.missedQuestionIds,
       takenAt: r.takenAt.toISOString(),
     })),
   )
@@ -37,9 +39,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'unauthenticated' }, { status: 401 })
   }
 
-  let body: { score: unknown; total: unknown; mode?: unknown }
+  let body: { score: unknown; total: unknown; mode?: unknown; missedQuestionIds?: unknown }
   try {
-    body = (await req.json()) as { score: unknown; total: unknown; mode?: unknown }
+    body = (await req.json()) as typeof body
   } catch {
     return NextResponse.json({ error: 'invalid_json' }, { status: 400 })
   }
@@ -60,13 +62,54 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'invalid_body' }, { status: 400 })
   }
 
+  // Optional, so a tab still running the previous version can save its test.
+  let missedQuestionIds: number[] | null = null
+  if (body.missedQuestionIds !== undefined) {
+    const ids = body.missedQuestionIds
+    const valid =
+      Array.isArray(ids) &&
+      ids.length === total - score &&
+      new Set(ids).size === ids.length &&
+      ids.every((id) => Number.isInteger(id) && id >= 1 && id <= TOTAL_QUESTIONS)
+    if (!valid) {
+      return NextResponse.json({ error: 'invalid_missed_questions' }, { status: 400 })
+    }
+    missedQuestionIds = ids as number[]
+  }
+
   await db.insert(mockTests).values({
     userId,
     score,
     total,
     passed: score >= MOCK_MODES[mode].pass,
     mode,
+    missedQuestionIds,
   })
+
+  // A question missed in a mock goes back on the "needs practice" list, the
+  // same as marking it missed while studying.
+  if (missedQuestionIds && missedQuestionIds.length > 0) {
+    const now = new Date()
+    await db
+      .insert(progress)
+      .values(
+        missedQuestionIds.map((questionId) => ({
+          userId,
+          questionId,
+          status: 'needs_practice',
+          timesIncorrect: 1,
+          lastReviewed: now,
+        })),
+      )
+      .onConflictDoUpdate({
+        target: [progress.userId, progress.questionId],
+        set: {
+          status: 'needs_practice',
+          timesIncorrect: sql`${progress.timesIncorrect} + 1`,
+          lastReviewed: now,
+        },
+      })
+  }
 
   return NextResponse.json({ ok: true })
 }

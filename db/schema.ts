@@ -120,6 +120,9 @@ export const mockTests = pgTable('mock_tests', {
   passed: boolean('passed').notNull(),
   // 'standard' (20 questions, 12 to pass) or '6520' (10 starred, 6 to pass)
   mode: text('mode').notNull().default('standard'),
+  // Ids of the questions answered wrong. Null on tests saved before this was
+  // recorded.
+  missedQuestionIds: integer('missed_question_ids').array(),
   takenAt: timestamp('taken_at').defaultNow().notNull(),
 })
 
