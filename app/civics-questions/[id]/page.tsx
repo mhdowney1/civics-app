@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { QUESTIONS, getQuestionById } from '@/lib/questions'
+import { QUESTIONS, getByCategory, getQuestionById } from '@/lib/questions'
+import { getExplanation } from '@/lib/explanations'
 
 export function generateStaticParams(): Array<{ id: string }> {
   return QUESTIONS.map((q) => ({ id: String(q.id) }))
@@ -47,11 +48,20 @@ export default async function QuestionPage({
 
   const prevQ = getQuestionById(question.id - 1)
   const nextQ = getQuestionById(question.id + 1)
+  const explanation = getExplanation(question.id)
+  // The closest questions on the same topic, for readers who want to keep going.
+  const related = getByCategory(question.category)
+    .filter((q) => q.id !== question.id)
+    .sort((a, b) => Math.abs(a.id - question.id) - Math.abs(b.id - question.id))
+    .slice(0, 4)
+    .sort((a, b) => a.id - b.id)
+  const url = `https://civicsstudy.com/civics-questions/${question.id}`
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Question',
     name: question.question,
+    ...(explanation && { text: explanation }),
     acceptedAnswer: question.answers.map((a) => ({
       '@type': 'Answer',
       text: a,
@@ -61,12 +71,25 @@ export default async function QuestionPage({
       name: 'USCIS Naturalization Civics Test',
     },
   }
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Civics Study', item: 'https://civicsstudy.com' },
+      { '@type': 'ListItem', position: 2, name: 'All 128 civics questions', item: 'https://civicsstudy.com/civics-questions' },
+      { '@type': 'ListItem', position: 3, name: `Question ${question.id}`, item: url },
+    ],
+  }
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
       <main className="mx-auto max-w-2xl px-5 py-12">
         <nav className="mb-8 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted">
@@ -126,6 +149,33 @@ export default async function QuestionPage({
           )}
         </section>
 
+        {explanation && (
+          <section className="mb-8">
+            <h2 className="mb-2 font-display text-xl font-semibold">What it means</h2>
+            <p className="leading-relaxed text-foreground">{explanation}</p>
+          </section>
+        )}
+
+        {question.questionEs && (
+          <section lang="es" className="mb-8 rounded-2xl border border-border bg-card p-5">
+            <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">En español</h2>
+            <p className="font-display text-lg font-semibold leading-snug">{question.questionEs}</p>
+            {question.answersEs && question.answersEs.length > 0 && (
+              <ul className="mt-3 space-y-1 text-sm text-foreground">
+                {question.answersEs.map((a, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="text-confident" aria-hidden="true">✓</span>
+                    <span>{a}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-3 text-xs text-muted">
+              La entrevista es en inglés, salvo que califiques para una excepción de idioma.
+            </p>
+          </section>
+        )}
+
         <section className="mb-8 rounded-2xl border border-border bg-card p-5">
           <h2 className="mb-2 font-display font-semibold">About this question</h2>
           <p className="text-sm text-muted leading-relaxed">
@@ -158,6 +208,25 @@ export default async function QuestionPage({
             Start studying free →
           </Link>
         </div>
+
+        {related.length > 0 && (
+          <section className="mb-8">
+            <h2 className="mb-3 font-display text-lg font-semibold">More questions on {question.category}</h2>
+            <ul className="space-y-2">
+              {related.map((r) => (
+                <li key={r.id}>
+                  <Link
+                    href={`/civics-questions/${r.id}`}
+                    className="flex gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm transition hover:border-confident/40"
+                  >
+                    <span className="shrink-0 text-muted">#{r.id}</span>
+                    <span className="font-medium">{r.question}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <nav className="flex items-center justify-between">
           {prevQ ? (
