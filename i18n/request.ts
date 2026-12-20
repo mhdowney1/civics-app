@@ -1,5 +1,6 @@
 import { getRequestConfig } from 'next-intl/server'
 import { cookies, headers } from 'next/headers'
+import { PAGE_LOCALE_HEADER } from '@/lib/page-locale'
 
 // Picks whichever of English or Spanish the browser ranks higher, e.g.
 // "es-MX,es;q=0.9,en;q=0.8" -> es, "en-US,en;q=0.9,es;q=0.8" -> en.
@@ -19,10 +20,14 @@ function detectLocale(acceptLanguage: string): 'en' | 'es' {
 export default getRequestConfig(async () => {
   const [cookieStore, headerStore] = await Promise.all([cookies(), headers()])
 
-  // Explicit user preference always wins
+  // A page whose URL fixes its language (/es/*) wins, then the user's
+  // explicit preference, then the browser's.
+  const pageLocale = headerStore.get(PAGE_LOCALE_HEADER)
   const cookieLocale = cookieStore.get('civics:language')?.value
   const locale: 'en' | 'es' =
-    cookieLocale === 'en' || cookieLocale === 'es'
+    pageLocale === 'en' || pageLocale === 'es'
+      ? pageLocale
+      : cookieLocale === 'en' || cookieLocale === 'es'
       ? cookieLocale
       : detectLocale(headerStore.get('accept-language') ?? '')
 

@@ -1,14 +1,40 @@
 import type { MetadataRoute } from 'next'
 import { QUESTIONS } from '@/lib/questions'
 import { GUIDES } from '@/lib/guides'
+import {
+  EN_QUESTIONS_PATH,
+  ES_QUESTIONS_PATH,
+  SITE_URL,
+  enQuestionPath,
+  esQuestionPath,
+} from '@/lib/seo-paths'
+
+// hreflang alternates for a page that exists in English and Spanish.
+function bothLanguages(enPath: string, esPath: string) {
+  return {
+    languages: {
+      'en-US': `${SITE_URL}${enPath}`,
+      'es-US': `${SITE_URL}${esPath}`,
+      'x-default': `${SITE_URL}${enPath}`,
+    },
+  }
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const questionPages: MetadataRoute.Sitemap = QUESTIONS.map((q) => ({
-    url: `https://civicsstudy.com/civics-questions/${q.id}`,
-    lastModified: new Date('2026-01-01'),
-    changeFrequency: 'yearly' as const,
-    priority: 0.7,
-  }))
+  const questionPages: MetadataRoute.Sitemap = QUESTIONS.flatMap((q) => {
+    const alternates = bothLanguages(enQuestionPath(q.id), esQuestionPath(q.id))
+    const page = {
+      lastModified: new Date('2026-12-20'),
+      changeFrequency: 'yearly' as const,
+      priority: 0.7,
+      alternates,
+    }
+    return [
+      { url: `${SITE_URL}${enQuestionPath(q.id)}`, ...page },
+      { url: `${SITE_URL}${esQuestionPath(q.id)}`, ...page },
+    ]
+  })
+  const indexAlternates = bothLanguages(EN_QUESTIONS_PATH, ES_QUESTIONS_PATH)
 
   const guidePages: MetadataRoute.Sitemap = GUIDES.map((g) => ({
     url: `https://civicsstudy.com/guides/${g.slug}`,
@@ -25,10 +51,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: 'https://civicsstudy.com/civics-questions',
-      lastModified: new Date('2026-01-01'),
+      url: `${SITE_URL}${EN_QUESTIONS_PATH}`,
+      lastModified: new Date('2026-12-20'),
       changeFrequency: 'yearly',
       priority: 0.9,
+      alternates: indexAlternates,
+    },
+    {
+      url: `${SITE_URL}${ES_QUESTIONS_PATH}`,
+      lastModified: new Date('2026-12-20'),
+      changeFrequency: 'yearly',
+      priority: 0.9,
+      alternates: indexAlternates,
     },
     {
       url: 'https://civicsstudy.com/sign-up',

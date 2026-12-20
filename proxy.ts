@@ -8,6 +8,7 @@ import {
   hasPrivacySignal,
   metaClickValue,
 } from '@/lib/ad-attribution'
+import { PAGE_LOCALE_HEADER } from '@/lib/page-locale'
 
 // /billing and /billing/complete are public: anyone can pay first and get
 // their account afterwards.
@@ -37,6 +38,23 @@ export default clerkMiddleware(async (auth, req) => {
     await auth.protect()
   }
 
+  // The public SEO pages have a fixed language whatever the visitor's
+  // preference: /es/* is Spanish and /civics-questions/* is English.
+  // i18n/request.ts reads this header.
+  const { pathname } = req.nextUrl
+  const pageLocale =
+    pathname === '/es' || pathname.startsWith('/es/')
+      ? 'es'
+      : pathname.startsWith('/civics-questions')
+        ? 'en'
+        : null
+  const next = () => {
+    if (!pageLocale) return NextResponse.next()
+    const headers = new Headers(req.headers)
+    headers.set(PAGE_LOCALE_HEADER, pageLocale)
+    return NextResponse.next({ request: { headers } })
+  }
+
   // Landing from an ad: remember the click so a purchase can be reported.
   if (!hasPrivacySignal(req.headers)) {
     const params = req.nextUrl.searchParams
@@ -46,7 +64,7 @@ export default clerkMiddleware(async (auth, req) => {
     const googleClick = process.env.GOOGLE_ADS_CUSTOMER_ID ? googleClickValue(params) : null
 
     if (metaClick || googleClick) {
-      const res = NextResponse.next()
+      const res = next()
       const options = {
         path: '/',
         maxAge: AD_COOKIE_MAX_AGE_SECONDS,
@@ -59,6 +77,8 @@ export default clerkMiddleware(async (auth, req) => {
       return res
     }
   }
+
+  if (pageLocale) return next()
 })
 
 export const config = {
