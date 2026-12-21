@@ -2,12 +2,16 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { QUESTIONS } from '@/lib/questions'
 import { CATEGORIES as CATEGORY_LIST } from '@/lib/types'
+import { EN_QUESTIONS_PATH, ES_QUESTIONS_PATH, languageAlternates } from '@/lib/seo-paths'
 
 export const metadata: Metadata = {
   title: 'All 128 USCIS Civics Questions — Civics Study',
   description:
     'Browse all 128 official USCIS civics questions for the US naturalization interview. Organized by category with accepted answers.',
-  alternates: { canonical: '/civics-questions' },
+  alternates: {
+    canonical: EN_QUESTIONS_PATH,
+    languages: languageAlternates(EN_QUESTIONS_PATH, ES_QUESTIONS_PATH),
+  },
   openGraph: {
     title: 'All 128 USCIS Civics Questions',
     description:
@@ -38,7 +42,10 @@ export default function CivicsQuestionsPage() {
           <Link href="/guides" className="underline hover:text-foreground">
             Read the civics test guides
           </Link>
-          .
+          .{' '}
+          <Link href={ES_QUESTIONS_PATH} hrefLang="es" lang="es" className="underline hover:text-foreground">
+            Ver en español
+          </Link>
         </p>
         <Link
           href="/sign-up"

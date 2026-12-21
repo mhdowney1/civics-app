@@ -1,6 +1,7 @@
 import explanations from '@/data/explanations.json'
+import explanationsEs from '@/data/explanations.es.json'
 
-// Plain-English explanation of each civics question, shown on its public page.
-export function getExplanation(id: number): string | undefined {
-  return (explanations as Record<string, string>)[String(id)]
+export function getExplanation(id: number, locale: 'en' | 'es' = 'en'): string | undefined {
+  const source = locale === 'es' ? explanationsEs : explanations
+  return (source as Record<string, string>)[String(id)]
 }

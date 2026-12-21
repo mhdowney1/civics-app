@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { QUESTIONS, getByCategory, getQuestionById } from '@/lib/questions'
 import { getExplanation } from '@/lib/explanations'
+import { enQuestionPath, esQuestionPath, languageAlternates } from '@/lib/seo-paths'
 
 export function generateStaticParams(): Array<{ id: string }> {
   return QUESTIONS.map((q) => ({ id: String(q.id) }))
@@ -21,7 +22,10 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: `/civics-questions/${question.id}` },
+    alternates: {
+      canonical: enQuestionPath(question.id),
+      languages: languageAlternates(enQuestionPath(question.id), esQuestionPath(question.id)),
+    },
     openGraph: {
       title,
       description,
@@ -173,6 +177,13 @@ export default async function QuestionPage({
             <p className="mt-3 text-xs text-muted">
               La entrevista es en inglés, salvo que califiques para una excepción de idioma.
             </p>
+            <Link
+              href={esQuestionPath(question.id)}
+              hrefLang="es"
+              className="mt-3 inline-block text-sm font-medium underline hover:text-confident"
+            >
+              Ver esta pregunta en español, con su explicación →
+            </Link>
           </section>
         )}
 
