@@ -130,6 +130,20 @@ export default async function GuidePage({
                   ))}
                 </ul>
               )}
+              {section.links && (
+                <ul className="mt-4 space-y-2">
+                  {section.links.map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        className="block rounded-xl border border-border bg-card px-4 py-2.5 text-sm transition hover:border-confident/40"
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
 
