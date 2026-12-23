@@ -71,6 +71,7 @@ export async function SiteFooter({
     {
       title: t('product'),
       links: [
+        { href: '/about', label: t('about') },
         { href: '/#hero-buy', label: t('pricing') },
         { href: `mailto:${CONTACT_EMAIL}`, label: t('contact'), external: true },
         { href: FACEBOOK_URL, label: t('facebook'), external: true },

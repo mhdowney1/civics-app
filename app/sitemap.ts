@@ -77,6 +77,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: 'https://civicsstudy.com/about',
+      lastModified: new Date('2026-12-23'),
+      changeFrequency: 'yearly',
+      priority: 0.5,
+    },
+    {
       url: 'https://civicsstudy.com/privacy',
       lastModified: new Date('2026-12-14'),
       changeFrequency: 'yearly',

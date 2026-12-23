@@ -465,6 +465,29 @@
     "builtBy": "Sitio hecho por",
     "copyright": "© {year} Civics Study. Todos los derechos reservados.",
     "language": "Idioma",
-    "switchTo": "English"
+    "switchTo": "English",
+    "about": "Sobre nosotros"
+  },
+  "about": {
+    "metaTitle": "Sobre Civics Study: creado por alguien que acaba de aprobar",
+    "metaDescription": "Civics Study lo creó Michael Downey después de aprobar su entrevista de ciudadanía en mayo de 2026. Por qué existe, cómo funciona y cómo se paga.",
+    "eyebrow": "Sobre nosotros",
+    "title": "Creado por alguien que acaba de tomar el examen",
+    "lead": "Soy Michael Downey. Soy originario de Irlanda y aprobé mi entrevista de ciudadanía en mayo de 2026, con 12 de 12 en el examen cívico.",
+    "storyHeading": "Por qué lo creé",
+    "story1": "El examen cívico es oral. Un oficial lee cada pregunta y tú respondes en voz alta, en inglés. No hay opciones para elegir.",
+    "story2": "Todas las apps que probé eran de opción múltiple. Eso te ayuda a reconocer una respuesta, pero en la entrevista tienes que recordarla tú y decirla. Así que creé la herramienta que quería, practiqué con ella dos semanas y aprobé.",
+    "howHeading": "Cómo funciona",
+    "how1": "Escuchas una pregunta a la vez y dices tu respuesta antes de verla.",
+    "how2": "Las entrevistas de práctica siguen las reglas reales: hasta 20 preguntas, y terminan al llegar a 12 correctas o 9 incorrectas.",
+    "how3": "Las 128 preguntas del examen de 2025, en inglés y en español, con las respuestas de tus propios senadores, representante y gobernador.",
+    "how4": "Las preguntas y respuestas vienen de la lista oficial de USCIS, y las respuestas que cambian con las elecciones se actualizan cada semana.",
+    "honestHeading": "Qué es y qué no es",
+    "honest1": "Civics Study es una herramienta de estudio independiente. No está afiliada a USCIS ni a ninguna agencia del gobierno, ni respaldada por ellos, y no es asesoría legal.",
+    "honest2": "Es gratis para empezar. Desbloquear todo es un pago único, sin anuncios ni suscripción, y puedes pedir un reembolso completo dentro de {days} días.",
+    "contactHeading": "Contacto",
+    "contact": "¿Preguntas, comentarios o un error que encontraste? Escríbeme a <email></email>. Leo todos los mensajes.",
+    "cta": "Empieza a practicar gratis",
+    "photoAlt": "Michael Downey, fundador de Civics Study"
   }
 }
