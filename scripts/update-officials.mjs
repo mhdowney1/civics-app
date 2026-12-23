@@ -110,6 +110,15 @@ async function buildZipDistricts() {
   return out
 }
 
+// js-yaml turns an unquoted 2023-01-09 into a Date, and String(date) gives
+// "Mon Jan 09 2023 ..." in the machine's time zone. The app compares these as
+// YYYY-MM-DD strings, so always write that form.
+function isoDate(value) {
+  if (value == null || value === '') return null
+  if (value instanceof Date) return value.toISOString().slice(0, 10)
+  return String(value).slice(0, 10)
+}
+
 function buildGovernors() {
   const dir = mkdtempSync(join(tmpdir(), 'openstates-'))
   try {
@@ -127,8 +136,8 @@ function buildGovernors() {
           const state = jurisdiction.toUpperCase()
           ;(governors[state] ??= []).push({
             name: person.name,
-            start: role.start_date ? String(role.start_date) : null,
-            end: role.end_date ? String(role.end_date) : null,
+            start: isoDate(role.start_date),
+            end: isoDate(role.end_date),
           })
         }
       }

@@ -203,7 +203,7 @@
   ],
   "OH": [
    "Bernie Moreno",
-   "Jon Husted"
+   "Sherrod Brown"
   ]
  },
  "representatives": {
@@ -960,8 +960,8 @@
   "OR": [
    {
     "name": "Tina Kotek",
-    "start": "Sun Jan 08 2023 19:00:00 GMT-0500 (Eastern Standard Time)",
-    "end": "Sun Jan 10 2027 19:00:00 GMT-0500 (Eastern Standard Time)"
+    "start": "2023-01-09",
+    "end": "2027-01-11"
    }
   ],
   "PA": [
@@ -1037,8 +1037,8 @@
   "WA": [
    {
     "name": "Bob Ferguson",
-    "start": "Wed Jan 08 2025 19:00:00 GMT-0500 (Eastern Standard Time)",
-    "end": "Fri Dec 29 2028 19:00:00 GMT-0500 (Eastern Standard Time)"
+    "start": "2025-01-09",
+    "end": "2028-12-30"
    }
   ],
   "WI": [
