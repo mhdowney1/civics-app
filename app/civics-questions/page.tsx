@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { QUESTIONS } from '@/lib/questions'
 import { CATEGORIES as CATEGORY_LIST } from '@/lib/types'
 import { EN_QUESTIONS_PATH, ES_QUESTIONS_PATH, languageAlternates } from '@/lib/seo-paths'
+import { SiteFooter } from '@/components/site-footer'
 
 export const metadata: Metadata = {
   title: 'All 128 USCIS Civics Questions — Civics Study',
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 
 export default function CivicsQuestionsPage() {
   return (
+    <>
     <main className="mx-auto max-w-3xl px-5 py-12">
       <header className="mb-10">
         <Link
@@ -95,5 +97,7 @@ export default function CivicsQuestionsPage() {
         </Link>
       </footer>
     </main>
+    <SiteFooter locale="en" alternateHref={ES_QUESTIONS_PATH} />
+    </>
   )
 }

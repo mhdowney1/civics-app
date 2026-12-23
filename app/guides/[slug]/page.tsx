@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { GUIDES, getGuide } from '@/lib/guides'
 import { ORGANIZATION_ID, SITE_URL, jsonLdScript } from '@/lib/structured-data'
+import { SiteFooter } from '@/components/site-footer'
 
 export function generateStaticParams(): Array<{ slug: string }> {
   return GUIDES.map((g) => ({ slug: g.slug }))
@@ -212,6 +213,7 @@ export default async function GuidePage({
           .
         </p>
       </main>
+      <SiteFooter locale="en" />
     </>
   )
 }

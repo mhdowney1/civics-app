@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Scan components/ explicitly: the dev server skipped new classes there. */
+@source "../components";
 
 @theme {
   /* Union & Parchment palette. Light only. */

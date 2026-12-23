@@ -13,7 +13,7 @@ import { isExpressCheckoutEnabled } from '@/lib/express-checkout'
 import { getAnonymousDistinctId } from '@/lib/posthog-distinct-id'
 import { getQuestionById } from '@/lib/questions'
 import { DEFAULT_PRICE_VARIANT, PRICE_VARIANTS } from '@/lib/pricing'
-import { CONTACT_EMAIL } from '@/lib/contact'
+import { SiteFooter } from '@/components/site-footer'
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -316,37 +316,7 @@ export default async function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-5xl flex-wrap gap-x-4 gap-y-2 px-5 py-8 text-sm text-muted">
-          <span>{t('footer.disclaimer')}</span>
-          <Link href="/guides" className="underline underline-offset-2 hover:text-foreground">
-            {t('footer.guides')}
-          </Link>
-          <Link href="/civics-questions" className="underline underline-offset-2 hover:text-foreground">
-            {t('footer.questions')}
-          </Link>
-          <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
-            {t('footer.privacy')}
-          </Link>
-          <Link href="/terms" className="underline underline-offset-2 hover:text-foreground">
-            {t('footer.terms')}
-          </Link>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">
-            {CONTACT_EMAIL}
-          </a>
-          <span>
-            {t('footer.builtBy')}{' '}
-            <a
-              href="https://vampcreatives.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-foreground"
-            >
-              Vamp Creatives
-            </a>
-          </span>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* Sticky buy bar on phones, shown once the hero buy box is scrolled past */}
       {!paid && (
