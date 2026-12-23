@@ -465,6 +465,29 @@
     "builtBy": "Site by",
     "copyright": "© {year} Civics Study. All rights reserved.",
     "language": "Language",
-    "switchTo": "Español"
+    "switchTo": "Español",
+    "about": "About"
+  },
+  "about": {
+    "metaTitle": "About Civics Study: built by someone who just passed",
+    "metaDescription": "Civics Study was built by Michael Downey after he passed his US citizenship interview in May 2026. Why it exists, how it works and how it's paid for.",
+    "eyebrow": "About",
+    "title": "Built by someone who just took the test",
+    "lead": "I'm Michael Downey. I'm originally from Ireland, and I passed my US citizenship interview in May 2026, 12 out of 12 on the civics test.",
+    "storyHeading": "Why I built it",
+    "story1": "The civics test is oral. An officer reads each question and you answer out loud, in English. There are no options to pick from.",
+    "story2": "Every study app I tried was multiple choice. That helps you recognize an answer, but at the interview you have to come up with it yourself and say it. So I built the tool I wanted, practiced with it for two weeks, and passed.",
+    "howHeading": "How it works",
+    "how1": "You hear one question at a time and say your answer before you see it.",
+    "how2": "Mock interviews follow the real rules: up to 20 questions, ending at 12 correct or 9 wrong.",
+    "how3": "All 128 questions of the 2025 test, in English and Spanish, with the answers for your own senators, representative and governor.",
+    "how4": "The questions and answers come from the official USCIS list, and the answers that change with elections are updated every week.",
+    "honestHeading": "What it is and isn't",
+    "honest1": "Civics Study is an independent study tool. It isn't affiliated with or endorsed by USCIS or any government agency, and it isn't legal advice.",
+    "honest2": "It's free to start. Unlocking everything is a one-time payment, with no ads and no subscription, and you can get a full refund within {days} days.",
+    "contactHeading": "Get in touch",
+    "contact": "Questions, feedback or a mistake you spotted? Email me at <email></email>. I read every message.",
+    "cta": "Start practicing free",
+    "photoAlt": "Michael Downey, founder of Civics Study"
   }
 }
