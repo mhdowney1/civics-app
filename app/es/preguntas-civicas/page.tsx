@@ -10,6 +10,7 @@ import {
   esQuestionPath,
   languageAlternates,
 } from '@/lib/seo-paths'
+import { SiteFooter } from '@/components/site-footer'
 
 const title = 'Las 128 preguntas del examen de ciudadanía en español | Civics Study'
 const description =
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
 
 export default function PreguntasCivicasPage() {
   return (
+    <>
     <main className="mx-auto max-w-3xl px-5 py-12">
       <header className="mb-10">
         <div className="flex items-center justify-between">
@@ -106,5 +108,7 @@ export default function PreguntasCivicasPage() {
         </Link>
       </footer>
     </main>
+    <SiteFooter locale="es" alternateHref={EN_QUESTIONS_PATH} />
+    </>
   )
 }

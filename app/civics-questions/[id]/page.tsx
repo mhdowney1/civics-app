@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { QUESTIONS, getByCategory, getQuestionById } from '@/lib/questions'
 import { getExplanation } from '@/lib/explanations'
 import { enQuestionPath, esQuestionPath, languageAlternates } from '@/lib/seo-paths'
+import { SiteFooter } from '@/components/site-footer'
 
 export function generateStaticParams(): Array<{ id: string }> {
   return QUESTIONS.map((q) => ({ id: String(q.id) }))
@@ -260,6 +261,7 @@ export default async function QuestionPage({
           ) : <div />}
         </nav>
       </main>
+      <SiteFooter locale="en" alternateHref={esQuestionPath(question.id)} />
     </>
   )
 }

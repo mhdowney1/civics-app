@@ -12,6 +12,7 @@ import {
   languageAlternates,
 } from '@/lib/seo-paths'
 import type { Question } from '@/lib/types'
+import { SiteFooter } from '@/components/site-footer'
 
 export function generateStaticParams(): Array<{ id: string }> {
   return QUESTIONS.map((q) => ({ id: String(q.id) }))
@@ -281,6 +282,7 @@ export default async function PreguntaPage({
           ) : <div />}
         </nav>
       </main>
+      <SiteFooter locale="es" alternateHref={enQuestionPath(question.id)} />
     </>
   )
 }

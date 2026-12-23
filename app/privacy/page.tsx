@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/structured-data'
 import { CONTACT_EMAIL } from '@/lib/contact'
+import { SiteFooter } from '@/components/site-footer'
 
 const UPDATED = 'December 15, 2026'
 
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 // new kind of data is collected, update this page in the same change.
 export default function PrivacyPage() {
   return (
+    <>
     <main className="mx-auto max-w-2xl px-5 py-12">
       <Link href="/" className="text-xs uppercase tracking-[0.18em] text-muted hover:text-foreground">
         ← Civics Study
@@ -141,6 +143,8 @@ export default function PrivacyPage() {
         </p>
       </Section>
     </main>
+    <SiteFooter locale="en" />
+    </>
   )
 }
 

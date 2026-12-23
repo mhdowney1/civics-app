@@ -443,5 +443,31 @@
     "banner": "Sin conexión.",
     "bannerCta": "Estudiar sin conexión",
     "categoryCount": "{n} preguntas"
+  },
+  "siteFooter": {
+    "label": "Pie de página",
+    "study": "Estudiar",
+    "allQuestions": "Las 128 preguntas",
+    "spanishQuestions": "Questions in English",
+    "rule6520": "La regla 65/20 (en inglés)",
+    "practiceFree": "Practica gratis",
+    "guides": "Guías (en inglés)",
+    "allGuides": "Todas las guías",
+    "product": "Civics Study",
+    "pricing": "Precio",
+    "contact": "Contacto",
+    "facebook": "Facebook",
+    "legal": "Legal",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "refunds": "Política de reembolso",
+    "trust": "Reembolso en {days} días · Sin anuncios · Sin suscripción · Funcionarios actualizados cada semana",
+    "disclaimer": "No afiliada a USCIS ni a ninguna agencia del gobierno, ni respaldada por ellos. Es material educativo, no asesoría legal.",
+    "source": "Las preguntas y respuestas vienen de la lista oficial de USCIS en",
+    "founder": "Creado por Michael Downey, que aprobó su entrevista de ciudadanía en mayo de 2026.",
+    "builtBy": "Sitio hecho por",
+    "copyright": "© {year} Civics Study. Todos los derechos reservados.",
+    "language": "Idioma",
+    "switchTo": "English"
   }
 }

@@ -443,5 +443,31 @@
     "banner": "You're offline.",
     "bannerCta": "Study offline",
     "categoryCount": "{n} questions"
+  },
+  "siteFooter": {
+    "label": "Site footer",
+    "study": "Study",
+    "allQuestions": "All 128 questions",
+    "spanishQuestions": "Preguntas en español",
+    "rule6520": "The 65/20 rule",
+    "practiceFree": "Practice free",
+    "guides": "Guides",
+    "allGuides": "All guides",
+    "product": "Civics Study",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "facebook": "Facebook",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "refunds": "Refund policy",
+    "trust": "{days}-day refund · No ads · No subscription · Officials updated weekly",
+    "disclaimer": "Not affiliated with or endorsed by USCIS or any government agency. For education, not legal advice.",
+    "source": "Questions and answers come from the official USCIS list at",
+    "founder": "Made by Michael Downey, who passed his citizenship interview in May 2026.",
+    "builtBy": "Site by",
+    "copyright": "© {year} Civics Study. All rights reserved.",
+    "language": "Language",
+    "switchTo": "Español"
   }
 }

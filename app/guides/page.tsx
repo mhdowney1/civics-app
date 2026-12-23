@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GUIDES, SITE_TAGLINE } from '@/lib/guides'
 import { SITE_URL, jsonLdScript } from '@/lib/structured-data'
+import { SiteFooter } from '@/components/site-footer'
 
 export const metadata: Metadata = {
   title: 'Citizenship Civics Test Guides (2025 Test) | Civics Study',
@@ -69,6 +70,7 @@ export default function GuidesPage() {
           .
         </p>
       </main>
+      <SiteFooter locale="en" />
     </>
   )
 }
