@@ -529,6 +529,164 @@ export const GUIDES: Guide[] = [
     ],
     updated: GUIDES_UPDATED,
   },
+  {
+    slug: 'citizenship-interview-what-to-expect',
+    title: 'What happens at your citizenship interview',
+    metaTitle: 'What Happens at the Citizenship Interview? Step by Step (N-400)',
+    metaDescription:
+      'At the naturalization interview a USCIS officer reviews your N-400 under oath and gives the English and civics tests. What happens, in order, and the results.',
+    answer:
+      'At your naturalization interview, a USCIS officer puts you under oath, goes through your Form N-400 with you, and gives you the English and civics tests. At the end you get a results notice, Form N-652, which says whether your case is approved, continued or denied. If it is approved, you become a citizen at an oath ceremony, sometimes on the same day.',
+    sections: [
+      {
+        heading: 'Before you go',
+        bullets: [
+          'Bring everything your interview notice asks for, and arrive on time.',
+          'You may bring an attorney or accredited representative. They file Form G-28, can advise you, but should not answer the questions put to you.',
+          'If you qualify to take the civics test in your own language, for example under the 50/20, 55/15 or 65/20 rule, you can bring an interpreter at your own expense. The interpreter takes an oath, translates word for word and shows a government ID.',
+          'Reread your copy of your N-400. The officer will ask about your answers, and the conversation is also how your spoken English is judged.',
+        ],
+      },
+      {
+        heading: 'The interview, step by step',
+        paragraphs: [
+          'Every office runs the interview a little differently, and the tests can come before or after the N-400 review. These are the parts you can expect.',
+        ],
+        bullets: [
+          'Introduction and oath: the officer introduces themselves, explains the interview and asks you to swear or affirm that you will tell the truth.',
+          'Your N-400: the officer goes through your application and asks follow-up questions about your background, where you have lived and worked, trips outside the US, moral character, any arrests or criminal history, and your attachment to the Constitution. If an answer has changed, say so. The officer can record the change.',
+          'Speaking: there is no separate speaking test. The officer judges your spoken English from the whole conversation.',
+          'Reading: you read aloud one of up to three sentences correctly.',
+          'Writing: you write one of up to three sentences correctly, as the officer reads it to you.',
+          'Civics: on the 2025 test, the officer asks up to 20 of the 128 questions and you need 12 correct. The test ends at 12 correct or 9 wrong. If you filed before October 20, 2025, you take the 2008 test instead: up to 10 questions, 6 correct to pass.',
+        ],
+        links: [
+          { href: '/civics-questions', label: 'Practice all 128 civics questions' },
+          { href: '/guides/citizenship-reading-writing-test', label: 'How the reading and writing test works' },
+        ],
+      },
+      {
+        heading: 'Your results: Form N-652',
+        paragraphs: [
+          'Before you leave, the officer gives you Form N-652, Naturalization Interview Results. It shows one of three outcomes.',
+        ],
+        bullets: [
+          'Approved: USCIS schedules your oath ceremony. Some offices let you take the oath the same day. Otherwise USCIS mails Form N-445 with the date, time and place. You become a citizen only when you take the oath, and you receive your Certificate of Naturalization at the ceremony.',
+          'Continued: the officer needs something more before deciding. That can be a request for documents on Form N-14, which usually gives you 30 days to respond, or a second try at a test you did not pass, scheduled 60 to 90 days after the interview.',
+          'Denied: USCIS sends a written decision explaining which requirements were not met and how to ask for a hearing.',
+        ],
+      },
+      {
+        heading: 'If you can\'t make your interview',
+        paragraphs: [
+          'Contact USCIS as soon as you can, following the instructions on your interview notice. If you miss the interview without good cause and do not tell USCIS why within 30 days, your application can be closed as abandoned. You can ask in writing to reopen it within one year.',
+        ],
+      },
+      {
+        heading: 'How to prepare in the last two weeks',
+        bullets: [
+          'Take a full mock interview every day, out loud, until you pass with room to spare.',
+          'Practice reading and writing short sentences about civics, holidays and famous Americans.',
+          'Check the answers that change, such as your senators, your representative and the President.',
+          'Go through your N-400 answers so you can explain each one in simple English.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I bring a lawyer to my citizenship interview?',
+        a: 'Yes. An attorney or accredited representative can attend if they file Form G-28. They can advise you, but the officer expects you to answer the questions yourself.',
+      },
+      {
+        q: 'Can I bring an interpreter?',
+        a: 'Only if you qualify to take the test in your own language, such as under the 65/20 rule. Otherwise the interview and tests are in English.',
+      },
+      {
+        q: 'When do I find out if I passed?',
+        a: 'At the end of the interview. The officer gives you Form N-652 with the result. USCIS has 120 days after the interview to make a final decision.',
+      },
+      {
+        q: 'When do I become a US citizen?',
+        a: 'When you take the Oath of Allegiance at a naturalization ceremony, not at the interview. That can be the same day or a few weeks later.',
+      },
+      {
+        q: 'What if I fail one part of the test?',
+        a: 'You get one more try at that part only, usually 60 to 90 days after your interview.',
+      },
+    ],
+    updated: '2026-12-23',
+  },
+  {
+    slug: 'citizenship-reading-writing-test',
+    title: 'The reading and writing test for US citizenship',
+    metaTitle: 'Citizenship Reading and Writing Test: How It Works (2026)',
+    metaDescription:
+      'The English test has speaking, reading and writing parts. Read one of three sentences and write one of three correctly. How it works and how to practice.',
+    answer:
+      'The English part of the naturalization test has three parts. Speaking is judged during your whole interview. For reading, you read one of up to three sentences aloud correctly. For writing, you write one of up to three sentences correctly as the officer reads it to you. USCIS publishes the vocabulary the sentences use, so you can practice with the same words.',
+    sections: [
+      {
+        heading: 'How each part works',
+        bullets: [
+          'Speaking: there is no separate test. The officer judges whether you can speak and understand English from your answers about your N-400.',
+          'Reading: the officer gives you a sentence to read aloud. Read one correctly and you pass. You get up to three tries.',
+          'Writing: the officer reads a sentence out loud and you write it down. Write one correctly and you pass. You get up to three tries.',
+        ],
+      },
+      {
+        heading: 'The official vocabulary lists',
+        paragraphs: [
+          'USCIS publishes a Reading Test Vocabulary List and a Writing Test Vocabulary List on its study page. The words are mostly about civics and history: names of famous Americans, places, holidays, months, and a few common question words and verbs. Learning to read and spell these words covers most of what the sentences can contain.',
+        ],
+        links: [
+          { href: '/civics-questions', label: 'The 128 civics questions use many of the same words' },
+        ],
+      },
+      {
+        heading: 'Did the 2025 test change the English test?',
+        paragraphs: [
+          'No. The 2025 change applies to the civics test for people who filed Form N-400 on or after October 20, 2025. The speaking, reading and writing parts stayed the same.',
+        ],
+      },
+      {
+        heading: 'How to practice',
+        bullets: [
+          'Read each word on the reading list out loud until you can say it without stopping.',
+          'Have someone read short sentences to you, and write them down without looking.',
+          'Practice capital letters on names, places, holidays and months, since many of the words are proper names.',
+          'Use full sentences about civics, such as who the first president was or when Independence Day is, so the words come in the order you will hear them.',
+        ],
+      },
+      {
+        heading: 'If you do not pass, or cannot take it',
+        paragraphs: [
+          'If you do not pass the reading or writing test, USCIS gives you one more try at that part, 60 to 90 days after your interview. If you are 50 or older with 20 years as a permanent resident, 55 or older with 15 years, or 65 or older with 20 years, you are exempt from the English test. A medical exception on Form N-648 can also apply.',
+        ],
+        links: [
+          { href: '/guides/65-20-rule', label: 'The 65/20 rule and other exemptions' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How many sentences do I have to read and write?',
+        a: 'One of each, correctly. You get up to three sentences for reading and up to three for writing.',
+      },
+      {
+        q: 'Is there a separate speaking test?',
+        a: 'No. The officer judges your speaking and understanding during the interview about your N-400.',
+      },
+      {
+        q: 'Where do I find the vocabulary lists?',
+        a: 'On the USCIS citizenship study page, under the reading and writing test materials.',
+      },
+      {
+        q: 'Who is exempt from the English test?',
+        a: 'People who are 50 or older with 20 years as a permanent resident, 55 or older with 15 years, or 65 or older with 20 years, and people with an approved medical exception on Form N-648.',
+      },
+    ],
+    updated: '2026-12-23',
+  },
 ]
 
 export function getGuide(slug: string): Guide | undefined {

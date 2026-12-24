@@ -7,7 +7,7 @@ import { SiteFooter } from '@/components/site-footer'
 export const metadata: Metadata = {
   title: 'Citizenship Civics Test Guides (2025 Test) | Civics Study',
   description:
-    'Plain-English guides to the oral USCIS civics test: how to practice, what changed in 2025, scoring, the 65/20 rule and re-tests.',
+    'Plain-English guides to the US citizenship interview and the oral civics test: what happens at the interview, the reading and writing test, how to practice, the 2025 changes, scoring, the 65/20 rule and re-tests.',
   alternates: { canonical: '/guides' },
   openGraph: {
     title: 'Citizenship Civics Test Guides',
