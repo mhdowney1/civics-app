@@ -175,7 +175,9 @@
     "englishCount": "{n} de {total} hechas",
     "englishFree": "{n} oraciones gratis",
     "englishStart": "Empezar a practicar →",
-    "lastRound": "{n} de {total} correctas"
+    "lastRound": "{n} de {total} correctas",
+    "whichTestTitle": "¿Qué examen me toca?",
+    "whichTestDesc": "¿Presentaste antes del 20 de oct. de 2025? Revísalo en 10 segundos."
   },
   "testIntro": {
     "title": "Entrevista de práctica",
@@ -601,7 +603,8 @@
     "switchTo": "English",
     "about": "Sobre nosotros",
     "readingVocab": "Vocabulario de lectura",
-    "writingVocab": "Vocabulario de escritura"
+    "writingVocab": "Vocabulario de escritura",
+    "whichTest": "¿Qué examen me toca?"
   },
   "about": {
     "metaTitle": "Sobre Civics Study: creado por alguien que acaba de aprobar",

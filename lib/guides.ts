@@ -167,8 +167,9 @@ export const GUIDES: Guide[] = [
           'Question list: 100 questions (2008) vs 128 questions (2025).',
           'Questions asked: up to 10 (2008) vs up to 20 (2025).',
           'To pass: 6 correct (2008) vs 12 correct (2025).',
-          'Test ends early: at 6 correct (2008) vs at 12 correct or 9 wrong (2025).',
+          'Test ends early: at 6 correct or 5 wrong (2008) vs at 12 correct or 9 wrong (2025).',
         ],
+        links: [{ href: '/which-civics-test', label: 'Check which test you take' }],
       },
       {
         heading: 'Why it changed',
@@ -614,7 +615,7 @@ export const GUIDES: Guide[] = [
         a: 'You get one more try at that part only, usually 60 to 90 days after your interview.',
       },
     ],
-    updated: '2026-12-23',
+    updated: '2026-12-28',
   },
   {
     slug: 'citizenship-reading-writing-test',

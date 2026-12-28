@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { QUESTIONS } from '@/lib/questions'
 import { GUIDES } from '@/lib/guides'
 import { VOCAB_PATHS } from '@/lib/english-vocab'
+import { WHICH_TEST_PATHS } from '@/lib/test-versions'
 import {
   EN_QUESTIONS_PATH,
   ES_QUESTIONS_PATH,
@@ -50,6 +51,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: `${SITE_URL}${es}`, ...page },
     ]
   })
+
+  const whichTestPage = {
+    lastModified: new Date('2026-12-28'),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+    alternates: bothLanguages(WHICH_TEST_PATHS.en, WHICH_TEST_PATHS.es),
+  }
+  const whichTestPages: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}${WHICH_TEST_PATHS.en}`, ...whichTestPage },
+    { url: `${SITE_URL}${WHICH_TEST_PATHS.es}`, ...whichTestPage },
+  ]
 
   const guidePages: MetadataRoute.Sitemap = GUIDES.map((g) => ({
     url: `https://civicsstudy.com/guides/${g.slug}`,
@@ -111,6 +123,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...guidePages,
     ...vocabPages,
+    ...whichTestPages,
     ...questionPages,
   ]
 }

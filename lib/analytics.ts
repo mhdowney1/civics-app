@@ -9,6 +9,8 @@ type EventName =
   | 'mock_test_abandoned'
   | 'full_interview_interest'
   | 'english_round_completed'
+  | 'which_test_checked'
+  | 'practice_2008_interest'
   | 'progress_reset'
   | 'checkout_initiated'
   | 'express_checkout_shown'
