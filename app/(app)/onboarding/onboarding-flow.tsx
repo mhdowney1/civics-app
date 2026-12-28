@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { LangSegment } from '@/components/lang-segment'
 import { track } from '@/lib/analytics'
 import { MOCK_MODES } from '@/lib/mock-modes'
 import { lookupOfficials, saveLocation, type OfficialsResponse } from '@/lib/location-answers'
@@ -165,7 +164,6 @@ export function OnboardingFlow({
             <div key={n} className={`h-1.5 rounded-full ${n <= step ? 'bg-primary' : 'bg-border'}`} />
           ))}
         </div>
-        <LangSegment />
       </div>
 
       <div className="mt-8 flex flex-wrap items-start gap-10">
