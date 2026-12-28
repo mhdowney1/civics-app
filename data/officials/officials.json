@@ -385,7 +385,6 @@
   "WA-7": "Pramila Jayapal",
   "KS-4": "Ron Estes",
   "SC-5": "Ralph Norman",
-  "CA-34": "Jimmy Gomez",
   "TX-27": "Michael Cloud",
   "OH-12": "Troy Balderson",
   "NY-25": "Joseph D. Morelle",
@@ -448,7 +447,6 @@
   "CA-23": "Jay Obernolte",
   "CA-40": "Young Kim",
   "CA-51": "Sara Jacobs",
-  "CO-4": "Lauren Boebert",
   "FL-3": "Kat Cammack",
   "FL-18": "Scott Franklin",
   "FL-19": "Byron Donalds",
@@ -650,14 +648,9 @@
  "governors": {
   "AK": [
    {
-    "name": "Mike Dunleavy",
-    "start": "2018-12-03",
-    "end": "2022-12-05"
-   },
-   {
-    "name": "Mike Dunleavy",
-    "start": "2022-12-05",
-    "end": "2026-12-07"
+    "name": "Jonathan Kreiss-Tomkins",
+    "start": "2026-12-07",
+    "end": "2030-12-02"
    }
   ],
   "AL": [
@@ -731,7 +724,12 @@
    {
     "name": "Muriel Bowser",
     "start": "2015-01-02",
-    "end": "2023-01-01"
+    "end": "2019-01-02"
+   },
+   {
+    "name": "Muriel Bowser",
+    "start": "2019-01-02",
+    "end": "2023-01-02"
    },
    {
     "name": "Muriel Bowser",
@@ -775,12 +773,27 @@
     "name": "Josh Green",
     "start": "2022-12-05",
     "end": "2026-12-07"
+   },
+   {
+    "name": "Josh Green",
+    "start": "2026-12-07",
+    "end": "2030-12-02"
    }
   ],
   "IA": [
    {
     "name": "Kim Reynolds",
     "start": "2017-05-24",
+    "end": "2019-01-18"
+   },
+   {
+    "name": "Kim Reynolds",
+    "start": "2019-01-18",
+    "end": "2023-01-13"
+   },
+   {
+    "name": "Kim Reynolds",
+    "start": "2023-01-13",
     "end": "2027-01-12"
    }
   ],
@@ -788,6 +801,11 @@
    {
     "name": "Brad Little",
     "start": "2019-01-07",
+    "end": "2023-01-02"
+   },
+   {
+    "name": "Brad Little",
+    "start": "2023-01-02",
     "end": "2027-01-04"
    }
   ],
@@ -795,7 +813,12 @@
    {
     "name": "J. B. Pritzker",
     "start": "2019-01-14",
-    "end": "2027-01-04"
+    "end": "2023-01-09"
+   },
+   {
+    "name": "J. B. Pritzker",
+    "start": "2023-01-09",
+    "end": "2027-01-11"
    }
   ],
   "IN": [
@@ -809,6 +832,11 @@
    {
     "name": "Laura Kelly",
     "start": "2019-01-14",
+    "end": "2023-01-09"
+   },
+   {
+    "name": "Laura Kelly",
+    "start": "2023-01-09",
     "end": "2027-01-11"
    }
   ],
@@ -816,21 +844,26 @@
    {
     "name": "Andy Beshear",
     "start": "2019-12-10",
-    "end": "2027-12-14"
+    "end": "2023-12-12"
+   },
+   {
+    "name": "Andy Beshear",
+    "start": "2023-12-12",
+    "end": "2027-12-07"
    }
   ],
   "LA": [
    {
     "name": "Jeff Landry",
     "start": "2024-01-08",
-    "end": "2028-01-03"
+    "end": "2028-01-10"
    }
   ],
   "MA": [
    {
     "name": "Maura Healey",
     "start": "2023-01-05",
-    "end": "2027-01-02"
+    "end": "2027-01-07"
    }
   ],
   "MD": [
@@ -844,6 +877,11 @@
    {
     "name": "Janet Mills",
     "start": "2019-01-02",
+    "end": "2023-01-04"
+   },
+   {
+    "name": "Janet Mills",
+    "start": "2023-01-04",
     "end": "2027-01-06"
    }
   ],
@@ -851,6 +889,11 @@
    {
     "name": "Gretchen Whitmer",
     "start": "2019-01-01",
+    "end": "2023-01-01"
+   },
+   {
+    "name": "Gretchen Whitmer",
+    "start": "2023-01-01",
     "end": "2027-01-01"
    }
   ],
@@ -858,6 +901,11 @@
    {
     "name": "Tim Walz",
     "start": "2019-01-07",
+    "end": "2023-01-02"
+   },
+   {
+    "name": "Tim Walz",
+    "start": "2023-01-02",
     "end": "2027-01-04"
    }
   ],
@@ -872,6 +920,11 @@
    {
     "name": "Tate Reeves",
     "start": "2020-01-14",
+    "end": "2024-01-09"
+   },
+   {
+    "name": "Tate Reeves",
+    "start": "2024-01-09",
     "end": "2028-01-11"
    }
   ],
@@ -879,6 +932,11 @@
    {
     "name": "Greg Gianforte",
     "start": "2021-01-04",
+    "end": "2025-01-06"
+   },
+   {
+    "name": "Greg Gianforte",
+    "start": "2025-01-06",
     "end": "2029-01-01"
    }
   ],
@@ -907,20 +965,25 @@
    {
     "name": "Kelly Ayotte",
     "start": "2025-01-09",
-    "end": "2027-01-06"
+    "end": "2027-01-07"
    }
   ],
   "NJ": [
    {
     "name": "Mikie Sherrill",
     "start": "2026-01-20",
-    "end": "2030-01-20"
+    "end": "2030-01-15"
    }
   ],
   "NM": [
    {
     "name": "Michelle Lujan Grisham",
     "start": "2019-01-01",
+    "end": "2023-01-01"
+   },
+   {
+    "name": "Michelle Lujan Grisham",
+    "start": "2023-01-01",
     "end": "2027-01-01"
    }
   ],
@@ -940,6 +1003,11 @@
    {
     "name": "Kathy Hochul",
     "start": "2021-08-24",
+    "end": "2023-01-01"
+   },
+   {
+    "name": "Kathy Hochul",
+    "start": "2023-01-01",
     "end": "2027-01-01"
    }
   ],
@@ -947,6 +1015,11 @@
    {
     "name": "Mike DeWine",
     "start": "2019-01-14",
+    "end": "2023-01-09"
+   },
+   {
+    "name": "Mike DeWine",
+    "start": "2023-01-09",
     "end": "2027-01-11"
    }
   ],
@@ -954,6 +1027,11 @@
    {
     "name": "Kevin Stitt",
     "start": "2019-01-14",
+    "end": "2023-01-09"
+   },
+   {
+    "name": "Kevin Stitt",
+    "start": "2023-01-09",
     "end": "2027-01-11"
    }
   ],
@@ -982,6 +1060,11 @@
    {
     "name": "Dan McKee",
     "start": "2021-03-02",
+    "end": "2023-01-03"
+   },
+   {
+    "name": "Dan McKee",
+    "start": "2023-01-03",
     "end": "2027-01-05"
    }
   ],
@@ -989,6 +1072,16 @@
    {
     "name": "Henry McMaster",
     "start": "2017-01-24",
+    "end": "2019-01-09"
+   },
+   {
+    "name": "Henry McMaster",
+    "start": "2019-01-09",
+    "end": "2023-01-11"
+   },
+   {
+    "name": "Henry McMaster",
+    "start": "2023-01-11",
     "end": "2027-01-13"
    }
   ],
@@ -1002,21 +1095,41 @@
   "TN": [
    {
     "name": "Bill Lee",
-    "start": "2019-01-19",
-    "end": "2027-01-16"
+    "start": "2019-01-15",
+    "end": "2023-01-15"
+   },
+   {
+    "name": "Bill Lee",
+    "start": "2023-01-15",
+    "end": "2027-01-15"
    }
   ],
   "TX": [
    {
     "name": "Greg Abbott",
     "start": "2015-01-20",
-    "end": "2027-01-10"
+    "end": "2019-01-15"
+   },
+   {
+    "name": "Greg Abbott",
+    "start": "2019-01-15",
+    "end": "2023-01-17"
+   },
+   {
+    "name": "Greg Abbott",
+    "start": "2023-01-17",
+    "end": "2027-01-19"
    }
   ],
   "UT": [
    {
     "name": "Spencer Cox",
     "start": "2021-01-04",
+    "end": "2025-01-06"
+   },
+   {
+    "name": "Spencer Cox",
+    "start": "2025-01-06",
     "end": "2029-01-01"
    }
   ],
@@ -1024,27 +1137,52 @@
    {
     "name": "Abigail Spanberger",
     "start": "2026-01-17",
-    "end": "2030-01-17"
+    "end": "2030-01-12"
    }
   ],
   "VT": [
    {
     "name": "Phil Scott",
     "start": "2017-01-05",
-    "end": "2027-01-14"
+    "end": "2019-01-10"
+   },
+   {
+    "name": "Phil Scott",
+    "start": "2019-01-10",
+    "end": "2021-01-07"
+   },
+   {
+    "name": "Phil Scott",
+    "start": "2021-01-07",
+    "end": "2023-01-05"
+   },
+   {
+    "name": "Phil Scott",
+    "start": "2023-01-05",
+    "end": "2025-01-09"
+   },
+   {
+    "name": "Phil Scott",
+    "start": "2025-01-09",
+    "end": "2027-01-07"
    }
   ],
   "WA": [
    {
     "name": "Bob Ferguson",
-    "start": "2025-01-09",
-    "end": "2028-12-30"
+    "start": "2025-01-15",
+    "end": "2029-01-10"
    }
   ],
   "WI": [
    {
     "name": "Tony Evers",
     "start": "2019-01-07",
+    "end": "2023-01-02"
+   },
+   {
+    "name": "Tony Evers",
+    "start": "2023-01-02",
     "end": "2027-01-04"
    }
   ],
@@ -1059,6 +1197,11 @@
    {
     "name": "Mark Gordon",
     "start": "2019-01-07",
+    "end": "2023-01-02"
+   },
+   {
+    "name": "Mark Gordon",
+    "start": "2023-01-02",
     "end": "2027-01-04"
    }
   ]
