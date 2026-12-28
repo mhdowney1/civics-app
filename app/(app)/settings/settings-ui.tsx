@@ -8,7 +8,7 @@ import { setFontSize, type FontSize } from '@/lib/font-size'
 import { getStoredLocation, setStoredLocation, type LocationData } from '@/lib/location'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import { InstallInstructions } from '@/components/install-prompt'
-import { haptic, hapticsEnabled, setHapticsEnabled, subscribeHaptics } from '@/lib/haptics'
+import { haptic, hapticsEnabled, hapticsSupported, setHapticsEnabled, subscribeHaptics } from '@/lib/haptics'
 
 interface Props {
   zip: string | null
@@ -40,6 +40,8 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
   const [rule6520, setRule6520State] = useState(initialRule6520)
   // Stored on this device only, like the font size.
   const vibrations = useSyncExternalStore(subscribeHaptics, hapticsEnabled, () => true)
+  // Only phones that can vibrate see the setting (so not iPhones).
+  const canVibrate = useSyncExternalStore(subscribeHaptics, hapticsSupported, () => false)
 
   function saveVibrations(on: boolean) {
     setHapticsEnabled(on)
@@ -202,6 +204,7 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
       </Section>
 
       {/* Vibrations */}
+      {canVibrate && (
       <Section title={t('vibrationsTitle')}>
         <p className="mb-3 text-sm text-muted">{t('vibrationsDesc')}</p>
         <div className="flex w-fit items-center rounded-full border border-border bg-background p-0.5">
@@ -220,6 +223,7 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
           ))}
         </div>
       </Section>
+      )}
 
       {/* Font size */}
       <Section title={ti('settingsTitle')}>

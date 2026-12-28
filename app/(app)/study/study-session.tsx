@@ -138,7 +138,7 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
       const celebrates = index + 1 >= total || MILESTONES.some(
         (m) => nextFraction >= m && !firedMilestones.current.has(m),
       )
-      // Vibrate now: iPhone only allows it during the tap itself.
+      // Vibrate on the tap itself, not after the card moves on.
       haptic(celebrates ? 'celebrate' : status === 'confident' ? 'success' : 'warning')
       setFeedback(status)
       if (leaveTimer.current) clearTimeout(leaveTimer.current)

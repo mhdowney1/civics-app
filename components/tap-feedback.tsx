@@ -5,7 +5,8 @@ import { haptic } from '@/lib/haptics'
 
 const TAPPABLE = 'button, a[href], [role="button"], [role="tab"], summary, label'
 
-// Gives every button and link a light tap vibration, and turns on CSS
+// Gives every button and link a light tap vibration where the phone can
+// vibrate, and turns on CSS
 // :active pressed states in Safari on iPhone (which ignores :active unless
 // the page listens for touches). Elements that play their own vibration,
 // such as the Got it buttons, opt out with data-haptic="none".
