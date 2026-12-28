@@ -175,7 +175,9 @@
     "englishCount": "{n} of {total} done",
     "englishFree": "{n} free sentences",
     "englishStart": "Start practicing →",
-    "lastRound": "{n} of {total} right"
+    "lastRound": "{n} of {total} right",
+    "whichTestTitle": "Which test do I take?",
+    "whichTestDesc": "Filed before Oct 20, 2025? Check in 10 seconds."
   },
   "testIntro": {
     "title": "Mock interview",
@@ -601,7 +603,8 @@
     "switchTo": "Español",
     "about": "About",
     "readingVocab": "Reading vocabulary",
-    "writingVocab": "Writing vocabulary"
+    "writingVocab": "Writing vocabulary",
+    "whichTest": "Which test do I take?"
   },
   "about": {
     "metaTitle": "About Civics Study: built by someone who just passed",

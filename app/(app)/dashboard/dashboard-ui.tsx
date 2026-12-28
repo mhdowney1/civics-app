@@ -52,6 +52,7 @@ export function DashboardUI({
   interviewDate,
 }: DashboardUIProps) {
   const t = useTranslations('dashboard')
+  const locale = useLocale()
   const { studied, confident, needsPractice, total } = stats
   return (
     <div className="mx-auto max-w-3xl px-5 py-10">
@@ -115,6 +116,17 @@ export function DashboardUI({
       </section>
 
       <MockCard lastTest={lastTest} />
+
+      <Link
+        href={locale === 'es' ? '/es/que-examen-civico' : '/which-civics-test'}
+        className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-border px-5 py-4 transition hover:border-foreground/40"
+      >
+        <span>
+          <span className="block font-semibold">{t('whichTestTitle')}</span>
+          <span className="block text-sm text-muted">{t('whichTestDesc')}</span>
+        </span>
+        <span aria-hidden>→</span>
+      </Link>
     </div>
   )
 }
