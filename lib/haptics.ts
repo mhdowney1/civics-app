@@ -48,44 +48,41 @@ export function subscribeHaptics(callback: () => void) {
   }
 }
 
-let switchLabel: HTMLLabelElement | null = null
+// iPhone and iPad, including iPads that report themselves as a Mac.
+function isIOS(): boolean {
+  if (typeof navigator === 'undefined') return false
+  return /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+}
 
-function iosSwitch(): HTMLLabelElement | null {
-  if (switchLabel) return switchLabel
+// A fresh hidden switch for each pulse: toggling it plays the system tap.
+function iosPulse() {
   const label = document.createElement('label')
   label.setAttribute('aria-hidden', 'true')
-  label.dataset.haptic = 'none'
-  label.style.cssText = 'position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:-100px;top:0'
+  label.style.display = 'none'
   const input = document.createElement('input')
   input.type = 'checkbox'
   input.setAttribute('switch', '')
-  input.tabIndex = -1
   label.appendChild(input)
-  document.body.appendChild(label)
-  switchLabel = label
-  return label
-}
-
-function canVibrate(): boolean {
-  return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'
+  document.head.appendChild(label)
+  label.click()
+  document.head.removeChild(label)
 }
 
 export function haptic(kind: HapticKind = 'tap') {
   if (!hapticsEnabled()) return
   try {
-    if (canVibrate()) {
-      navigator.vibrate(VIBRATE_PATTERNS[kind])
+    // Checked first: newer iOS may define navigator.vibrate as a no-op.
+    if (isIOS()) {
+      // Toggles in the same tap play as one, so the extra pulses are spaced
+      // out. iOS still honours them for a moment after the tap.
+      iosPulse()
+      for (let i = 1; i < IOS_PULSES[kind]; i++) {
+        setTimeout(iosPulse, i * 90)
+      }
       return
     }
-    const label = iosSwitch()
-    if (!label) return
-    const pulses = IOS_PULSES[kind]
-    // Toggles in the same tap play as one, so the extra pulses are spaced
-    // out. iOS still honours them for a moment after the tap.
-    label.click()
-    for (let i = 1; i < pulses; i++) {
-      setTimeout(() => label.click(), i * 90)
-    }
+    if (typeof navigator.vibrate === 'function') navigator.vibrate(VIBRATE_PATTERNS[kind])
   } catch {
     // Vibration is a nicety; never let it break a tap.
   }

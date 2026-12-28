@@ -59,6 +59,33 @@ export function MockTest({
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
+  // A mock interview is only saved at the end, so leaving halfway asks first.
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [leaveHref, setLeaveHref] = useState<string | null>(null)
+  const inProgress = !finished && results.length > 0
+  useEffect(() => {
+    if (!inProgress) return
+    function onClick(e: MouseEvent) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return
+      const link = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!link || rootRef.current?.contains(link)) return
+      const url = new URL(link.href, window.location.href)
+      if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return
+      e.preventDefault()
+      e.stopPropagation()
+      setLeaveHref(url.pathname + url.search)
+    }
+    function onBeforeUnload(e: BeforeUnloadEvent) {
+      e.preventDefault()
+    }
+    document.addEventListener('click', onClick, true)
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => {
+      document.removeEventListener('click', onClick, true)
+      window.removeEventListener('beforeunload', onBeforeUnload)
+    }
+  }, [inProgress])
+
   const total = questions.length
   const current = questions[index]
 
@@ -145,7 +172,17 @@ export function MockTest({
   const questionText = lang === 'es' ? (current.questionEs ?? current.question) : current.question
 
   return (
-    <div className="mx-auto flex min-h-[calc(100svh-64px-env(safe-area-inset-top))] max-w-2xl flex-col px-5 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pt-10 sm:pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
+    <div ref={rootRef} className="mx-auto flex min-h-[calc(100svh-64px-env(safe-area-inset-top))] max-w-2xl flex-col px-5 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pt-10 sm:pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
+      {leaveHref && (
+        <LeaveDialog
+          answered={results.length}
+          onStay={() => setLeaveHref(null)}
+          onLeave={() => {
+            track('mock_test_abandoned', { answered: results.length, mode })
+            router.push(leaveHref)
+          }}
+        />
+      )}
       <header className="mb-4">
         <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-muted">
           <span>{t('progressLabel', { n: index + 1, total })}</span>
@@ -393,6 +430,64 @@ function TestSummary({
         <ShareScore score={score} total={results.length} />
       </div>
       <FeedbackPrompt trigger="mock_test" />
+    </div>
+  )
+}
+
+function LeaveDialog({
+  answered,
+  onStay,
+  onLeave,
+}: {
+  answered: number
+  onStay: () => void
+  onLeave: () => void
+}) {
+  const t = useTranslations('test')
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') onStay()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onStay])
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] animate-fade-in sm:items-center"
+      onClick={onStay}
+    >
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="leave-title"
+        aria-describedby="leave-desc"
+        className="w-full max-w-sm rounded-3xl border border-border bg-background p-6 shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 id="leave-title" className="font-display text-xl font-semibold">
+          {t('leaveTitle')}
+        </h2>
+        <p id="leave-desc" className="mt-2 text-sm text-muted">
+          {t('leaveDesc', { n: answered })}
+        </p>
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={onLeave}
+            className="rounded-2xl border border-needs-practice/40 px-4 py-3 font-semibold text-needs-practice"
+          >
+            {t('leaveGo')}
+          </button>
+          <button
+            type="button"
+            autoFocus
+            onClick={onStay}
+            className="rounded-2xl bg-foreground px-4 py-3 font-semibold text-background"
+          >
+            {t('leaveStay')}
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
