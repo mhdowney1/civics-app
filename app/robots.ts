@@ -3,6 +3,8 @@ import type { MetadataRoute } from 'next'
 // Signed-in app routes and APIs are private. Everything else is public.
 const PRIVATE_PATHS = [
   '/dashboard',
+  // $ ends the match, so the public /civics-questions pages stay crawlable.
+  '/civics$',
   '/study',
   '/test',
   '/progress',

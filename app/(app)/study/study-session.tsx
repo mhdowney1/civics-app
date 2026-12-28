@@ -50,7 +50,11 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
     ? t('modeStarred')
     : mode === 'weak'
       ? t('modeWeak')
-      : category
+      : mode === 'unseen'
+        ? t('modeUnseen')
+        : mode === 'mix'
+          ? t('modeMix')
+          : category
         ? getCategoryName(category, lang)
         : t('modeAll')
 
@@ -88,7 +92,7 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
   const [finished, setFinished] = useState(false)
   const [bannerDismissed, setBannerDismissed] = useState(false)
   const [exitConfirm, setExitConfirm] = useState(false)
-  const exitHref = isSignedIn ? '/dashboard' : '/'
+  const exitHref = isSignedIn ? '/civics' : '/'
   const [showAllAnswers, setShowAllAnswers] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false
     return localStorage.getItem('civics:show-all-answers') === 'true'

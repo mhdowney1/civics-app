@@ -36,6 +36,14 @@ const icons = {
   ),
 }
 
+const STUDY_PATHS = ['/dashboard', '/civics', '/study']
+
+// A tab is lit on its own page and the pages under it.
+export function isTabActive(href: string, pathname: string): boolean {
+  const roots = href === '/dashboard' ? STUDY_PATHS : [href]
+  return roots.some((r) => pathname === r || pathname.startsWith(r + '/'))
+}
+
 export function BottomNav() {
   const pathname = usePathname()
   const t = useTranslations('bottomNav')
@@ -59,7 +67,7 @@ export function BottomNav() {
     <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-background/95 backdrop-blur sm:hidden">
       <div className="flex pb-[env(safe-area-inset-bottom)]">
         {links.map(({ href, label, icon }) => {
-          const active = current === href
+          const active = isTabActive(href, current)
           return (
             <Link
               key={href}

@@ -15,6 +15,9 @@ import { PAGE_LOCALE_HEADER } from '@/lib/page-locale'
 const isProtectedRoute = createRouteMatcher([
   '/dashboard(.*)',
   '/test(.*)',
+  // Exact: a prefix would also catch the public /civics-questions pages.
+  '/civics',
+  '/civics/(.*)',
   '/progress(.*)',
   '/welcome(.*)',
   '/onboarding(.*)',

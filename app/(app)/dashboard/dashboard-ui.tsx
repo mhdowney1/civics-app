@@ -3,86 +3,61 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
-import { getCategoryName } from '@/lib/category-names'
 import { DashboardConfetti } from '@/components/dashboard-confetti'
 import { ProcessReferral } from '@/components/share-score'
 import { StreakBadge } from '@/components/streak-badge'
 import type { TestRun } from '@/lib/server-tests'
 import type { StreakResult } from '@/lib/server-streak'
 import { useLocalToday } from '@/lib/local-date'
+import type { CivicsStats } from '@/lib/civics-stats'
 import { InterviewCountdown } from '@/components/interview-countdown'
-
-interface Category {
-  name: string
-  total: number
-  confident: number
-}
 
 interface DashboardUIProps {
   firstName: string
-  studied: number
-  confident: number
-  needsPractice: number
-  unseen: number
-  weakCount: number
+  stats: CivicsStats
   paid: boolean
   paidParam: boolean
   // Paid but hasn't finished (or skipped) onboarding yet.
   needsSetup: boolean
-  rule6520: boolean
-  recentTests: TestRun[]
-  totalQuestions: number
-  starredCount: number
-  categories: Category[]
+  lastTest: TestRun | null
   streak: StreakResult['streak']
   lastStudiedAt: StreakResult['lastStudiedAt']
   interviewDate: string | null
 }
 
+// The interview practice hub: the four things the officer tests, then the
+// mock interview. Civics details live on /civics, past tests on /test.
 export function DashboardUI({
   firstName,
-  studied,
-  confident,
-  needsPractice,
-  unseen,
-  weakCount,
+  stats,
   paid,
   paidParam,
   needsSetup,
-  rule6520,
-  recentTests,
-  totalQuestions,
-  starredCount,
-  categories,
+  lastTest,
   streak,
   lastStudiedAt,
   interviewDate,
 }: DashboardUIProps) {
   const t = useTranslations('dashboard')
-  const locale = useLocale()
+  const { studied, confident, needsPractice, total } = stats
   return (
     <div className="mx-auto max-w-3xl px-5 py-10">
       <DashboardConfetti confident={confident} paid={paidParam} />
       <ProcessReferral />
-      <div className="mb-10">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <p className="text-sm uppercase tracking-[0.18em] text-muted">
-              {studied === 0 ? t('welcome') : t('welcomeBack')}
-            </p>
-            {paid && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-confident/30 bg-confident/10 px-2.5 py-0.5 text-xs font-medium text-confident">
-                {t('fullAccess')}
-              </span>
-            )}
-          </div>
+      <div className="mb-8">
+        <div className="flex items-center gap-3">
+          <p className="text-sm uppercase tracking-[0.18em] text-muted">
+            {studied === 0 ? t('welcome') : t('welcomeBack')}
+          </p>
+          {paid && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-confident/30 bg-confident/10 px-2.5 py-0.5 text-xs font-medium text-confident">
+              {t('fullAccess')}
+            </span>
+          )}
         </div>
         <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
           {t('greeting', { firstName })}
         </h1>
-        <p className="mt-3 text-muted">
-          {t('progressText', { studied, total: totalQuestions })}
-        </p>
         <StreakBadge streak={streak} lastStudiedAt={lastStudiedAt} />
       </div>
 
@@ -90,181 +65,101 @@ export function DashboardUI({
         interviewDate={interviewDate}
         confident={confident}
         needsPractice={needsPractice}
-        totalQuestions={totalQuestions}
+        totalQuestions={total}
       />
 
       {needsSetup ? <FinishSetupCard /> : studied === 0 && <OnboardingCard t={t} />}
 
-      <section className="mb-10 grid grid-cols-3 gap-3 sm:gap-4">
-        <Stat label={t('confident')} value={confident} color="text-confident" />
-        <Stat label={t('needsPractice')} value={needsPractice} color="text-needs-practice" />
-        <Stat label={t('notStudied')} value={unseen} color="text-unseen" />
-      </section>
-
       <section className="mb-8">
-        <h2 className="mb-3 font-display text-xl font-semibold">{t('studyModes')}</h2>
-        <div className="flex flex-col gap-4">
-          {/* 65/20 users study the starred list first. */}
-          {(rule6520 ? ['starred', 'all'] : ['all', 'starred']).map((key) =>
-            key === 'all' ? (
-              <StudyCard
-                key={key}
-                href="/study"
-                title={t('allQuestionsTitle')}
-                description={t('allQuestionsDesc')}
-                badge={t('questionsCount', { n: totalQuestions })}
-              />
-            ) : (
-              <StudyCard
-                key={key}
-                href="/study?mode=starred"
-                title={t('starredTitle')}
-                description={t('starredDesc')}
-                badge={t('questionsCount', { n: starredCount })}
-              />
-            ),
-          )}
-          <StudyCard
-            href="/study?mode=weak"
-            title={t('needsPracticeTitle')}
-            description={t('needsPracticeDesc')}
-            badge={t('questionsCount', { n: weakCount })}
-            disabled={weakCount === 0}
-          />
-        </div>
-      </section>
-
-      <section className="mb-8">
-        <h3 className="mb-3 font-display text-lg font-semibold">{t('byCategory')}</h3>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {categories.map(({ name, total, confident }) => (
-            <Link
-              key={name}
-              href={`/study?category=${encodeURIComponent(name)}`}
-              className="group rounded-xl border border-border bg-card px-4 py-3 transition hover:border-confident/40"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-sm">{getCategoryName(name, locale)}</span>
-                <span className="text-xs text-muted group-hover:text-foreground">
-                  {confident}/{total}
-                </span>
-              </div>
-              <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-background">
-                <div
-                  className="h-full rounded-full bg-confident transition-all duration-300"
-                  style={{ width: total > 0 ? `${Math.round((confident / total) * 100)}%` : '0%' }}
-                />
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <Link
-          href="/test"
-          className="flex w-full items-center justify-center rounded-2xl border border-confident/40 bg-confident/10 px-6 py-5 font-display text-lg font-semibold text-confident transition hover:bg-confident/15"
-        >
-          {t('startMockTest')}
-        </Link>
-        <p className="mt-2 text-center text-xs text-muted">
-          {t('mockTestDesc')}
-        </p>
-
-        {recentTests.length > 0 && (
-          <div className="mt-6">
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-muted">
-                {t('recentTests')}
-              </h3>
-              <Link
-                href="/test/history"
-                className="text-xs text-muted hover:text-foreground"
-              >
-                {t('viewAll')}
-              </Link>
+        <h2 className="font-display text-2xl font-semibold tracking-tight">{t('hubTitle')}</h2>
+        <p className="mt-1 text-sm text-muted">{t('hubDesc')}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <Link
+            href="/civics"
+            className="flex flex-col rounded-2xl border border-border bg-card p-5 transition hover:border-confident/40"
+          >
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-display text-lg font-semibold">{t('civicsTitle')}</span>
+              <span className="shrink-0 text-xs text-muted">
+                {t('civicsCount', { n: confident, total })}
+              </span>
             </div>
-            <ul className="space-y-2">
-              {recentTests.map((run) => (
-                <TestRunRow key={run.id} run={run} pass={t('pass')} fail={t('fail')} />
-              ))}
-            </ul>
-          </div>
-        )}
+            <p className="mt-1 text-sm text-muted">{t('civicsDesc')}</p>
+            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-background">
+              <div
+                className="h-full rounded-full bg-confident transition-all duration-300"
+                style={{ width: `${Math.round((confident / total) * 100)}%` }}
+              />
+            </div>
+            <span className="mt-4 text-sm font-semibold text-confident">
+              {studied === 0 ? t('civicsStart') : t('civicsContinue')}
+            </span>
+          </Link>
+          <ComingSoonCard title={t('readingTitle')} description={t('readingDesc')} soon={t('comingSoon')} />
+          <ComingSoonCard title={t('writingTitle')} description={t('writingDesc')} soon={t('comingSoon')} />
+          <ComingSoonCard title={t('n400Title')} description={t('n400Desc')} soon={t('comingSoon')} />
+        </div>
       </section>
+
+      <MockCard lastTest={lastTest} />
     </div>
   )
 }
 
-function Stat({ label, value, color }: { label: string; value: number; color: string }) {
+function ComingSoonCard({ title, description, soon }: { title: string; description: string; soon: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card px-4 py-5 text-center">
-      <div className={`font-display text-3xl font-semibold ${color}`}>{value}</div>
-      <div className="mt-1 text-xs uppercase tracking-wider text-muted">{label}</div>
+    <div className="flex flex-col rounded-2xl border border-dashed border-border p-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="font-display text-lg font-semibold text-foreground/70">{title}</span>
+        <span className="shrink-0 rounded-full border border-border px-2.5 py-0.5 text-xs text-muted">
+          {soon}
+        </span>
+      </div>
+      <p className="mt-1 text-sm text-muted">{description}</p>
     </div>
   )
 }
 
-function TestRunRow({ run, pass, fail }: { run: TestRun; pass: string; fail: string }) {
+function MockCard({ lastTest }: { lastTest: TestRun | null }) {
+  const t = useTranslations('dashboard')
   const locale = useLocale()
   // Formatted in the visitor's time zone, so it waits for the browser.
   const today = useLocalToday()
-  const date = new Intl.DateTimeFormat(locale, {
-    month: 'short',
-    day: 'numeric',
-  }).format(new Date(run.takenAt))
-
+  const date = lastTest
+    ? new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(new Date(lastTest.takenAt))
+    : ''
   return (
-    <li className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3">
-      <span className={`text-sm text-muted ${today ? '' : 'invisible'}`}>{date}</span>
-      <span className="font-display text-sm font-semibold">
-        {run.score} / {run.total}
-      </span>
-      <span
-        className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-          run.passed
-            ? 'bg-confident/10 text-confident'
-            : 'bg-needs-practice/10 text-needs-practice'
-        }`}
-      >
-        {run.passed ? pass : fail}
-      </span>
-    </li>
-  )
-}
-
-function StudyCard({
-  href,
-  title,
-  description,
-  badge,
-  disabled,
-}: {
-  href: string
-  title: string
-  description: string
-  badge: string
-  disabled?: boolean
-}) {
-  const content = (
-    <div
-      className={`flex items-center justify-between rounded-2xl border bg-card px-5 py-4 transition ${
-        disabled
-          ? 'cursor-not-allowed border-border opacity-50'
-          : 'border-border hover:border-confident/40'
-      }`}
-    >
-      <div className="min-w-0 pr-4">
-        <div className="font-display text-base font-semibold">{title}</div>
-        <div className="mt-1 text-sm text-muted">{description}</div>
+    <section className="rounded-3xl border border-border bg-card p-6">
+      <h2 className="font-display text-xl font-semibold">{t('mockTitle')}</h2>
+      {lastTest ? (
+        <p className="mt-2 text-sm">
+          <span className={lastTest.passed ? 'font-semibold text-confident' : 'font-semibold text-needs-practice'}>
+            {lastTest.passed ? t('lastPassed') : t('lastNotYet')}
+          </span>{' '}
+          <span className="text-muted">
+            {t('lastScore', { right: lastTest.score, wrong: lastTest.total - lastTest.score })}
+            <span className={today ? '' : 'invisible'}> · {date}</span>
+          </span>
+        </p>
+      ) : (
+        <p className="mt-2 text-sm text-muted">{t('mockNone')}</p>
+      )}
+      <p className="mt-1 text-sm text-muted">{t('mockRule')}</p>
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <Link
+          href="/test"
+          className="flex items-center justify-center rounded-2xl border border-confident/40 bg-confident/10 px-6 py-4 font-display text-lg font-semibold text-confident transition hover:bg-confident/15"
+        >
+          {t('startMockTest')}
+        </Link>
+        {lastTest && (
+          <Link href="/test/history" className="text-center text-sm text-muted hover:text-foreground">
+            {t('viewAll')}
+          </Link>
+        )}
       </div>
-      <span className="shrink-0 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted">
-        {badge}
-      </span>
-    </div>
+    </section>
   )
-  if (disabled) return content
-  return <Link href={href}>{content}</Link>
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
