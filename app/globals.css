@@ -84,3 +84,108 @@ button {
 button:disabled {
   cursor: not-allowed;
 }
+
+/* Tap feedback. Phones have no hover, so every button and link shows a
+   pressed state the moment a finger lands. Safari on iPhone only applies
+   :active because components/tap-feedback.tsx listens for touches. */
+@layer base {
+  a,
+  button,
+  [role="button"],
+  summary,
+  label {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button,
+  a[href],
+  [role="button"],
+  summary {
+    transition-property: transform, opacity, color, background-color, border-color, box-shadow;
+    transition-duration: 140ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  button:not(:disabled):active,
+  a[href]:active,
+  [role="button"]:active,
+  summary:active {
+    transform: scale(0.97);
+    opacity: 0.8;
+    transition-duration: 40ms;
+  }
+
+  [data-press="none"]:active {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Answer feedback in study sessions and mock interviews. */
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop {
+  animation: pop 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+.animate-shake {
+  animation: shake 360ms ease-in-out both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-card-in {
+  animation: card-in 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes card-out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-24px); }
+}
+
+.animate-card-out {
+  animation: card-out 200ms ease-in both;
+}
+
+@keyframes skeleton {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.animate-skeleton {
+  animation: skeleton 1.2s ease-in-out infinite;
+}
+
+/* People who ask their phone for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  button:not(:disabled):active,
+  a[href]:active,
+  [role="button"]:active,
+  summary:active {
+    transform: none;
+  }
+}

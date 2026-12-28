@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition, useEffect } from 'react'
+import { useState, useTransition, useEffect, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations, useLocale } from 'next-intl'
@@ -8,6 +8,7 @@ import { setFontSize, type FontSize } from '@/lib/font-size'
 import { getStoredLocation, setStoredLocation, type LocationData } from '@/lib/location'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import { InstallInstructions } from '@/components/install-prompt'
+import { haptic, hapticsEnabled, setHapticsEnabled, subscribeHaptics } from '@/lib/haptics'
 
 interface Props {
   zip: string | null
@@ -37,6 +38,14 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
   const [dailyGoal, setDailyGoalState] = useState<number>(initialGoal ?? 10)
   const [fontSize, setFontSizeState] = useState<FontSize>((initialFontSize as FontSize) ?? 'normal')
   const [rule6520, setRule6520State] = useState(initialRule6520)
+  // Stored on this device only, like the font size.
+  const vibrations = useSyncExternalStore(subscribeHaptics, hapticsEnabled, () => true)
+
+  function saveVibrations(on: boolean) {
+    setHapticsEnabled(on)
+    // Play one so people feel what they turned on.
+    if (on) haptic('success')
+  }
 
   // Seed localStorage from DB on new device
   useEffect(() => {
@@ -187,6 +196,26 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
               }`}
             >
               {value ? t('rule6520On') : t('rule6520Off')}
+            </button>
+          ))}
+        </div>
+      </Section>
+
+      {/* Vibrations */}
+      <Section title={t('vibrationsTitle')}>
+        <p className="mb-3 text-sm text-muted">{t('vibrationsDesc')}</p>
+        <div className="flex w-fit items-center rounded-full border border-border bg-background p-0.5">
+          {([true, false] as const).map((value) => (
+            <button
+              key={String(value)}
+              data-haptic="none"
+              onClick={() => saveVibrations(value)}
+              aria-pressed={vibrations === value}
+              className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+                vibrations === value ? 'bg-foreground text-background' : 'text-muted hover:text-foreground'
+              }`}
+            >
+              {value ? t('vibrationsOn') : t('vibrationsOff')}
             </button>
           ))}
         </div>

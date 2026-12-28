@@ -7,6 +7,6 @@ export function fireConfetti(opts: {
   scalar?: number
 } = {}) {
   void import('canvas-confetti').then(({ default: confetti }) => {
-    confetti({ colors: COLORS, ...opts })
+    confetti({ colors: COLORS, disableForReducedMotion: true, ...opts })
   })
 }

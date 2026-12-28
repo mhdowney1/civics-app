@@ -42,7 +42,7 @@
     "thinkPrompt": "Piensa tu respuesta, luego toca abajo.",
     "showAnswer": "Mostrar respuesta",
     "needsPractice": "Necesito más práctica",
-    "gotIt": "Lo tengo ✓",
+    "gotIt": "Lo tengo",
     "exit": "← Salir",
     "exitConfirm": "¿Salir?",
     "exitYes": "Sí, salir",
@@ -245,7 +245,11 @@
     "rule6520Title": "Regla 65/20",
     "rule6520Desc": "Para solicitantes de 65 años o más con tarjeta de residencia por 20+ años. Las entrevistas de práctica hacen 10 de las 20 preguntas marcadas y necesitas 6 correctas.",
     "rule6520On": "Usar 65/20",
-    "rule6520Off": "Examen estándar"
+    "rule6520Off": "Examen estándar",
+    "vibrationsTitle": "Vibraciones",
+    "vibrationsDesc": "Una vibración suave al tocar, y otra distinta para Lo tengo y Necesito más práctica. Funciona en la mayoría de los teléfonos Android y en iPhone con iOS 18 o posterior.",
+    "vibrationsOn": "Activadas",
+    "vibrationsOff": "Desactivadas"
   },
   "streak": {
     "dayStreak": "{streak} días seguidos",

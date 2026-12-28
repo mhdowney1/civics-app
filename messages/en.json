@@ -42,7 +42,7 @@
     "thinkPrompt": "Think of your answer, then tap below.",
     "showAnswer": "Show answer",
     "needsPractice": "Need more practice",
-    "gotIt": "Got it ✓",
+    "gotIt": "Got it",
     "exit": "← Exit",
     "exitConfirm": "Exit?",
     "exitYes": "Yes, exit",
@@ -245,7 +245,11 @@
     "rule6520Title": "65/20 rule",
     "rule6520Desc": "For applicants 65 or older with a green card for 20+ years. Mock interviews ask 10 of the 20 starred questions, and you need 6 right.",
     "rule6520On": "Use 65/20",
-    "rule6520Off": "Standard test"
+    "rule6520Off": "Standard test",
+    "vibrationsTitle": "Vibrations",
+    "vibrationsDesc": "A light buzz when you tap, and a different one for Got it and Need more practice. Works on most Android phones and on iPhones with iOS 18 or later.",
+    "vibrationsOn": "On",
+    "vibrationsOff": "Off"
   },
   "streak": {
     "dayStreak": "{streak} day streak",

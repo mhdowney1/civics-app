@@ -11,11 +11,13 @@ import { SpeakerButton } from '@/components/speaker-button'
 import { getStoredLocation, clearStoredLocation, type LocationData } from '@/lib/location'
 import { LOCATION_QUESTION_IDS, getPersonalizedAnswers, lookupOfficials, saveLocation } from '@/lib/location-answers'
 import { fireConfetti } from '@/lib/confetti'
+import { haptic } from '@/lib/haptics'
 import { useLanguage } from '@/lib/use-language'
 import { getCategoryName } from '@/lib/category-names'
 import { saveSession, loadSession, clearSession, type SavedSession } from '@/lib/session-state'
 import { GuestSignupPrompt } from '@/components/guest-signup-prompt'
 import { InstallBanner } from '@/components/install-prompt'
+import { AnswerButton } from '@/components/answer-button'
 
 // Answered questions before a signed-out visitor is asked to create an account.
 const GUEST_PROMPT_AFTER = 5
@@ -35,7 +37,11 @@ interface SessionResult {
   status: Status
 }
 
+// The chosen answer flashes, then the card slides away and the next one
+// slides in.
 const ADVANCE_MS = 800
+const LEAVE_MS = 600
+const MILESTONES = [0.25, 0.5, 0.75]
 
 export function StudySession({ initialQuestions, mode, category, isSignedIn = true, onExit }: Props) {
   const t = useTranslations('study')
@@ -74,6 +80,10 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
     return 0
   })
   const [revealed, setRevealed] = useState(false)
+  // The answer just tapped, while the card shows it before moving on.
+  const [feedback, setFeedback] = useState<Status | null>(null)
+  const [leaving, setLeaving] = useState(false)
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [results, setResults] = useState<SessionResult[]>([])
   const [finished, setFinished] = useState(false)
   const [bannerDismissed, setBannerDismissed] = useState(false)
@@ -108,6 +118,7 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
     })
     return () => {
       if (advanceTimer.current) clearTimeout(advanceTimer.current)
+      if (leaveTimer.current) clearTimeout(leaveTimer.current)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -121,7 +132,17 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
 
   const handleAnswer = useCallback(
     (status: Status) => {
-      if (!current) return
+      // One answer per card, even if the button is tapped twice.
+      if (!current || feedback) return
+      const nextFraction = (index + 1) / total
+      const celebrates = index + 1 >= total || MILESTONES.some(
+        (m) => nextFraction >= m && !firedMilestones.current.has(m),
+      )
+      // Vibrate now: iPhone only allows it during the tap itself.
+      haptic(celebrates ? 'celebrate' : status === 'confident' ? 'success' : 'warning')
+      setFeedback(status)
+      if (leaveTimer.current) clearTimeout(leaveTimer.current)
+      leaveTimer.current = setTimeout(() => setLeaving(true), LEAVE_MS)
       void saveProgress(current.id, status)
       track('question_answered', {
         question_id: current.id,
@@ -133,7 +154,9 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
       advanceTimer.current = setTimeout(() => {
         const nextIndex = index + 1
         const completedFraction = nextIndex / total
-        for (const threshold of [0.25, 0.5, 0.75]) {
+        setFeedback(null)
+        setLeaving(false)
+        for (const threshold of MILESTONES) {
           if (completedFraction >= threshold && !firedMilestones.current.has(threshold)) {
             firedMilestones.current.add(threshold)
             fireConfetti({ particleCount: 60, spread: 70, origin: { y: 0.7 } })
@@ -159,7 +182,7 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
       }, ADVANCE_MS)
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [current, index, total],
+    [current, index, total, feedback],
   )
 
   useEffect(() => {
@@ -259,7 +282,13 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
 
       <section
         key={current.id}
-        className="flex flex-1 flex-col rounded-3xl border border-border bg-card p-4 sm:p-8"
+        className={`flex flex-1 flex-col rounded-3xl border bg-card p-4 transition-[border-color,box-shadow] duration-200 sm:p-8 ${
+          feedback === 'confident'
+            ? 'border-confident ring-2 ring-confident/30'
+            : feedback === 'needs_practice'
+              ? 'border-needs-practice/60 ring-2 ring-needs-practice/20'
+              : 'border-border'
+        } ${leaving ? 'animate-card-out' : feedback === 'needs_practice' ? 'animate-shake' : 'animate-card-in'}`}
       >
         <div className="flex items-start justify-between gap-3">
           {current.starred ? (
@@ -305,18 +334,22 @@ export function StudySession({ initialQuestions, mode, category, isSignedIn = tr
           </button>
         ) : (
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <button
+            <AnswerButton
+              kind="wrong"
+              chosen={feedback === 'needs_practice'}
+              dimmed={feedback === 'confident'}
               onClick={() => handleAnswer('needs_practice')}
-              className="rounded-2xl bg-needs-practice/10 px-6 py-4 font-display text-lg font-semibold text-needs-practice ring-1 ring-needs-practice/30 transition hover:bg-needs-practice/15 active:scale-[0.99]"
             >
               {t('needsPractice')}
-            </button>
-            <button
+            </AnswerButton>
+            <AnswerButton
+              kind="right"
+              chosen={feedback === 'confident'}
+              dimmed={feedback === 'needs_practice'}
               onClick={() => handleAnswer('confident')}
-              className="rounded-2xl bg-confident/10 px-6 py-4 font-display text-lg font-semibold text-confident ring-1 ring-confident/30 transition hover:bg-confident/15 active:scale-[0.99]"
             >
               {t('gotIt')}
-            </button>
+            </AnswerButton>
           </div>
         )}
       </section>
