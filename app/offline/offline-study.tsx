@@ -158,7 +158,7 @@ export function OfflineStudy({
               <button
                 key={name}
                 onClick={() => start('category', name)}
-                className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-left transition hover:border-confident/40 active:scale-[0.99]"
+                className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-left transition hover:border-confident/40"
               >
                 <span className="text-sm">{getCategoryName(name, lang)}</span>
                 <span className="ml-3 shrink-0 text-xs text-muted">{t('categoryCount', { n: count })}</span>
@@ -191,7 +191,7 @@ function ModeCard({
       className={`flex w-full items-center justify-between rounded-2xl border bg-card px-5 py-4 text-left transition ${
         disabled
           ? 'cursor-not-allowed border-border opacity-50'
-          : 'border-border hover:border-confident/40 active:scale-[0.99]'
+          : 'border-border hover:border-confident/40'
       }`}
     >
       <div className="min-w-0 pr-4">

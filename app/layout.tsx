@@ -5,6 +5,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 import { NextIntlClientProvider } from 'next-intl'
 import { PostHogProvider } from '@/components/posthog-provider'
 import { OfflineSync } from '@/components/offline-sync'
+import { TapFeedback } from '@/components/tap-feedback'
 import { OfflineBanner } from '@/components/offline-banner'
 import { ServiceWorkerRegister } from '@/components/sw-register'
 import { organizationJsonLd, jsonLdScript } from '@/lib/structured-data'
@@ -105,6 +106,7 @@ export default async function RootLayout({
           <NextIntlClientProvider>
             <PostHogProvider>
               <OfflineSync />
+              <TapFeedback />
               <ServiceWorkerRegister />
               <OfflineBanner />
               {children}

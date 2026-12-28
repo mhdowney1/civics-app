@@ -71,7 +71,7 @@ export function CheckoutButton({
     <button
       onClick={handleClick}
       disabled={loading}
-      className={`w-full rounded-2xl px-6 py-4 font-sans text-base font-semibold transition active:scale-[0.99] disabled:opacity-60 ${styles} ${className}`}
+      className={`w-full rounded-2xl px-6 py-4 font-sans text-base font-semibold transition disabled:opacity-60 ${styles} ${className}`}
     >
       {loading
         ? t('redirecting')

@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -39,6 +40,9 @@ export function BottomNav() {
   const pathname = usePathname()
   const t = useTranslations('bottomNav')
   const { isSignedIn } = useUser()
+  // The tab just tapped lights up straight away, before its page arrives.
+  const [tapped, setTapped] = useState<{ href: string; from: string } | null>(null)
+  const current = tapped && tapped.from === pathname ? tapped.href : pathname
 
   const links = [
     { href: '/dashboard', label: t('study'), icon: icons.study },
@@ -55,15 +59,23 @@ export function BottomNav() {
     <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-background/95 backdrop-blur sm:hidden">
       <div className="flex pb-[env(safe-area-inset-bottom)]">
         {links.map(({ href, label, icon }) => {
-          const active = pathname === href
+          const active = current === href
           return (
             <Link
               key={href}
               href={href}
-              className={`flex flex-1 flex-col items-center gap-1 py-2.5 text-xs font-medium transition-colors ${
+              onClick={() => setTapped({ href, from: pathname })}
+              aria-current={active ? 'page' : undefined}
+              className={`relative flex flex-1 flex-col items-center gap-1 py-2.5 text-xs font-medium ${
                 active ? 'text-foreground' : 'text-muted hover:text-foreground'
               }`}
             >
+              <span
+                aria-hidden
+                className={`absolute top-0 h-0.5 w-8 rounded-full bg-confident transition-transform duration-200 ${
+                  active ? 'scale-x-100' : 'scale-x-0'
+                }`}
+              />
               {icon}
               {label}
             </Link>

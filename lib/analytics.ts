@@ -6,6 +6,7 @@ type EventName =
   | 'question_answered'
   | 'mock_test_started'
   | 'mock_test_completed'
+  | 'mock_test_abandoned'
   | 'progress_reset'
   | 'checkout_initiated'
   | 'express_checkout_shown'

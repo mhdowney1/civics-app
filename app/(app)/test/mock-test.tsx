@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -10,12 +10,18 @@ import { FeedbackPrompt } from '@/components/feedback-prompt'
 import { ShareScore } from '@/components/share-score'
 import { SpeakerButton } from '@/components/speaker-button'
 import { fireConfetti } from '@/lib/confetti'
+import { haptic } from '@/lib/haptics'
+import { AnswerButton } from '@/components/answer-button'
 import { useLanguage } from '@/lib/use-language'
 import { getCategoryName } from '@/lib/category-names'
 import { BuyBox, Check } from '@/components/buy-box'
 import { LandingPrice } from '@/components/price-text'
 import { MOCK_MODES, isMockOver, wrongToFail, type MockMode } from '@/lib/mock-modes'
 import { LOCATION_QUESTION_IDS, getPersonalizedAnswers, useStoredLocation } from '@/lib/location-answers'
+
+// The chosen answer shows briefly, then the card slides on.
+const ADVANCE_MS = 650
+const LEAVE_MS = 450
 
 interface Result {
   question: Question
@@ -46,6 +52,39 @@ export function MockTest({
   const [finished, setFinished] = useState(false)
   const [answerRevealed, setAnswerRevealed] = useState(false)
   const [exitConfirm, setExitConfirm] = useState(false)
+  // The answer just tapped, while the card shows it before moving on.
+  const [feedback, setFeedback] = useState<boolean | null>(null)
+  const [leaving, setLeaving] = useState(false)
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([])
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+
+  // A mock interview is only saved at the end, so leaving halfway asks first.
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [leaveHref, setLeaveHref] = useState<string | null>(null)
+  const inProgress = !finished && results.length > 0
+  useEffect(() => {
+    if (!inProgress) return
+    function onClick(e: MouseEvent) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return
+      const link = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!link || rootRef.current?.contains(link)) return
+      const url = new URL(link.href, window.location.href)
+      if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return
+      e.preventDefault()
+      e.stopPropagation()
+      setLeaveHref(url.pathname + url.search)
+    }
+    function onBeforeUnload(e: BeforeUnloadEvent) {
+      e.preventDefault()
+    }
+    document.addEventListener('click', onClick, true)
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => {
+      document.removeEventListener('click', onClick, true)
+      window.removeEventListener('beforeunload', onBeforeUnload)
+    }
+  }, [inProgress])
 
   const total = questions.length
   const current = questions[index]
@@ -64,15 +103,32 @@ export function MockTest({
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, finished])
+  }, [index, finished, feedback])
 
   function record(correct: boolean) {
-    if (!current) return
+    // One answer per card, even if the button is tapped twice.
+    if (!current || feedback !== null) return
     const next = [...results, { question: current, correct }]
     const score = next.filter((r) => r.correct).length
     const missed = next.filter((r) => !r.correct).map((r) => r.question.id)
-    if (isMockOver(mode, score, missed.length) || index + 1 >= total) {
-      const passed = score >= passThreshold
+    const over = isMockOver(mode, score, missed.length) || index + 1 >= total
+    const passed = score >= passThreshold
+    // Vibrate now: iPhone only allows it during the tap itself.
+    haptic(over ? (passed ? 'celebrate' : 'warning') : correct ? 'success' : 'warning')
+    setFeedback(correct)
+    setResults(next)
+    timers.current.push(
+      setTimeout(() => setLeaving(true), LEAVE_MS),
+      setTimeout(() => {
+        setFeedback(null)
+        setLeaving(false)
+        advance(next, score, missed, over, passed)
+      }, ADVANCE_MS),
+    )
+  }
+
+  function advance(next: Result[], score: number, missed: number[], over: boolean, passed: boolean) {
+    if (over) {
       const asked = next.length
       track('mock_test_completed', { total: asked, correct: score, passed, mode })
       fetch('/api/tests', {
@@ -80,11 +136,9 @@ export function MockTest({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ score, total: asked, mode, missedQuestionIds: missed }),
       })
-      setResults(next)
       setFinished(true)
     } else {
-      setResults(next)
-      setIndex(index + 1)
+      setIndex(next.length)
       setAnswerRevealed(false)
     }
   }
@@ -118,7 +172,17 @@ export function MockTest({
   const questionText = lang === 'es' ? (current.questionEs ?? current.question) : current.question
 
   return (
-    <div className="mx-auto flex min-h-[calc(100svh-64px-env(safe-area-inset-top))] max-w-2xl flex-col px-5 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pt-10 sm:pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
+    <div ref={rootRef} className="mx-auto flex min-h-[calc(100svh-64px-env(safe-area-inset-top))] max-w-2xl flex-col px-5 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pt-10 sm:pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
+      {leaveHref && (
+        <LeaveDialog
+          answered={results.length}
+          onStay={() => setLeaveHref(null)}
+          onLeave={() => {
+            track('mock_test_abandoned', { answered: results.length, mode })
+            router.push(leaveHref)
+          }}
+        />
+      )}
       <header className="mb-4">
         <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-muted">
           <span>{t('progressLabel', { n: index + 1, total })}</span>
@@ -134,7 +198,13 @@ export function MockTest({
 
       <section
         key={current.id}
-        className="flex flex-1 flex-col rounded-3xl border border-border bg-card p-6 sm:p-8"
+        className={`flex flex-1 flex-col rounded-3xl border bg-card p-6 transition-[border-color,box-shadow] duration-200 sm:p-8 ${
+          feedback === true
+            ? 'border-confident ring-2 ring-confident/30'
+            : feedback === false
+              ? 'border-needs-practice/60 ring-2 ring-needs-practice/20'
+              : 'border-border'
+        } ${leaving ? 'animate-card-out' : feedback === false ? 'animate-shake' : 'animate-card-in'}`}
       >
         <div className="flex items-start justify-between gap-3">
           <p className="text-xs uppercase tracking-wider text-muted">
@@ -174,18 +244,24 @@ export function MockTest({
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <button
+          <AnswerButton
+            kind="wrong"
+            chosen={feedback === false}
+            dimmed={feedback === true}
             onClick={() => record(false)}
-            className="rounded-2xl bg-needs-practice/10 px-6 py-4 font-display text-lg font-semibold text-needs-practice ring-1 ring-needs-practice/30 transition hover:bg-needs-practice/15 active:scale-[0.99] sm:py-6"
+            className="sm:py-6"
           >
             {t('wrong')}
-          </button>
-          <button
+          </AnswerButton>
+          <AnswerButton
+            kind="right"
+            chosen={feedback === true}
+            dimmed={feedback === false}
             onClick={() => record(true)}
-            className="rounded-2xl bg-confident/10 px-6 py-4 font-display text-lg font-semibold text-confident ring-1 ring-confident/30 transition hover:bg-confident/15 active:scale-[0.99] sm:py-6"
+            className="sm:py-6"
           >
             {t('right')}
-          </button>
+          </AnswerButton>
         </div>
       </section>
 
@@ -354,6 +430,64 @@ function TestSummary({
         <ShareScore score={score} total={results.length} />
       </div>
       <FeedbackPrompt trigger="mock_test" />
+    </div>
+  )
+}
+
+function LeaveDialog({
+  answered,
+  onStay,
+  onLeave,
+}: {
+  answered: number
+  onStay: () => void
+  onLeave: () => void
+}) {
+  const t = useTranslations('test')
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') onStay()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onStay])
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] animate-fade-in sm:items-center"
+      onClick={onStay}
+    >
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="leave-title"
+        aria-describedby="leave-desc"
+        className="w-full max-w-sm rounded-3xl border border-border bg-background p-6 shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 id="leave-title" className="font-display text-xl font-semibold">
+          {t('leaveTitle')}
+        </h2>
+        <p id="leave-desc" className="mt-2 text-sm text-muted">
+          {t('leaveDesc', { n: answered })}
+        </p>
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={onLeave}
+            className="rounded-2xl border border-needs-practice/40 px-4 py-3 font-semibold text-needs-practice"
+          >
+            {t('leaveGo')}
+          </button>
+          <button
+            type="button"
+            autoFocus
+            onClick={onStay}
+            className="rounded-2xl bg-foreground px-4 py-3 font-semibold text-background"
+          >
+            {t('leaveStay')}
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
