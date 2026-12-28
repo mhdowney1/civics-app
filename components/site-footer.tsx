@@ -56,6 +56,8 @@ export async function SiteFooter({
         locale === 'es'
           ? { href: '/civics-questions', label: t('spanishQuestions'), lang: 'en' }
           : { href: '/es/preguntas-civicas', label: t('spanishQuestions'), lang: 'es' },
+        { href: locale === 'es' ? '/es/vocabulario-de-lectura' : '/reading-vocabulary', label: t('readingVocab') },
+        { href: locale === 'es' ? '/es/vocabulario-de-escritura' : '/writing-vocabulary', label: t('writingVocab') },
         { href: locale === 'es' ? '/sign-up?lang=es' : '/sign-up', label: t('practiceFree') },
       ],
     },

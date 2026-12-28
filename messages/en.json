@@ -599,7 +599,9 @@
     "copyright": "© {year} Civics Study. All rights reserved.",
     "language": "Language",
     "switchTo": "Español",
-    "about": "About"
+    "about": "About",
+    "readingVocab": "Reading vocabulary",
+    "writingVocab": "Writing vocabulary"
   },
   "about": {
     "metaTitle": "About Civics Study: built by someone who just passed",
