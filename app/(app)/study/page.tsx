@@ -33,22 +33,27 @@ export default async function StudyPage({
 
   if (mode === 'starred') {
     pool = STARRED_QUESTIONS
-  } else if (mode === 'weak') {
+  } else if (mode === 'weak' || mode === 'unseen' || mode === 'mix') {
     const progress = await getServerProgress()
-    const weakIds = new Set(
-      progress
-        .filter((p) => p.status === 'needs_practice')
-        .map((p) => p.questionId),
-    )
-    pool = QUESTIONS.filter((q) => weakIds.has(q.id))
+    const status = new Map(progress.map((p) => [p.questionId, p.status]))
+    // weak: ones marked as missed. unseen: never answered. mix: both, so
+    // "Keep studying" covers everything not yet confident.
+    pool = QUESTIONS.filter((q) => {
+      const s = status.get(q.id) ?? 'unseen'
+      if (mode === 'weak') return s === 'needs_practice'
+      if (mode === 'unseen') return s === 'unseen'
+      return s !== 'confident'
+    })
     if (pool.length === 0) {
-      redirect('/dashboard')
+      // Everything is confident: "Keep studying" reviews the full set.
+      if (mode === 'mix') pool = QUESTIONS
+      else redirect('/civics')
     }
   } else if (category) {
     const cat = CATEGORIES.find((c) => c === category) as
       | CategoryName
       | undefined
-    if (!cat) redirect('/dashboard')
+    if (!cat) redirect('/civics')
     resolvedCategory = cat!
     pool = getByCategory(cat!)
   } else {

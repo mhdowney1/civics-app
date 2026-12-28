@@ -269,7 +269,7 @@ export function MockTest({
         {exitConfirm ? (
           <span className="flex items-center gap-2">
             <span>{t('exitConfirm')}</span>
-            <Link href="/dashboard" className="font-semibold text-needs-practice hover:underline">
+            <Link href="/test" className="font-semibold text-needs-practice hover:underline">
               {t('exitYes')}
             </Link>
             <button onClick={() => setExitConfirm(false)} className="hover:text-foreground">
@@ -278,7 +278,7 @@ export function MockTest({
           </span>
         ) : (
           <button
-            onClick={() => { if (index > 0) setExitConfirm(true); else window.location.href = '/dashboard' }}
+            onClick={() => { if (index > 0) setExitConfirm(true); else window.location.href = '/test' }}
             className="hover:text-foreground"
           >
             {t('exit')}
