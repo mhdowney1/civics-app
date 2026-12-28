@@ -174,7 +174,8 @@
     "mockRule": "It stops at 12 right or 9 wrong, like the real one.",
     "englishCount": "{n} of {total} done",
     "englishFree": "{n} free sentences",
-    "englishStart": "Start practicing →"
+    "englishStart": "Start practicing →",
+    "lastRound": "{n} of {total} right"
   },
   "testIntro": {
     "title": "Mock interview",
@@ -251,7 +252,13 @@
     "backToHub": "Back to interview practice",
     "unlockTitle": "You're practicing {free} of {total} sentences",
     "unlockDesc": "Unlock Civics Study to practice every reading and writing sentence, plus unlimited mock interviews.",
-    "unlockCta": "Unlock everything"
+    "unlockCta": "Unlock everything",
+    "roundScore": "{n} of {total} right",
+    "passed": "Passed",
+    "recentTitle": "Your recent rounds",
+    "passedOf": "Passed {n} of {total}",
+    "progressTitle": "Reading and writing",
+    "progressEmpty": "No reading or writing rounds yet. Each round has 3 sentences, like the interview."
   },
   "civics": {
     "back": "← Interview practice",

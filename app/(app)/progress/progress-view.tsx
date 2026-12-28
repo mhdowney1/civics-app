@@ -7,6 +7,9 @@ import { CATEGORIES, type CategoryName, type ProgressRecord, type Question, type
 import { resetProgress } from '@/lib/progress-client'
 import { track } from '@/lib/analytics'
 import { getCategoryName } from '@/lib/category-names'
+import Link from 'next/link'
+import { RoundRow } from '@/components/english/recent-rounds'
+import type { EnglishRound } from '@/lib/server-english'
 
 type StatusFilter = 'all' | Status
 type CategoryFilter = 'all' | CategoryName
@@ -20,9 +23,11 @@ const STATUS_COLORS: Record<Status, { dot: string; text: string }> = {
 export function ProgressView({
   questions,
   initialProgress,
+  englishRounds,
 }: {
   questions: Question[]
   initialProgress: ProgressRecord[]
+  englishRounds: EnglishRound[]
 }) {
   const t = useTranslations('progress')
   const locale = useLocale()
@@ -112,6 +117,8 @@ export function ProgressView({
           {t('reset')}
         </button>
       </header>
+
+      <EnglishSection rounds={englishRounds} />
 
       {/* Category overview bars */}
       <section className="mb-8">
@@ -270,5 +277,30 @@ export function ProgressView({
         </div>
       )}
     </div>
+  )
+}
+
+// Reading and writing rounds, newest first, with links to practice.
+function EnglishSection({ rounds }: { rounds: EnglishRound[] }) {
+  const t = useTranslations('english')
+  return (
+    <section className="mb-8">
+      <div className="mb-3 flex items-baseline justify-between gap-3">
+        <h2 className="font-display text-base font-semibold">{t('progressTitle')}</h2>
+        <span className="flex gap-3 text-sm">
+          <Link href="/reading" className="text-muted hover:text-foreground">{t('readingTitle')} →</Link>
+          <Link href="/writing" className="text-muted hover:text-foreground">{t('writingTitle')} →</Link>
+        </span>
+      </div>
+      {rounds.length === 0 ? (
+        <p className="rounded-xl border border-border bg-card px-4 py-3 text-sm text-muted">{t('progressEmpty')}</p>
+      ) : (
+        <ul className="space-y-2">
+          {rounds.map((r) => (
+            <RoundRow key={r.id} round={r} showTest />
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }

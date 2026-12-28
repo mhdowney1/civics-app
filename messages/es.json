@@ -174,7 +174,8 @@
     "mockRule": "Termina con 12 correctas o 9 incorrectas, como la real.",
     "englishCount": "{n} de {total} hechas",
     "englishFree": "{n} oraciones gratis",
-    "englishStart": "Empezar a practicar →"
+    "englishStart": "Empezar a practicar →",
+    "lastRound": "{n} de {total} correctas"
   },
   "testIntro": {
     "title": "Entrevista de práctica",
@@ -251,7 +252,13 @@
     "backToHub": "Volver a la práctica de la entrevista",
     "unlockTitle": "Estás practicando {free} de {total} oraciones",
     "unlockDesc": "Desbloquea Civics Study para practicar todas las oraciones de lectura y escritura, y entrevistas de práctica ilimitadas.",
-    "unlockCta": "Desbloquear todo"
+    "unlockCta": "Desbloquear todo",
+    "roundScore": "{n} de {total} correctas",
+    "passed": "Aprobado",
+    "recentTitle": "Tus rondas recientes",
+    "passedOf": "Aprobaste {n} de {total}",
+    "progressTitle": "Lectura y escritura",
+    "progressEmpty": "Todavía no tienes rondas de lectura o escritura. Cada ronda tiene 3 oraciones, como la entrevista."
   },
   "civics": {
     "back": "← Práctica de la entrevista",

@@ -9,9 +9,11 @@ import {
   type EnglishTest,
 } from './english-test'
 
-// Which reading and writing sentences someone has got right, kept on this
-// device. Reading is self-marked ("I read it clearly"); writing counts when
-// the grader says the meaning was clear.
+// Which reading and writing sentences someone has got right. Saved rounds
+// on the account come from the server; this device also keeps its own list,
+// so a sentence counts straight away and before the round is saved.
+// Reading is self-marked ("I read it clearly"); writing counts when the
+// grader says the meaning was clear.
 type Store = Record<EnglishTest, Record<string, true>>
 
 const KEY = 'civics:english-progress'
@@ -50,8 +52,31 @@ function subscribe(callback: () => void) {
   }
 }
 
-export function useEnglishProgress(): Store {
-  return useSyncExternalStore(subscribe, read, () => EMPTY)
+export function useEnglishProgress(saved?: Partial<Record<EnglishTest, string[]>>): Store {
+  const local = useSyncExternalStore(subscribe, read, () => EMPTY)
+  const merge = (test: EnglishTest) => {
+    const out: Record<string, true> = { ...local[test] }
+    for (const id of saved?.[test] ?? []) out[id] = true
+    return out
+  }
+  return { reading: merge('reading'), writing: merge('writing') }
+}
+
+/** Saves a finished round to the account. Failing quietly keeps practice working offline. */
+export async function saveRound(test: EnglishTest, results: { id: string; ok: boolean }[]) {
+  try {
+    await fetch('/api/english-rounds', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        test,
+        sentenceIds: results.map((r) => r.id),
+        missedSentenceIds: results.filter((r) => !r.ok).map((r) => r.id),
+      }),
+    })
+  } catch {
+    // Offline or not saved: the device list still has it.
+  }
 }
 
 /** The sentences someone can practice: the first few free, all once paid. */

@@ -6,6 +6,7 @@ import {
   boolean,
   timestamp,
   uniqueIndex,
+  index,
 } from 'drizzle-orm/pg-core'
 
 export const STATUS_VALUES = ['unseen', 'confident', 'needs_practice'] as const
@@ -127,6 +128,29 @@ export const mockTests = pgTable('mock_tests', {
 })
 
 export type MockTestRow = typeof mockTests.$inferSelect
+
+// One row per round of reading or writing practice (3 sentences, like the
+// interview). Sentence ids come from lib/english-test.ts; a round passes
+// with 1 right, as at the interview.
+export const englishRounds = pgTable(
+  'english_rounds',
+  {
+    id: serial('id').primaryKey(),
+    userId: text('user_id').notNull(),
+    // 'reading' or 'writing'
+    test: text('test').notNull(),
+    score: integer('score').notNull(),
+    total: integer('total').notNull(),
+    sentenceIds: text('sentence_ids').array().notNull(),
+    missedSentenceIds: text('missed_sentence_ids').array().notNull(),
+    takenAt: timestamp('taken_at').defaultNow().notNull(),
+  },
+  (table) => ({
+    userTaken: index('english_rounds_user_idx').on(table.userId, table.takenAt),
+  }),
+)
+
+export type EnglishRoundRow = typeof englishRounds.$inferSelect
 
 // One row per Stripe Checkout Session that was paid without a signed-in user
 // (pay-first checkout). Records which Clerk user the purchase was attached to,

@@ -13,6 +13,8 @@ import type { CivicsStats } from '@/lib/civics-stats'
 import { InterviewCountdown } from '@/components/interview-countdown'
 import { FREE_SENTENCES, sentencesFor, type EnglishTest } from '@/lib/english-test'
 import { useEnglishProgress } from '@/lib/english-progress'
+import { roundPassed } from '@/components/english/recent-rounds'
+import type { EnglishRound } from '@/lib/server-english'
 
 interface DashboardUIProps {
   firstName: string
@@ -24,6 +26,11 @@ interface DashboardUIProps {
   // Paid but hasn't finished (or skipped) onboarding yet.
   needsSetup: boolean
   lastTest: TestRun | null
+  english: {
+    done: Record<EnglishTest, string[]>
+    lastReading: EnglishRound | null
+    lastWriting: EnglishRound | null
+  }
   streak: StreakResult['streak']
   lastStudiedAt: StreakResult['lastStudiedAt']
   interviewDate: string | null
@@ -39,6 +46,7 @@ export function DashboardUI({
   paidParam,
   needsSetup,
   lastTest,
+  english,
   streak,
   lastStudiedAt,
   interviewDate,
@@ -100,8 +108,8 @@ export function DashboardUI({
               {studied === 0 ? t('civicsStart') : t('civicsContinue')}
             </span>
           </Link>
-          <EnglishCard test="reading" paid={access} />
-          <EnglishCard test="writing" paid={access} />
+          <EnglishCard test="reading" paid={access} saved={english.done.reading} last={english.lastReading} />
+          <EnglishCard test="writing" paid={access} saved={english.done.writing} last={english.lastWriting} />
           <ComingSoonCard title={t('n400Title')} description={t('n400Desc')} soon={t('comingSoon')} />
         </div>
       </section>
@@ -112,9 +120,19 @@ export function DashboardUI({
 }
 
 // Reading or writing practice, with how many sentences are done on this device.
-function EnglishCard({ test, paid }: { test: EnglishTest; paid: boolean }) {
+function EnglishCard({
+  test,
+  paid,
+  saved,
+  last,
+}: {
+  test: EnglishTest
+  paid: boolean
+  saved: string[]
+  last: EnglishRound | null
+}) {
   const t = useTranslations('dashboard')
-  const progress = useEnglishProgress()
+  const progress = useEnglishProgress({ [test]: saved })
   const total = sentencesFor(test).length
   const done = Object.keys(progress[test]).length
   const reading = test === 'reading'
@@ -130,6 +148,14 @@ function EnglishCard({ test, paid }: { test: EnglishTest; paid: boolean }) {
         </span>
       </div>
       <p className="mt-1 text-sm text-muted">{reading ? t('readingDesc') : t('writingDesc')}</p>
+      {last && (
+        <p className="mt-2 text-sm">
+          <span className={roundPassed(last) ? 'font-semibold text-confident' : 'font-semibold text-needs-practice'}>
+            {roundPassed(last) ? t('lastPassed') : t('lastNotYet')}
+          </span>{' '}
+          <span className="text-muted">{t('lastRound', { n: last.score, total: last.total })}</span>
+        </p>
+      )}
       <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-background">
         <div
           className="h-full rounded-full bg-confident transition-all duration-300"

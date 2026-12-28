@@ -6,6 +6,7 @@ import { getServerStreak } from '@/lib/server-streak'
 import { getInterviewDate } from '@/lib/server-interview'
 import { getOnboardingState } from '@/lib/server-settings'
 import { civicsStats } from '@/lib/civics-stats'
+import { getEnglishHistory } from '@/lib/server-english'
 import { DashboardUI } from './dashboard-ui'
 
 export const dynamic = 'force-dynamic'
@@ -17,7 +18,7 @@ export default async function DashboardPage({
   searchParams: Promise<{ paid?: string }>
 }) {
   const [{ userId }, { paid: paidParam }] = await Promise.all([auth(), searchParams])
-  const [user, progress, paid, access, recentTests, streak, interviewDate, onboarding] = await Promise.all([
+  const [user, progress, paid, access, recentTests, streak, interviewDate, onboarding, english] = await Promise.all([
     currentUser(),
     getServerProgress(),
     userId ? isPaid(userId) : Promise.resolve(false),
@@ -26,6 +27,7 @@ export default async function DashboardPage({
     userId ? getServerStreak(userId) : Promise.resolve({ streak: 0, lastStudied: null, lastStudiedAt: null }),
     userId ? getInterviewDate(userId) : Promise.resolve(null),
     userId ? getOnboardingState(userId) : Promise.resolve(null),
+    getEnglishHistory(),
   ])
 
   const stats = civicsStats(progress)
@@ -39,6 +41,11 @@ export default async function DashboardPage({
       paidParam={paidParam === '1'}
       needsSetup={paid && !onboarding?.onboardedAt}
       lastTest={recentTests[0] ?? null}
+      english={{
+        done: english.done,
+        lastReading: english.rounds.find((r) => r.test === 'reading') ?? null,
+        lastWriting: english.rounds.find((r) => r.test === 'writing') ?? null,
+      }}
       streak={streak.streak}
       lastStudiedAt={streak.lastStudiedAt}
       interviewDate={interviewDate}

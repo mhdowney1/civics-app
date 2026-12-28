@@ -1,19 +1,32 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { PracticeHeader, RoundSummary, SpeedToggle } from '@/components/english/practice-shell'
 import { ROUND_SIZE, type EnglishSentence } from '@/lib/english-test'
-import { markDone, pickRound, useEnglishProgress } from '@/lib/english-progress'
+import { markDone, pickRound, saveRound, useEnglishProgress } from '@/lib/english-progress'
+import { RecentRounds } from '@/components/english/recent-rounds'
+import type { EnglishRound } from '@/lib/server-english'
 import { checkWriting, SERIOUS, type IssueKind, type WritingResult } from '@/lib/writing-check'
 import { speak, stopSpeech } from '@/lib/speech'
 import { haptic } from '@/lib/haptics'
 import { track } from '@/lib/analytics'
 
 // Writing test practice: hear a sentence, type it, see what to fix.
-export function WritingPractice({ paid }: { paid: boolean }) {
+export function WritingPractice({
+  paid,
+  recent,
+  saved,
+}: {
+  paid: boolean
+  recent: EnglishRound[]
+  saved: string[]
+}) {
   const t = useTranslations('english')
-  const progress = useEnglishProgress()
+  const router = useRouter()
+  const progress = useEnglishProgress({ writing: saved })
+  const [results, setResults] = useState<{ id: string; ok: boolean }[]>([])
   const [round, setRound] = useState<EnglishSentence[] | null>(null)
   const [step, setStep] = useState(0)
   const [correct, setCorrect] = useState(0)
@@ -28,11 +41,17 @@ export function WritingPractice({ paid }: { paid: boolean }) {
   useEffect(() => () => stopSpeech(), [])
 
   function next(wasCorrect: boolean) {
+    const sentenceId = round?.[step]?.id
+    if (!sentenceId) return
+    const roundResults = [...results, { id: sentenceId, ok: wasCorrect }]
+    setResults(roundResults)
     const score = correct + (wasCorrect ? 1 : 0)
     setCorrect(score)
     if (step + 1 >= ROUND_SIZE) {
       track('english_round_completed', { test: 'writing', correct: score, total: ROUND_SIZE })
       setFinished(true)
+      // Saved, then the page reloads its recent rounds.
+      void saveRound('writing', roundResults).then(() => router.refresh())
     } else {
       setStep(step + 1)
     }
@@ -42,6 +61,7 @@ export function WritingPractice({ paid }: { paid: boolean }) {
     setRound(pickRound('writing', paid, progress.writing))
     setStep(0)
     setCorrect(0)
+    setResults([])
     setFinished(false)
   }
 
@@ -56,6 +76,7 @@ export function WritingPractice({ paid }: { paid: boolean }) {
       ) : (
         <div className="mt-8 h-64 animate-skeleton rounded-3xl bg-card" />
       )}
+      <RecentRounds rounds={recent} />
       <p className="mt-8 text-xs text-muted">{t('writingFootnote')}</p>
     </div>
   )

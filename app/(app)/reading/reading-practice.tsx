@@ -1,18 +1,31 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { PracticeHeader, RoundSummary, SpeedToggle } from '@/components/english/practice-shell'
 import { READING_GLOSSES, ROUND_SIZE, type EnglishSentence } from '@/lib/english-test'
-import { markDone, pickRound, useEnglishProgress } from '@/lib/english-progress'
+import { markDone, pickRound, saveRound, useEnglishProgress } from '@/lib/english-progress'
+import { RecentRounds } from '@/components/english/recent-rounds'
+import type { EnglishRound } from '@/lib/server-english'
 import { speak, stopSpeech } from '@/lib/speech'
 import { haptic } from '@/lib/haptics'
 import { track } from '@/lib/analytics'
 
 // Reading test practice: read a sentence out loud, then mark yourself.
-export function ReadingPractice({ paid }: { paid: boolean }) {
+export function ReadingPractice({
+  paid,
+  recent,
+  saved,
+}: {
+  paid: boolean
+  recent: EnglishRound[]
+  saved: string[]
+}) {
   const t = useTranslations('english')
-  const progress = useEnglishProgress()
+  const router = useRouter()
+  const progress = useEnglishProgress({ reading: saved })
+  const [results, setResults] = useState<{ id: string; ok: boolean }[]>([])
   const [round, setRound] = useState<EnglishSentence[] | null>(null)
   const [step, setStep] = useState(0)
   const [correct, setCorrect] = useState(0)
@@ -31,11 +44,15 @@ export function ReadingPractice({ paid }: { paid: boolean }) {
     if (!sentence) return
     haptic(clear ? 'success' : 'warning')
     if (clear) markDone('reading', sentence.id)
+    const roundResults = [...results, { id: sentence.id, ok: clear }]
+    setResults(roundResults)
     const score = correct + (clear ? 1 : 0)
     setCorrect(score)
     if (step + 1 >= ROUND_SIZE) {
       track('english_round_completed', { test: 'reading', correct: score, total: ROUND_SIZE })
       setFinished(true)
+      // Saved, then the page reloads its recent rounds.
+      void saveRound('reading', roundResults).then(() => router.refresh())
     } else {
       setStep(step + 1)
     }
@@ -45,6 +62,7 @@ export function ReadingPractice({ paid }: { paid: boolean }) {
     setRound(pickRound('reading', paid, progress.reading))
     setStep(0)
     setCorrect(0)
+    setResults([])
     setFinished(false)
   }
 
@@ -59,6 +77,7 @@ export function ReadingPractice({ paid }: { paid: boolean }) {
       ) : (
         <div className="mt-8 h-64 animate-skeleton rounded-3xl bg-card" />
       )}
+      <RecentRounds rounds={recent} />
       <p className="mt-8 text-xs text-muted">{t('readingFootnote')}</p>
     </div>
   )
