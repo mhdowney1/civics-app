@@ -36,7 +36,7 @@ const icons = {
   ),
 }
 
-const STUDY_PATHS = ['/dashboard', '/civics', '/study']
+const STUDY_PATHS = ['/dashboard', '/civics', '/study', '/reading', '/writing']
 
 // A tab is lit on its own page and the pages under it.
 export function isTabActive(href: string, pathname: string): boolean {

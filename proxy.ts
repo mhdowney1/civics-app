@@ -18,6 +18,8 @@ const isProtectedRoute = createRouteMatcher([
   // Exact: a prefix would also catch the public /civics-questions pages.
   '/civics',
   '/civics/(.*)',
+  '/reading',
+  '/writing',
   '/progress(.*)',
   '/welcome(.*)',
   '/onboarding(.*)',
