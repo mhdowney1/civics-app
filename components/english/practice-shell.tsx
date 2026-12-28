@@ -2,19 +2,15 @@
 
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { LangSegment } from '@/components/lang-segment'
 import { FREE_SENTENCES, ROUND_SIZE, sentencesFor, type EnglishTest } from '@/lib/english-test'
 
 export function PracticeHeader({ test, step }: { test: EnglishTest; step: number | null }) {
   const t = useTranslations('english')
   return (
     <header>
-      <div className="flex items-center justify-between gap-3">
-        <Link href="/dashboard" className="text-sm text-muted hover:text-foreground">
-          {t('back')}
-        </Link>
-        <LangSegment />
-      </div>
+      <Link href="/dashboard" className="text-sm text-muted hover:text-foreground">
+        {t('back')}
+      </Link>
       <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight">
         {test === 'reading' ? t('readingTitle') : t('writingTitle')}
       </h1>

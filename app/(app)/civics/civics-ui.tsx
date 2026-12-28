@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import { LangSegment } from '@/components/lang-segment'
 import { getCategoryName } from '@/lib/category-names'
 import { useLanguage } from '@/lib/use-language'
 import { EN_QUESTIONS_PATH, ES_QUESTIONS_PATH } from '@/lib/seo-paths'
@@ -27,12 +26,9 @@ export function CivicsUI({ stats, rule6520 }: { stats: CivicsStats; rule6520: bo
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-8 sm:py-10">
-      <div className="flex items-center justify-between gap-3">
-        <Link href="/dashboard" className="text-sm text-muted hover:text-foreground">
-          {t('back')}
-        </Link>
-        <LangSegment />
-      </div>
+      <Link href="/dashboard" className="text-sm text-muted hover:text-foreground">
+        {t('back')}
+      </Link>
 
       <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
         {t('title')}
