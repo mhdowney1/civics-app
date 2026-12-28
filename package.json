@@ -13,7 +13,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
-    "officials:update": "node scripts/update-officials.mjs"
+    "officials:update": "node scripts/update-officials.mjs",
+    "test:english": "node scripts/check-english-sentences.mjs && npx --yes tsx scripts/test-writing-check.ts"
   },
   "dependencies": {
     "@clerk/localizations": "^4.29.5",

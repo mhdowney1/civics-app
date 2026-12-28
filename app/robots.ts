@@ -5,6 +5,8 @@ const PRIVATE_PATHS = [
   '/dashboard',
   // $ ends the match, so the public /civics-questions pages stay crawlable.
   '/civics$',
+  '/reading$',
+  '/writing$',
   '/study',
   '/test',
   '/progress',
