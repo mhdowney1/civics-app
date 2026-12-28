@@ -113,7 +113,7 @@ export function MockTest({
     const missed = next.filter((r) => !r.correct).map((r) => r.question.id)
     const over = isMockOver(mode, score, missed.length) || index + 1 >= total
     const passed = score >= passThreshold
-    // Vibrate now: iPhone only allows it during the tap itself.
+    // Vibrate on the tap itself, not after the card moves on.
     haptic(over ? (passed ? 'celebrate' : 'warning') : correct ? 'success' : 'warning')
     setFeedback(correct)
     setResults(next)
