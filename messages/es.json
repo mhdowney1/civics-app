@@ -599,7 +599,9 @@
     "copyright": "© {year} Civics Study. Todos los derechos reservados.",
     "language": "Idioma",
     "switchTo": "English",
-    "about": "Sobre nosotros"
+    "about": "Sobre nosotros",
+    "readingVocab": "Vocabulario de lectura",
+    "writingVocab": "Vocabulario de escritura"
   },
   "about": {
     "metaTitle": "Sobre Civics Study: creado por alguien que acaba de aprobar",

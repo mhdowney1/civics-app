@@ -639,6 +639,8 @@ export const GUIDES: Guide[] = [
           'USCIS publishes a Reading Test Vocabulary List and a Writing Test Vocabulary List on its study page. The words are mostly about civics and history: names of famous Americans, places, holidays, months, and a few common question words and verbs. Learning to read and spell these words covers most of what the sentences can contain.',
         ],
         links: [
+          { href: '/reading-vocabulary', label: 'The full reading vocabulary list' },
+          { href: '/writing-vocabulary', label: 'The full writing vocabulary list' },
           { href: '/civics-questions', label: 'The 128 civics questions use many of the same words' },
         ],
       },

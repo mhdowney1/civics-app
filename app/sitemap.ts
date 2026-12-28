@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { QUESTIONS } from '@/lib/questions'
 import { GUIDES } from '@/lib/guides'
+import { VOCAB_PATHS } from '@/lib/english-vocab'
 import {
   EN_QUESTIONS_PATH,
   ES_QUESTIONS_PATH,
@@ -35,6 +36,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ]
   })
   const indexAlternates = bothLanguages(EN_QUESTIONS_PATH, ES_QUESTIONS_PATH)
+
+  const vocabPages: MetadataRoute.Sitemap = (['reading', 'writing'] as const).flatMap((test) => {
+    const { en, es } = VOCAB_PATHS[test]
+    const page = {
+      lastModified: new Date('2026-12-28'),
+      changeFrequency: 'yearly' as const,
+      priority: 0.8,
+      alternates: bothLanguages(en, es),
+    }
+    return [
+      { url: `${SITE_URL}${en}`, ...page },
+      { url: `${SITE_URL}${es}`, ...page },
+    ]
+  })
 
   const guidePages: MetadataRoute.Sitemap = GUIDES.map((g) => ({
     url: `https://civicsstudy.com/guides/${g.slug}`,
@@ -95,6 +110,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.2,
     },
     ...guidePages,
+    ...vocabPages,
     ...questionPages,
   ]
 }
