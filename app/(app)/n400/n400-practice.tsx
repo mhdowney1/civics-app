@@ -27,6 +27,7 @@ type Mode = 'learn' | 'listen'
 // interview, and asks what it is about.
 export function N400Practice({ paid }: { paid: boolean }) {
   const t = useTranslations('n400')
+  const [lang] = useLanguage()
   const [mode, setMode] = useState<Mode>('learn')
   const open = paid ? N400_QUESTIONS : N400_QUESTIONS.slice(0, FREE_N400)
   const done = useN400Progress()
@@ -74,7 +75,10 @@ export function N400Practice({ paid }: { paid: boolean }) {
         <a href={N400_FORM_URL} className="underline" target="_blank" rel="noopener noreferrer">
           uscis.gov/n-400
         </a>
-        . {t('editionNote')}
+        . {t('editionNote')}{' '}
+        <Link href={lang === 'es' ? '/es/terminos-n-400' : '/n-400-terms'} className="underline">
+          {t('termsLink')}
+        </Link>
       </p>
     </div>
   )

@@ -288,7 +288,8 @@
     "roundNote": "Understanding the question is the first step. The officer may also ask you to explain an answer in your own words.",
     "again": "Another round",
     "source": "Questions copied from Form N-400, Part 11 (edition {edition}),",
-    "editionNote": "If you filed an earlier edition, your form's wording may be slightly different."
+    "editionNote": "If you filed an earlier edition, your form's wording may be slightly different.",
+    "termsLink": "All N-400 terms explained →"
   },
   "civics": {
     "back": "← Interview practice",
@@ -639,6 +640,7 @@
     "readingVocab": "Reading vocabulary",
     "writingVocab": "Writing vocabulary",
     "whichTest": "Which test do I take?",
+    "n400Terms": "N-400 terms",
     "instagram": "Instagram"
   },
   "about": {

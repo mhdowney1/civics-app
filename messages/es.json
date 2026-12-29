@@ -288,7 +288,8 @@
     "roundNote": "Entender la pregunta es el primer paso. El oficial también puede pedirte que expliques una respuesta con tus propias palabras.",
     "again": "Otra ronda",
     "source": "Preguntas copiadas del Formulario N-400, Parte 11 (edición {edition}),",
-    "editionNote": "Si presentaste una edición anterior, la redacción de tu formulario puede ser un poco distinta."
+    "editionNote": "Si presentaste una edición anterior, la redacción de tu formulario puede ser un poco distinta.",
+    "termsLink": "Todos los términos del N-400 explicados →"
   },
   "civics": {
     "back": "← Práctica de la entrevista",
@@ -639,6 +640,7 @@
     "readingVocab": "Vocabulario de lectura",
     "writingVocab": "Vocabulario de escritura",
     "whichTest": "¿Qué examen me toca?",
+    "n400Terms": "Términos del N-400",
     "instagram": "Instagram"
   },
   "about": {
