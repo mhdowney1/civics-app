@@ -2,8 +2,8 @@ import Link from 'next/link'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { GUIDES } from '@/lib/guides'
 import { CONTACT_EMAIL } from '@/lib/contact'
+import { FACEBOOK_URL, INSTAGRAM_URL } from '@/lib/structured-data'
 
-const FACEBOOK_URL = 'https://www.facebook.com/civicsstudyapp'
 
 type Locale = 'en' | 'es'
 type FooterLink = { href: string; label: string; external?: boolean; lang?: string }
@@ -78,6 +78,7 @@ export async function SiteFooter({
         { href: '/#hero-buy', label: t('pricing') },
         { href: `mailto:${CONTACT_EMAIL}`, label: t('contact'), external: true },
         { href: FACEBOOK_URL, label: t('facebook'), external: true },
+        { href: INSTAGRAM_URL, label: t('instagram'), external: true },
       ],
     },
     {
