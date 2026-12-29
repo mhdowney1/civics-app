@@ -3,6 +3,7 @@ import { QUESTIONS } from '@/lib/questions'
 import { GUIDES } from '@/lib/guides'
 import { VOCAB_PATHS } from '@/lib/english-vocab'
 import { WHICH_TEST_PATHS } from '@/lib/test-versions'
+import { N400_TERMS_PATHS } from '@/lib/n400-terms'
 import {
   EN_QUESTIONS_PATH,
   ES_QUESTIONS_PATH,
@@ -61,6 +62,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const whichTestPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}${WHICH_TEST_PATHS.en}`, ...whichTestPage },
     { url: `${SITE_URL}${WHICH_TEST_PATHS.es}`, ...whichTestPage },
+  ]
+
+  const termsPage = {
+    lastModified: new Date('2026-12-29'),
+    changeFrequency: 'yearly' as const,
+    priority: 0.7,
+    alternates: bothLanguages(N400_TERMS_PATHS.en, N400_TERMS_PATHS.es),
+  }
+  const termsPages: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}${N400_TERMS_PATHS.en}`, ...termsPage },
+    { url: `${SITE_URL}${N400_TERMS_PATHS.es}`, ...termsPage },
   ]
 
   const guidePages: MetadataRoute.Sitemap = GUIDES.map((g) => ({
@@ -124,6 +136,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guidePages,
     ...vocabPages,
     ...whichTestPages,
+    ...termsPages,
     ...questionPages,
   ]
 }

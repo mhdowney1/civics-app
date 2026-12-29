@@ -59,6 +59,7 @@ export async function SiteFooter({
         { href: locale === 'es' ? '/es/que-examen-civico' : '/which-civics-test', label: t('whichTest') },
         { href: locale === 'es' ? '/es/vocabulario-de-lectura' : '/reading-vocabulary', label: t('readingVocab') },
         { href: locale === 'es' ? '/es/vocabulario-de-escritura' : '/writing-vocabulary', label: t('writingVocab') },
+        { href: locale === 'es' ? '/es/terminos-n-400' : '/n-400-terms', label: t('n400Terms') },
         { href: locale === 'es' ? '/sign-up?lang=es' : '/sign-up', label: t('practiceFree') },
       ],
     },
