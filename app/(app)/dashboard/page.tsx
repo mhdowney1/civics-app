@@ -7,6 +7,7 @@ import { getInterviewDate } from '@/lib/server-interview'
 import { getOnboardingState } from '@/lib/server-settings'
 import { civicsStats } from '@/lib/civics-stats'
 import { getEnglishHistory } from '@/lib/server-english'
+import { FREE_N400, N400_QUESTIONS } from '@/lib/n400'
 import { DashboardUI } from './dashboard-ui'
 
 export const dynamic = 'force-dynamic'
@@ -41,6 +42,8 @@ export default async function DashboardPage({
       paidParam={paidParam === '1'}
       needsSetup={paid && !onboarding?.onboardedAt}
       lastTest={recentTests[0] ?? null}
+      n400Total={N400_QUESTIONS.length}
+      n400Free={FREE_N400}
       english={{
         done: english.done,
         lastReading: english.rounds.find((r) => r.test === 'reading') ?? null,

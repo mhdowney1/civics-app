@@ -20,6 +20,7 @@ const isProtectedRoute = createRouteMatcher([
   '/civics/(.*)',
   '/reading',
   '/writing',
+  '/n400',
   '/progress(.*)',
   '/welcome(.*)',
   '/onboarding(.*)',

@@ -7,6 +7,7 @@ const PRIVATE_PATHS = [
   '/civics$',
   '/reading$',
   '/writing$',
+  '/n400$',
   '/study',
   '/test',
   '/progress',

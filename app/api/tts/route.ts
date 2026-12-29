@@ -5,7 +5,7 @@ export async function GET(req: NextRequest) {
   if (!text || text.trim().length === 0) {
     return NextResponse.json({ error: 'missing text' }, { status: 400 })
   }
-  if (text.length > 500) {
+  if (text.length > 1000) {
     return NextResponse.json({ error: 'text too long' }, { status: 400 })
   }
 

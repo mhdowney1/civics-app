@@ -11,6 +11,7 @@ type EventName =
   | 'english_round_completed'
   | 'which_test_checked'
   | 'practice_2008_interest'
+  | 'n400_round_completed'
   | 'progress_reset'
   | 'checkout_initiated'
   | 'express_checkout_shown'

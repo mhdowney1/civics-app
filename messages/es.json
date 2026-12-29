@@ -177,7 +177,9 @@
     "englishStart": "Empezar a practicar →",
     "lastRound": "{n} de {total} correctas",
     "whichTestTitle": "¿Qué examen me toca?",
-    "whichTestDesc": "¿Presentaste antes del 20 de oct. de 2025? Revísalo en 10 segundos."
+    "whichTestDesc": "¿Presentaste antes del 20 de oct. de 2025? Revísalo en 10 segundos.",
+    "n400Count": "{n} de {total} entendidas",
+    "n400Free": "{n} preguntas gratis"
   },
   "testIntro": {
     "title": "Entrevista de práctica",
@@ -261,6 +263,32 @@
     "passedOf": "Aprobaste {n} de {total}",
     "progressTitle": "Lectura y escritura",
     "progressEmpty": "Todavía no tienes rondas de lectura o escritura. Cada ronda tiene 3 oraciones, como la entrevista."
+  },
+  "n400": {
+    "back": "← Práctica de la entrevista",
+    "title": "Preguntas del N-400",
+    "intro": "En tu entrevista el oficial repasa tu Formulario N-400 y te hace sus preguntas de sí o no, a menudo con sus propias palabras. Aprende qué pregunta cada una y luego practica entenderlas de oído.",
+    "progress": "{n} de {total} entendidas hasta ahora",
+    "noticeTitle": "Te explicamos las preguntas. No te decimos cómo responder.",
+    "noticeBody": "Responde cada pregunta con la verdad, igual que en tu formulario. Si no sabes cómo se aplica una pregunta a tu caso, habla con un abogado de inmigración o un representante acreditado por el DOJ antes de tu entrevista. Esto no es asesoría legal.",
+    "learn": "Aprender",
+    "listen": "Escuchar",
+    "hear": "Escuchar",
+    "item": "Parte 11, punto {item}",
+    "lockedItem": "Parte 11, punto {item} · Desbloquea para ver esta pregunta",
+    "unlockTitle": "Estás viendo {free} de {total} preguntas",
+    "unlockDesc": "Desbloquea Civics Study para practicar todas las preguntas del N-400, todas las oraciones de lectura y escritura y entrevistas de práctica ilimitadas.",
+    "unlockCta": "Desbloquear todo",
+    "questionOf": "Pregunta {n} de {total}",
+    "listenIntro": "Escucha la pregunta sin leerla, como en la entrevista. Luego elige de qué se trata.",
+    "playQuestion": "Escuchar la pregunta",
+    "whatAbout": "¿Sobre qué pregunta el oficial?",
+    "next": "Siguiente pregunta",
+    "roundDone": "Ronda terminada",
+    "roundNote": "Entender la pregunta es el primer paso. El oficial también puede pedirte que expliques una respuesta con tus propias palabras.",
+    "again": "Otra ronda",
+    "source": "Preguntas copiadas del Formulario N-400, Parte 11 (edición {edition}),",
+    "editionNote": "Si presentaste una edición anterior, la redacción de tu formulario puede ser un poco distinta."
   },
   "civics": {
     "back": "← Práctica de la entrevista",
