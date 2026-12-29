@@ -4,6 +4,9 @@ export const SITE_URL = 'https://civicsstudy.com'
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 
+export const FACEBOOK_URL = 'https://www.facebook.com/civicsstudyapp'
+export const INSTAGRAM_URL = 'https://www.instagram.com/civicsstudyapp/'
+
 export const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -12,6 +15,8 @@ export const organizationJsonLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/icons/icon-512.png`,
   description: SITE_TAGLINE,
+  // The official social profiles, so search engines link them to the site.
+  sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
   founder: {
     '@type': 'Person',
     name: 'Michael Downey',
