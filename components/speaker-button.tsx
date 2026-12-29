@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Lang } from '@/lib/use-language'
+import { SLOW_RATE, getAudioSpeed } from '@/lib/audio-speed'
 
 const audioCache = new Map<string, string>()
 
@@ -37,6 +38,8 @@ export function SpeakerButton({ text, lang = 'en' }: { text: string; lang?: Lang
         audioCache.set(cacheKey, url)
       }
       const audio = new Audio(url)
+      // The speed chosen in Settings.
+      audio.playbackRate = getAudioSpeed() === 'slow' ? SLOW_RATE : 1
       audioRef.current = audio
       audio.onended = () => setState('idle')
       audio.onerror = () => setState('idle')
@@ -47,7 +50,7 @@ export function SpeakerButton({ text, lang = 'en' }: { text: string; lang?: Lang
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel()
         const u = new SpeechSynthesisUtterance(text)
-        u.rate = 0.95
+        u.rate = getAudioSpeed() === 'slow' ? 0.7 : 0.95
         u.lang = lang === 'es' ? 'es-US' : 'en-US'
         u.onend = () => setState('idle')
         u.onerror = () => setState('idle')

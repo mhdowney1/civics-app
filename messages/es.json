@@ -380,7 +380,13 @@
     "vibrationsTitle": "Vibraciones",
     "vibrationsDesc": "Una vibración suave al tocar, y otra distinta para Lo tengo y Necesito más práctica.",
     "vibrationsOn": "Activadas",
-    "vibrationsOff": "Desactivadas"
+    "vibrationsOff": "Desactivadas",
+    "audioSpeedTitle": "Velocidad del audio",
+    "audioSpeedDesc": "Qué tan rápido se leen en voz alta las preguntas y oraciones. Aún puedes cambiar la velocidad en las pantallas de lectura y escritura.",
+    "audioSpeedNormal": "Normal",
+    "audioSpeedSlow": "Lento",
+    "audioSpeedTry": "Escuchar un ejemplo",
+    "audioSpeedSample": "¿Quién fue el primer presidente?"
   },
   "streak": {
     "dayStreak": "{streak} días seguidos",

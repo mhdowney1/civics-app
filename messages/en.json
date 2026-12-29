@@ -380,7 +380,13 @@
     "vibrationsTitle": "Vibrations",
     "vibrationsDesc": "A light buzz when you tap, and a different one for Got it and Need more practice.",
     "vibrationsOn": "On",
-    "vibrationsOff": "Off"
+    "vibrationsOff": "Off",
+    "audioSpeedTitle": "Audio speed",
+    "audioSpeedDesc": "How fast questions and sentences are read aloud. You can still switch speed on the reading and writing screens.",
+    "audioSpeedNormal": "Normal",
+    "audioSpeedSlow": "Slow",
+    "audioSpeedTry": "Hear an example",
+    "audioSpeedSample": "Who was the first President?"
   },
   "streak": {
     "dayStreak": "{streak} day streak",
