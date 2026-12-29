@@ -10,6 +10,7 @@ import { RecentRounds } from '@/components/english/recent-rounds'
 import type { EnglishRound } from '@/lib/server-english'
 import { checkWriting, SERIOUS, type IssueKind, type WritingResult } from '@/lib/writing-check'
 import { speak, stopSpeech } from '@/lib/speech'
+import { getAudioSpeed } from '@/lib/audio-speed'
 import { haptic } from '@/lib/haptics'
 import { track } from '@/lib/analytics'
 
@@ -84,7 +85,8 @@ export function WritingPractice({
 
 function WritingCard({ sentence, onNext }: { sentence: EnglishSentence; onNext: (correct: boolean) => void }) {
   const t = useTranslations('english')
-  const [slow, setSlow] = useState(false)
+  // Starts at the speed chosen in Settings; the switch changes it here only.
+  const [slow, setSlow] = useState(() => getAudioSpeed() === 'slow')
   const [plays, setPlays] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [text, setText] = useState('')

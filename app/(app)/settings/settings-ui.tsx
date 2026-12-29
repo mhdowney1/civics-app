@@ -8,6 +8,8 @@ import { setFontSize, type FontSize } from '@/lib/font-size'
 import { getStoredLocation, setStoredLocation, type LocationData } from '@/lib/location'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import { InstallInstructions } from '@/components/install-prompt'
+import { useAudioSpeed, setAudioSpeed, type AudioSpeed } from '@/lib/audio-speed'
+import { speak } from '@/lib/speech'
 import { haptic, hapticsEnabled, hapticsSupported, setHapticsEnabled, subscribeHaptics } from '@/lib/haptics'
 
 interface Props {
@@ -39,6 +41,7 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
   const [fontSize, setFontSizeState] = useState<FontSize>((initialFontSize as FontSize) ?? 'normal')
   const [rule6520, setRule6520State] = useState(initialRule6520)
   // Stored on this device only, like the font size.
+  const audioSpeed = useAudioSpeed()
   const vibrations = useSyncExternalStore(subscribeHaptics, hapticsEnabled, () => true)
   // Only phones that can vibrate see the setting (so not iPhones).
   const canVibrate = useSyncExternalStore(subscribeHaptics, hapticsSupported, () => false)
@@ -249,6 +252,34 @@ export function SettingsUI({ zip: initialZip, dailyGoal: initialGoal, fontSize: 
               A
             </button>
           ))}
+        </div>
+      </Section>
+
+      {/* Audio speed, kept on this device */}
+      <Section title={t('audioSpeedTitle')}>
+        <p className="mb-3 text-sm text-muted">{t('audioSpeedDesc')}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-fit items-center rounded-full border border-border bg-background p-0.5">
+            {(['normal', 'slow'] as AudioSpeed[]).map((value) => (
+              <button
+                key={value}
+                onClick={() => setAudioSpeed(value)}
+                aria-pressed={audioSpeed === value}
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+                  audioSpeed === value ? 'bg-foreground text-background' : 'text-muted hover:text-foreground'
+                }`}
+              >
+                {value === 'normal' ? t('audioSpeedNormal') : t('audioSpeedSlow')}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => void speak(t('audioSpeedSample'), { lang: locale === 'es' ? 'es' : 'en' })}
+            className="text-sm font-semibold text-confident hover:underline"
+          >
+            {t('audioSpeedTry')}
+          </button>
         </div>
       </Section>
 

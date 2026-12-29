@@ -1,9 +1,11 @@
 'use client'
 
 import type { Lang } from './use-language'
+import { SLOW_RATE, getAudioSpeed } from './audio-speed'
 
 // Plays text with the app's voice (/api/tts), falling back to the browser's
-// own speech. Slow plays the same recording at 75% speed.
+// own speech. Slow plays the same recording at 75% speed; left out, it
+// follows the speed chosen in Settings.
 const cache = new Map<string, string>()
 let current: HTMLAudioElement | null = null
 
@@ -13,8 +15,9 @@ export function stopSpeech() {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
 }
 
-export async function speak(text: string, { lang = 'en', slow = false }: { lang?: Lang; slow?: boolean } = {}): Promise<void> {
+export async function speak(text: string, { lang = 'en', slow }: { lang?: Lang; slow?: boolean } = {}): Promise<void> {
   stopSpeech()
+  const isSlow = slow ?? getAudioSpeed() === 'slow'
   const key = `${lang}:${text}`
   try {
     let url = cache.get(key)
@@ -25,7 +28,7 @@ export async function speak(text: string, { lang = 'en', slow = false }: { lang?
       cache.set(key, url)
     }
     const audio = new Audio(url)
-    audio.playbackRate = slow ? 0.75 : 1
+    audio.playbackRate = isSlow ? SLOW_RATE : 1
     current = audio
     await new Promise<void>((resolve) => {
       audio.onended = () => resolve()
@@ -36,7 +39,7 @@ export async function speak(text: string, { lang = 'en', slow = false }: { lang?
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
     await new Promise<void>((resolve) => {
       const u = new SpeechSynthesisUtterance(text)
-      u.rate = slow ? 0.7 : 0.95
+      u.rate = isSlow ? 0.7 : 0.95
       u.lang = lang === 'es' ? 'es-US' : 'en-US'
       u.onend = () => resolve()
       u.onerror = () => resolve()

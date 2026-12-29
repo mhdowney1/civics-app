@@ -9,6 +9,7 @@ import { markDone, pickRound, saveRound, useEnglishProgress } from '@/lib/englis
 import { RecentRounds } from '@/components/english/recent-rounds'
 import type { EnglishRound } from '@/lib/server-english'
 import { speak, stopSpeech } from '@/lib/speech'
+import { getAudioSpeed } from '@/lib/audio-speed'
 import { haptic } from '@/lib/haptics'
 import { track } from '@/lib/analytics'
 
@@ -85,7 +86,8 @@ export function ReadingPractice({
 
 function ReadingCard({ sentence, onAnswer }: { sentence: EnglishSentence; onAnswer: (clear: boolean) => void }) {
   const t = useTranslations('english')
-  const [slow, setSlow] = useState(false)
+  // Starts at the speed chosen in Settings; the switch changes it here only.
+  const [slow, setSlow] = useState(() => getAudioSpeed() === 'slow')
   const [picked, setPicked] = useState<{ word: string; gloss?: string } | null>(null)
   // The last word keeps its question mark on screen but not in the audio.
   const tokens = sentence.text.split(' ')
