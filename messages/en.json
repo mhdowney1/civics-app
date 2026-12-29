@@ -177,7 +177,9 @@
     "englishStart": "Start practicing →",
     "lastRound": "{n} of {total} right",
     "whichTestTitle": "Which test do I take?",
-    "whichTestDesc": "Filed before Oct 20, 2025? Check in 10 seconds."
+    "whichTestDesc": "Filed before Oct 20, 2025? Check in 10 seconds.",
+    "n400Count": "{n} of {total} understood",
+    "n400Free": "{n} free questions"
   },
   "testIntro": {
     "title": "Mock interview",
@@ -261,6 +263,32 @@
     "passedOf": "Passed {n} of {total}",
     "progressTitle": "Reading and writing",
     "progressEmpty": "No reading or writing rounds yet. Each round has 3 sentences, like the interview."
+  },
+  "n400": {
+    "back": "← Interview practice",
+    "title": "N-400 questions",
+    "intro": "At your interview the officer goes through your Form N-400 and asks its yes/no questions, often in their own words. Learn what each one is asking, then practice understanding them by ear.",
+    "progress": "{n} of {total} understood so far",
+    "noticeTitle": "We explain the questions. We don't tell you how to answer.",
+    "noticeBody": "Answer every question truthfully, the same way you did on your form. If you're not sure how a question applies to you, talk to an immigration attorney or a DOJ-accredited representative before your interview. This is not legal advice.",
+    "learn": "Learn",
+    "listen": "Listen",
+    "hear": "Hear it",
+    "item": "Part 11, item {item}",
+    "lockedItem": "Part 11, item {item} · Unlock to see this question",
+    "unlockTitle": "You're seeing {free} of {total} questions",
+    "unlockDesc": "Unlock Civics Study to practice every N-400 question, plus all reading and writing sentences and unlimited mock interviews.",
+    "unlockCta": "Unlock everything",
+    "questionOf": "Question {n} of {total}",
+    "listenIntro": "Play the question and listen without reading, like at the interview. Then choose what it's about.",
+    "playQuestion": "Play the question",
+    "whatAbout": "What is the officer asking about?",
+    "next": "Next question",
+    "roundDone": "Round complete",
+    "roundNote": "Understanding the question is the first step. The officer may also ask you to explain an answer in your own words.",
+    "again": "Another round",
+    "source": "Questions copied from Form N-400, Part 11 (edition {edition}),",
+    "editionNote": "If you filed an earlier edition, your form's wording may be slightly different."
   },
   "civics": {
     "back": "← Interview practice",

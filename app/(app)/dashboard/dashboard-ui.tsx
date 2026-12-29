@@ -13,6 +13,7 @@ import type { CivicsStats } from '@/lib/civics-stats'
 import { InterviewCountdown } from '@/components/interview-countdown'
 import { FREE_SENTENCES, sentencesFor, type EnglishTest } from '@/lib/english-test'
 import { useEnglishProgress } from '@/lib/english-progress'
+import { useN400Progress } from '@/lib/n400-progress'
 import { roundPassed } from '@/components/english/recent-rounds'
 import type { EnglishRound } from '@/lib/server-english'
 
@@ -26,6 +27,8 @@ interface DashboardUIProps {
   // Paid but hasn't finished (or skipped) onboarding yet.
   needsSetup: boolean
   lastTest: TestRun | null
+  n400Total: number
+  n400Free: number
   english: {
     done: Record<EnglishTest, string[]>
     lastReading: EnglishRound | null
@@ -46,6 +49,8 @@ export function DashboardUI({
   paidParam,
   needsSetup,
   lastTest,
+  n400Total,
+  n400Free,
   english,
   streak,
   lastStudiedAt,
@@ -111,7 +116,7 @@ export function DashboardUI({
           </Link>
           <EnglishCard test="reading" paid={access} saved={english.done.reading} last={english.lastReading} />
           <EnglishCard test="writing" paid={access} saved={english.done.writing} last={english.lastWriting} />
-          <ComingSoonCard title={t('n400Title')} description={t('n400Desc')} soon={t('comingSoon')} />
+          <N400Card paid={access} total={n400Total} free={n400Free} />
         </div>
       </section>
 
@@ -181,17 +186,32 @@ function EnglishCard({
   )
 }
 
-function ComingSoonCard({ title, description, soon }: { title: string; description: string; soon: string }) {
+// N-400 question practice, with how many questions are understood on this device.
+function N400Card({ paid, total, free }: { paid: boolean; total: number; free: number }) {
+  const t = useTranslations('dashboard')
+  const understood = Object.keys(useN400Progress()).length
   return (
-    <div className="flex flex-col rounded-2xl border border-dashed border-border p-5">
+    <Link
+      href="/n400"
+      className="flex flex-col rounded-2xl border border-border bg-card p-5 transition hover:border-confident/40"
+    >
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-display text-lg font-semibold text-foreground/70">{title}</span>
-        <span className="shrink-0 rounded-full border border-border px-2.5 py-0.5 text-xs text-muted">
-          {soon}
+        <span className="font-display text-lg font-semibold">{t('n400Title')}</span>
+        <span className="shrink-0 text-xs text-muted">
+          {paid ? t('n400Count', { n: understood, total }) : t('n400Free', { n: free })}
         </span>
       </div>
-      <p className="mt-1 text-sm text-muted">{description}</p>
-    </div>
+      <p className="mt-1 text-sm text-muted">{t('n400Desc')}</p>
+      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-background">
+        <div
+          className="h-full rounded-full bg-confident transition-all duration-300"
+          style={{ width: `${Math.round((understood / total) * 100)}%` }}
+        />
+      </div>
+      <span className="mt-4 text-sm font-semibold text-confident">
+        {understood === 0 ? t('englishStart') : t('civicsContinue')}
+      </span>
+    </Link>
   )
 }
 
