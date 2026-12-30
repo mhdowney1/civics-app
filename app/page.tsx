@@ -1,6 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
-import { auth } from '@clerk/nextjs/server'
+import { auth, currentUser } from '@clerk/nextjs/server'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { CaptureRefParam } from '@/components/share-score'
 import { LandingHeader } from '@/components/landing-header'
@@ -14,6 +13,10 @@ import { getAnonymousDistinctId } from '@/lib/posthog-distinct-id'
 import { getQuestionById } from '@/lib/questions'
 import { DEFAULT_PRICE_VARIANT, PRICE_VARIANTS } from '@/lib/pricing'
 import { SiteFooter } from '@/components/site-footer'
+import { WelcomeBackCard } from '@/components/welcome-back-card'
+import { getServerProgress } from '@/lib/server-progress'
+import { getInterviewDate } from '@/lib/server-interview'
+import { civicsStats } from '@/lib/civics-stats'
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -91,6 +94,16 @@ export default async function LandingPage() {
     getLocale(),
   ])
   const paid = userId ? await isPaid(userId) : false
+  // Paid visitors get a welcome-back card instead of the price.
+  const welcome = paid && userId
+    ? await Promise.all([currentUser(), getServerProgress(), getInterviewDate(userId)]).then(
+        ([user, progress, interviewDate]) => ({
+          firstName: user?.firstName ?? null,
+          stats: civicsStats(progress),
+          interviewDate,
+        }),
+      )
+    : null
   const expressEnabled = paid
     ? false
     : await isExpressCheckoutEnabled(userId ?? (await getAnonymousDistinctId()) ?? 'anonymous')
@@ -130,13 +143,14 @@ export default async function LandingPage() {
         </div>
 
         <div id="hero-buy" className="rounded-3xl border border-border bg-card p-6 shadow-[0_24px_60px_rgba(22,35,63,0.10)] sm:p-7">
-          {paid ? (
-            <Link
-              href="/dashboard"
-              className="block rounded-2xl bg-primary px-6 py-4 text-center text-base font-semibold text-primary-foreground transition hover:opacity-90"
-            >
-              {t('hero.ctaDashboard')}
-            </Link>
+          {welcome ? (
+            <WelcomeBackCard
+              firstName={welcome.firstName}
+              confident={welcome.stats.confident}
+              needsPractice={welcome.stats.needsPractice}
+              total={welcome.stats.total}
+              interviewDate={welcome.interviewDate}
+            />
           ) : (
             <>
               <div className="mb-5 flex items-baseline gap-3">
