@@ -28,7 +28,8 @@
     "switchToLight": "Switch to light mode",
     "switchToDark": "Switch to dark mode",
     "signIn": "Sign in",
-    "signUp": "Sign up"
+    "signUp": "Sign up",
+    "continueStudying": "Continue studying"
   },
   "bottomNav": {
     "study": "Home",
@@ -453,7 +454,6 @@
       "h1Accent": "Practice like it.",
       "sub": "All 128 official questions, asked one at a time. Say your answer out loud, then check yourself.",
       "priceSub": "one-time · not a subscription",
-      "ctaDashboard": "Go to dashboard",
       "tryFree": "Or try studying free first, no account needed"
     },
     "trust": {
@@ -537,6 +537,17 @@
     "sticky": {
       "priceSub": "one-time",
       "cta": "Unlock for {price}"
+    },
+    "welcome": {
+      "title": "Welcome back",
+      "titleName": "Welcome back, {name}",
+      "mastered": "{confident} of {total} questions mastered",
+      "practice": "{n, plural, one {# question needs practice} other {# questions need practice}}",
+      "interviewIn": "{days, plural, one {Your interview is tomorrow} other {Your interview is in # days}}",
+      "interviewToday": "Your interview is today. Good luck!",
+      "noDate": "Add your interview date",
+      "continue": "Continue studying",
+      "mock": "Take a mock interview"
     }
   },
   "onboarding": {

@@ -28,7 +28,8 @@
     "switchToLight": "Cambiar a modo claro",
     "switchToDark": "Cambiar a modo oscuro",
     "signIn": "Iniciar sesión",
-    "signUp": "Registrarse"
+    "signUp": "Registrarse",
+    "continueStudying": "Seguir estudiando"
   },
   "bottomNav": {
     "study": "Inicio",
@@ -453,7 +454,6 @@
       "h1Accent": "Practica como tal.",
       "sub": "Las 128 preguntas oficiales, una a la vez. Di tu respuesta en voz alta y luego compruébate.",
       "priceSub": "pago único · no es una suscripción",
-      "ctaDashboard": "Ir al panel",
       "tryFree": "O prueba a estudiar gratis primero, sin cuenta"
     },
     "trust": {
@@ -537,6 +537,17 @@
     "sticky": {
       "priceSub": "pago único",
       "cta": "Desbloquear por {price}"
+    },
+    "welcome": {
+      "title": "Hola de nuevo",
+      "titleName": "Hola de nuevo, {name}",
+      "mastered": "{confident} de {total} preguntas dominadas",
+      "practice": "{n, plural, one {# pregunta necesita práctica} other {# preguntas necesitan práctica}}",
+      "interviewIn": "{days, plural, one {Tu entrevista es mañana} other {Tu entrevista es en # días}}",
+      "interviewToday": "Tu entrevista es hoy. ¡Mucha suerte!",
+      "noDate": "Agrega la fecha de tu entrevista",
+      "continue": "Seguir estudiando",
+      "mock": "Hacer una entrevista de práctica"
     }
   },
   "onboarding": {

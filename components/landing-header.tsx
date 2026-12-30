@@ -19,11 +19,12 @@ export function LandingHeader() {
       <nav className="flex items-center gap-3 text-sm text-muted">
         <LangSegmentView lang={lang} onToggle={toggleLang} />
         {isSignedIn ? (
-          <>
-            <Link href="/dashboard" className="hover:text-foreground">
-              Dashboard →
-            </Link>
-          </>
+          <Link
+            href="/dashboard"
+            className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
+          >
+            {t('continueStudying')}
+          </Link>
         ) : (
           <>
             <Link href="/sign-in" className="hover:text-foreground">
